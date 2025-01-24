@@ -1,7 +1,11 @@
 #include <iostream>
-#include "glm-0.9.9.8/glm/glm/glm.hpp"
+#include "glm.hpp"
+#include "Engine.h"
 
 int main() {
-	std::cout << "Hello World!" << std::endl;
+
+	Engine engine;
+	engine.GameLoop();
+
 	return 0;
 }

@@ -1,0 +1,19 @@
+#pragma once
+#include "glm.hpp"
+class Engine 
+{
+public:
+	void GameLoop();
+	void Input();
+	void Update();
+	void Render();
+private:
+	bool running = true;
+	std::string user_input = "";
+	glm::ivec2 player_position = glm::ivec2(19, 15);
+	int player_health = 3;
+	int player_score = 0;
+	const int cam_width = 13;
+	const int cam_height = 9;
+
+};
