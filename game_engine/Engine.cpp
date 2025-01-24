@@ -57,19 +57,17 @@ void Engine::Render()
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - cam_width / 2, player_position.y - cam_height / 2);
 
 	//initialise to empty
-	char current_map[13][9] = {};
+	char current_map[9][13] = {};
 
-	//hardcoded map view
+	//hardcoded map view 
 	for (int i = cam_pos.y; i < cam_pos.y + cam_height; i++) {
 		for (int j = cam_pos.x; j < cam_pos.x + cam_width; j++) {
-
-			current_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j]; //this fsr isn't storing correctly
-			std::cout << hardcoded_map[i][j]; //but printing it is fine
+			current_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
 		}
-		std::cout << std::endl;
 	}
 
 	//add in actors
+	//if player and actors want to go to same spot, the other actor gets to that spot 
 	for (Actor& actor : hardcoded_actors) {
 		//adjust player
 		if (actor.actor_name == "player") {
@@ -77,21 +75,21 @@ void Engine::Render()
 		}
 		else if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
 			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) { //if not player, print if in bounds
-			int render_x = actor.position.x - cam_pos.x;
-			int render_y = actor.position.y - cam_pos.y;
+				int render_x = actor.position.x - cam_pos.x;
+				int render_y = actor.position.y - cam_pos.y;
 
-			current_map[render_y][render_x] = actor.view;
-		}
+				current_map[render_y][render_x] = actor.view;
+			 }
 		
 	}
 
-	////print map
-	////not printing correctly--are my bounds wrong????
-	//for (int k = 0; k < cam_height; k++) {
-	//	for (int l = 0; l < cam_width; l++) {
-	//		std::cout << current_map[k][l];
-	//	}
-	//	std::cout << std::endl;
-	//}
+	//print map
+	//not printing correctly--are my bounds wrong????
+	for (int k = 0; k < cam_height; k++) {
+		for (int l = 0; l < cam_width; l++) {
+			std::cout << current_map[k][l];
+		}
+		std::cout << std::endl;
+	}
 
 }
