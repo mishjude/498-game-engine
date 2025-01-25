@@ -62,29 +62,42 @@ void Engine::Render()
 	//hardcoded map view 
 	for (int i = cam_pos.y; i < cam_pos.y + cam_height; i++) {
 		for (int j = cam_pos.x; j < cam_pos.x + cam_width; j++) {
-			current_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
+			if (i >= 0 && i < HARDCODED_MAP_HEIGHT && j >= 0 && j < HARDCODED_MAP_WIDTH) { //make sure not accessing out of bounds?
+				current_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
+			}
+			else {
+				current_map[i - cam_pos.y][j - cam_pos.x] = ' ';
+			}
 		}
 	}
 
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
-	for (Actor& actor : hardcoded_actors) {
-		//adjust player
-		if (actor.actor_name == "player") {
-			current_map[player_position.x][player_position.y] = actor.view;
+	for (const Actor& actor : hardcoded_actors) {
+		//if actor is in bounds
+		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
+			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
+			if (actor.actor_name != "player") {
+				int actor_x = actor.position.x - cam_pos.x;
+				int actor_y = actor.position.y - cam_pos.y;
+				//if it's empty, render them in
+				if (current_map[actor_y][actor_x] == ' ') { 
+					current_map[actor_y][actor_x] = actor.view;
+				}
+			}
 		}
-		else if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
-			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) { //if not player, print if in bounds
-				int render_x = actor.position.x - cam_pos.x;
-				int render_y = actor.position.y - cam_pos.y;
-
-				current_map[render_y][render_x] = actor.view;
-			 }
-		
 	}
 
+	//render player last
+	int player_x = player_position.x - cam_pos.x;
+	int player_y = player_position.y - cam_pos.y;
+	if (player_x >= 0 && player_x < cam_width && player_y >= 0 && player_y < cam_height) {
+		current_map[player_y][player_x] = 'p';
+	}
+
+	
+
 	//print map
-	//not printing correctly--are my bounds wrong????
 	for (int k = 0; k < cam_height; k++) {
 		for (int l = 0; l < cam_width; l++) {
 			std::cout << current_map[k][l];
