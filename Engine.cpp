@@ -18,7 +18,10 @@ void Engine::GameLoop()
 
 		Update();
 
-		Render();
+		if (running) {
+			Render();
+		}
+		
 		
 	}
 }
