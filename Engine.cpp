@@ -36,6 +36,15 @@ void Engine::Update()
 		running = false;
 	}
 	else if (user_input == "n") {
+
+		//not working
+		/*int wall_x = player_position.x;
+		int wall_y = player_position.y - 1;
+
+		if (hardcoded_map[wall_x][wall_y] != 'b') {
+			player_position += glm::ivec2(0, -1);
+		}*/
+
 		player_position += glm::ivec2(0, -1);
 	}
 	else if (user_input == "e") {
@@ -77,7 +86,7 @@ void Engine::Render()
 		//if actor is in bounds
 		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
 			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
-			if (actor.actor_name != "player") {
+			if (actor.actor_name != "player") { //making sure other actors are updated first
 				int actor_x = actor.position.x - cam_pos.x;
 				int actor_y = actor.position.y - cam_pos.y;
 				//if it's empty, render them in
@@ -88,14 +97,12 @@ void Engine::Render()
 		}
 	}
 
-	//render player last
+	//render player last -- def need some sort of if statement here (or earlier) to make sure players cant move to unwalkable spots
 	int player_x = player_position.x - cam_pos.x;
 	int player_y = player_position.y - cam_pos.y;
 	if (player_x >= 0 && player_x < cam_width && player_y >= 0 && player_y < cam_height) {
 		current_map[player_y][player_x] = 'p';
 	}
-
-	
 
 	//print map
 	for (int k = 0; k < cam_height; k++) {
