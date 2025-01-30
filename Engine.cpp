@@ -38,12 +38,12 @@ void Engine::Update()
 	else if (user_input == "n") {
 
 		//not working
-		/*int wall_x = player_position.x;
+		int wall_x = player_position.x;
 		int wall_y = player_position.y - 1;
 
 		if (hardcoded_map[wall_x][wall_y] != 'b') {
 			player_position += glm::ivec2(0, -1);
-		}*/
+		}
 
 		player_position += glm::ivec2(0, -1);
 	}
