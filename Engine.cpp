@@ -185,6 +185,11 @@ void Engine::Render()
 		std::cout << std::endl;
 	}
 
+	//prompting next stepS
+	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+	std::cout << "Please make a decision..." << std::endl;
+	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+
 	//checking for nearby dialogue (if not empty and not a wall, its an npc
 	
 	//for (const Actor& actor : hardcoded_actors) {
