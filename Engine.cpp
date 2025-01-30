@@ -61,6 +61,8 @@ void Engine::GameLoop()
 		if (running && !invalid) {
 			Render();
 		}
+
+		invalid = false;
 		
 		
 	}
@@ -125,7 +127,12 @@ void Engine::Update()
 		}
 	}
 	else {
-		std::cout << initial_render << std::endl;
+		for (int k = 0; k < cam_height; k++) {
+			for (int l = 0; l < cam_width; l++) {
+				std::cout << current_map[k][l];
+			}
+			std::cout << std::endl;
+		}
 		std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 		std::cout << "Please make a decision..." << std::endl;
 		std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
@@ -185,7 +192,7 @@ void Engine::Render()
 		std::cout << std::endl;
 	}
 
-	//prompting next stepS
+	//prompting next steps
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 	std::cout << "Please make a decision..." << std::endl;
 	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
