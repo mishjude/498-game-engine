@@ -39,25 +39,47 @@ void Engine::Update()
 		running = false;
 	}
 	else if (user_input == "n") {
-
-		//not working
+		//width
 		int wall_x = player_position.x;
+		//height
 		int wall_y = player_position.y - 1;
 
-		if (hardcoded_map[wall_x][wall_y] != 'b') {
+		//NOTE!! hardcoded map is coded to be [height][width], so y then x
+
+
+		if (hardcoded_map[wall_y][wall_x] != 'b') {
 			player_position += glm::ivec2(0, -1);
 		}
 
-		player_position += glm::ivec2(0, -1);
 	}
 	else if (user_input == "e") {
-		player_position += glm::ivec2(1, 0);
+		//width
+		int wall_x = player_position.x + 1;
+		//height
+		int wall_y = player_position.y;
+
+		if (hardcoded_map[wall_y][wall_x] != 'b') {
+			player_position += glm::ivec2(1, 0);
+		}
 	}
 	else if (user_input == "s") {
-		player_position += glm::ivec2(0, 1);
+		//width
+		int wall_x = player_position.x;
+		//height
+		int wall_y = player_position.y + 1;
+
+		if (hardcoded_map[wall_y][wall_x] != 'b') {
+			player_position += glm::ivec2(0, 1);
+		}
 	}
 	else if (user_input == "w") {
-		player_position += glm::ivec2(-1, 0);
+		//width
+		int wall_x = player_position.x - 1;
+		//height
+		int wall_y = player_position.y;
+		if (hardcoded_map[wall_y][wall_x] != 'b') {
+			player_position += glm::ivec2(-1, 0);
+		}
 	}
 	else {
 		std::cout << initial_render << std::endl;
