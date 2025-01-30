@@ -87,6 +87,7 @@ void Engine::Update()
 		//NOTE!! hardcoded map is coded to be [height][width], so y then x
 		//current map is the same -> use current map instead to account for actors
 
+		//adjust to check if an actor is a blocking actor or not 
 		if (current_map[wall_y][wall_x] == ' ') {
 			player_position += glm::ivec2(0, -1);
 		}
@@ -184,6 +185,15 @@ void Engine::Render()
 		std::cout << std::endl;
 	}
 
-	//checking for nearby dialogue 
-	std::cout << player_y << " " << player_x << std::endl;
+	//checking for nearby dialogue (if not empty and not a wall, its an npc
+	
+	//for (const Actor& actor : hardcoded_actors) {
+	//	//if it matches them, print nearby dialogue
+	//	//
+	//	if (current_map[player_y - 1][player_x - 1] != actor.view) {
+	//		std::cout << actor.nearby_dialogue << std::endl;
+	//	}
+	//}
+	//top left corner
+	
 }
