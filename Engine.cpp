@@ -18,7 +18,7 @@ void Engine::GameLoop()
 
 		Update();
 
-		if (running) {
+		if (running && !invalid) {
 			Render();
 		}
 		
@@ -60,10 +60,11 @@ void Engine::Update()
 		player_position += glm::ivec2(-1, 0);
 	}
 	else {
-		//std::cout << initial_render << std::endl;
+		std::cout << initial_render << std::endl;
 		std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 		std::cout << "Please make a decision..." << std::endl;
 		std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+		invalid = true;
 	}
 
 

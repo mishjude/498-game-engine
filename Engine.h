@@ -9,6 +9,7 @@ public:
 	void Render();
 private:
 	bool running = true;
+	bool invalid = false;
 	std::string user_input = "";
 	glm::ivec2 player_position = glm::ivec2(19, 15);
 	int player_health = 3;
