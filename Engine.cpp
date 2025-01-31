@@ -1,5 +1,6 @@
 #include <string>
 #include <iostream>
+#include <vector>
 #include "Engine.h"
 #include "MapHeader.h"
 
@@ -160,6 +161,9 @@ void Engine::Render()
 		}
 	}
 
+	std::vector<std::string> adjacent_actors;
+	int player_x = player_position.x - cam_pos.x;
+	int player_y = player_position.y - cam_pos.y;
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
 	for (const Actor& actor : hardcoded_actors) {
@@ -173,13 +177,33 @@ void Engine::Render()
 				if (current_map[actor_y][actor_x] == ' ') { 
 					current_map[actor_y][actor_x] = actor.view;
 				}
+
+				//maybe check here if they're adjacent to the player ?
+				//top left corner 
+				if (actor_x == player_x - 1 && actor_y == player_y - 1) {
+					adjacent_actors.push_back(actor.nearby_dialogue);
+				} else if (actor_x == player_x && actor_y == player_y - 1) { //up
+					adjacent_actors.push_back(actor.nearby_dialogue);
+				} else if (actor_x == player_x + 1 && actor_y == player_y - 1) { //top right corner
+					adjacent_actors.push_back(actor.nearby_dialogue);
+				} else if (actor_x == player_x - 1 && actor_y == player_y) { //left
+					adjacent_actors.push_back(actor.nearby_dialogue);
+				} else if (actor_x == player_x + 1 && actor_y == player_y) { //right
+					adjacent_actors.push_back(actor.nearby_dialogue);
+				} else if (actor_x == player_x - 1 && actor_y == player_y + 1) { //bottom left corner
+					adjacent_actors.push_back(actor.nearby_dialogue);
+				} else if (actor_x == player_x && actor_y == player_y + 1) { //down
+					adjacent_actors.push_back(actor.nearby_dialogue);
+				} else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
+					adjacent_actors.push_back(actor.nearby_dialogue);
+				}
 			}
 		}
 	}
 
 	//render player last 
-	int player_x = player_position.x - cam_pos.x;
-	int player_y = player_position.y - cam_pos.y;
+	/*int player_x = player_position.x - cam_pos.x;
+	int player_y = player_position.y - cam_pos.y;*/
 	if (player_x >= 0 && player_x < cam_width && player_y >= 0 && player_y < cam_height) {
 		current_map[player_y][player_x] = 'p';
 	}
@@ -192,20 +216,19 @@ void Engine::Render()
 		std::cout << std::endl;
 	}
 
+	//checking for nearby dialogue (in the order they appear)
+	for (int i = 0; i < adjacent_actors.size(); i++) {
+		if (adjacent_actors[i] != "") {
+			std::cout << adjacent_actors[i] << std::endl;
+		}
+	}
+
 	//prompting next steps
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 	std::cout << "Please make a decision..." << std::endl;
 	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
-
-	//checking for nearby dialogue (if not empty and not a wall, its an npc
+			
 	
-	//for (const Actor& actor : hardcoded_actors) {
-	//	//if it matches them, print nearby dialogue
-	//	//
-	//	if (current_map[player_y - 1][player_x - 1] != actor.view) {
-	//		std::cout << actor.nearby_dialogue << std::endl;
-	//	}
-	//}
-	//top left corner
+	
 	
 }
