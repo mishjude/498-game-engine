@@ -244,9 +244,13 @@ void Engine::Render()
 		}
 	}
 
-	std::cout << contact_msg << std::endl;
-
+	if (contact_msg != "") {
+		std::cout << contact_msg << std::endl;
+	}
 	
+	//reset so it doesnt print every time
+	contact_msg = "";
+	contact = ' ';
 
 	//prompting next steps
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
