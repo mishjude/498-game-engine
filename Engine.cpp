@@ -216,7 +216,7 @@ void Engine::Render()
 
 				//check contact here ???
 				if (actor.view == contact) {
-					contact_msg = actor.contact_dialogue;
+					adjacent_actors.push_back(actor.contact_dialogue);
 				}
 			}
 		}
@@ -244,9 +244,9 @@ void Engine::Render()
 		}
 	}
 
-	if (contact_msg != "") {
+	/*if (contact_msg != "") {
 		std::cout << contact_msg << std::endl;
-	}
+	}*/
 	
 	//reset so it doesnt print every time
 	contact_msg = "";
