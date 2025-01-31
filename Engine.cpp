@@ -94,6 +94,10 @@ void Engine::Update()
 		if (current_map[wall_y][wall_x] == ' ') {
 			player_position += glm::ivec2(0, -1);
 		}
+		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
+			contact = current_map[wall_y][wall_x];
+			player_position += glm::ivec2(0, -1);
+		}
 
 	}
 	else if (user_input == "e") {
@@ -107,6 +111,10 @@ void Engine::Update()
 		if (current_map[wall_y][wall_x] == ' ') {
 			player_position += glm::ivec2(1, 0);
 		}
+		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
+			contact = current_map[wall_y][wall_x];
+			player_position += glm::ivec2(1, 0);
+		}
 	}
 	else if (user_input == "s") {
 		//width
@@ -117,6 +125,10 @@ void Engine::Update()
 		if (current_map[wall_y][wall_x] == ' ') {
 			player_position += glm::ivec2(0, 1);
 		}
+		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
+			contact = current_map[wall_y][wall_x];
+			player_position += glm::ivec2(0, 1);
+		}
 	}
 	else if (user_input == "w") {
 		//width
@@ -124,6 +136,10 @@ void Engine::Update()
 		//height
 		int wall_y = cam_height / 2;
 		if (current_map[wall_y][wall_x] == ' ') {
+			player_position += glm::ivec2(-1, 0);
+		}
+		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
+			contact = current_map[wall_y][wall_x];
 			player_position += glm::ivec2(-1, 0);
 		}
 	}
@@ -197,6 +213,11 @@ void Engine::Render()
 				} else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
 					adjacent_actors.push_back(actor.nearby_dialogue);
 				}
+
+				//check contact here ???
+				if (actor.view == contact) {
+					adjacent_actors.push_back(actor.contact_dialogue);
+				}
 			}
 		}
 	}
@@ -222,6 +243,8 @@ void Engine::Render()
 			std::cout << adjacent_actors[i] << std::endl;
 		}
 	}
+
+	
 
 	//prompting next steps
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
