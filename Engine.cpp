@@ -216,7 +216,7 @@ void Engine::Render()
 
 				//check contact here ???
 				if (actor.view == contact) {
-					adjacent_actors.push_back(actor.contact_dialogue);
+					contact_msg = actor.contact_dialogue;
 				}
 			}
 		}
@@ -243,6 +243,8 @@ void Engine::Render()
 			std::cout << adjacent_actors[i] << std::endl;
 		}
 	}
+
+	std::cout << contact_msg << std::endl;
 
 	
 
