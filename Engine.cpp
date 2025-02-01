@@ -288,7 +288,17 @@ void Engine::Render()
 		if (adjacent_actors[i] != "") {
 			std::cout << adjacent_actors[i] << std::endl;
 			if (adjacent_actors[i].find(score) != std::string::npos) {
-				player_score++;
+				bool found = false;
+				for (int j = 0; j < alr_score_up.size(); j++) {
+					if (adjacent_actors[i] == alr_score_up[j]) {// if it's in there, don't increase score
+						found = true;
+					}
+				}
+
+				if (!found) {
+					player_score++;
+					alr_score_up.push_back(adjacent_actors[i]);
+				}
 			}
 			else if (adjacent_actors[i].find(health) != std::string::npos) {
 				player_health--;

@@ -1,5 +1,7 @@
 #pragma once
 #include "glm.hpp"
+#include <vector>
+
 class Engine 
 {
 public:
@@ -20,4 +22,5 @@ private:
 	char current_map[9][13] = {};
 	char contact = ' ';
 	std::string contact_msg = "";
+	std::vector<std::string> alr_score_up;
 };
