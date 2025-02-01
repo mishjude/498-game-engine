@@ -98,6 +98,10 @@ void Engine::Update()
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(0, -1);
+
+			if (contact == 'd') {
+				contact_pos = { wall_x, wall_y };
+			}
 		}
 
 	}
@@ -115,6 +119,10 @@ void Engine::Update()
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(1, 0);
+
+			if (contact == 'd') {
+				contact_pos = { wall_x, wall_y };
+			}
 		}
 	}
 	else if (user_input == "s") {
@@ -129,6 +137,10 @@ void Engine::Update()
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(0, 1);
+
+			if (contact == 'd') {
+				contact_pos = { wall_x, wall_y };
+			}
 		}
 	}
 	else if (user_input == "w") {
@@ -142,6 +154,10 @@ void Engine::Update()
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(-1, 0);
+
+			if (contact == 'd') {
+				contact_pos = { wall_x, wall_y };
+			}
 		}
 	}
 	else {
@@ -226,17 +242,19 @@ void Engine::Render()
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
 	for (const Actor& actor : hardcoded_actors) {
+		int actor_x = actor.position.x - cam_pos.x;
+		int actor_y = actor.position.y - cam_pos.y;
 		//if actor is in bounds
 		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
 			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
 			if (actor.actor_name != "player") { //making sure other actors are updated first
-				int actor_x = actor.position.x - cam_pos.x;
-				int actor_y = actor.position.y - cam_pos.y;
+				/*int actor_x = actor.position.x - cam_pos.x;
+				int actor_y = actor.position.y - cam_pos.y;*/
 				//if it's empty, render them in
 				if (current_map[actor_y][actor_x] == ' ') { 
 					current_map[actor_y][actor_x] = actor.view;
 				}
-
+				
 				//maybe check here if they're adjacent to the player ?
 				//top left corner 
 				if (actor_x == player_x - 1 && actor_y == player_y - 1) {
@@ -259,7 +277,14 @@ void Engine::Render()
 
 				//check contact here ???
 				if (actor.view == contact) {
-					adjacent_actors.push_back(actor.contact_dialogue);
+					if (contact == 'd') { //if ur in contact with the door, check the position (prevents adding both door win messages)
+						if (actor_x == player_x && actor_y == player_y) {
+							adjacent_actors.push_back(actor.contact_dialogue);
+						}
+					}
+					else { 
+						adjacent_actors.push_back(actor.contact_dialogue);
+					}
 				}
 			}
 		}
