@@ -157,6 +157,10 @@ void Engine::Update()
 		invalid = true;
 	}
 
+	if (Is_Valid_Move(new_player_position)) {
+		player_position = new_player_position;
+	}
+
 	//NPC movement
 	for (Actor& actor : hardcoded_actors) {
 		if (actor.actor_name != "player") {
@@ -164,6 +168,9 @@ void Engine::Update()
 			if (new_position != actor.position) { //if its a non-moving actor no need to check 
 				if (Is_Valid_Move(new_position)) {
 					actor.position = new_position;
+					if (actor.position == player_position) {
+						contact = actor.view;
+					}
 				}
 				else {
 					//reverse velocity
@@ -172,10 +179,6 @@ void Engine::Update()
 			}
 			
 		}
-	}
-
-	if (Is_Valid_Move(new_player_position)) {
-		player_position = new_player_position;
 	}
 
 }
