@@ -76,6 +76,7 @@ void Engine::Input()
 
 void Engine::Update()
 {
+	glm::ivec2 new_player_position = player_position;
 	
 	if (user_input == "quit") {
 		std::cout << game_over_bad_message;
@@ -92,11 +93,11 @@ void Engine::Update()
 
 		//adjust to check if an actor is a blocking actor or not 
 		if (current_map[wall_y][wall_x] == ' ') {
-			player_position += glm::ivec2(0, -1);
+			new_player_position += glm::ivec2(0, -1);
 		}
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
-			player_position += glm::ivec2(0, -1);
+			new_player_position += glm::ivec2(0, -1);
 		}
 
 	}
@@ -109,11 +110,11 @@ void Engine::Update()
 		//std::cout << wall_y << " " << wall_x << std::endl;
 
 		if (current_map[wall_y][wall_x] == ' ') {
-			player_position += glm::ivec2(1, 0);
+			new_player_position += glm::ivec2(1, 0);
 		}
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
-			player_position += glm::ivec2(1, 0);
+			new_player_position += glm::ivec2(1, 0);
 		}
 	}
 	else if (user_input == "s") {
@@ -123,11 +124,11 @@ void Engine::Update()
 		int wall_y = cam_height / 2 + 1;
 
 		if (current_map[wall_y][wall_x] == ' ') {
-			player_position += glm::ivec2(0, 1);
+			new_player_position += glm::ivec2(0, 1);
 		}
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
-			player_position += glm::ivec2(0, 1);
+			new_player_position += glm::ivec2(0, 1);
 		}
 	}
 	else if (user_input == "w") {
@@ -136,11 +137,11 @@ void Engine::Update()
 		//height
 		int wall_y = cam_height / 2;
 		if (current_map[wall_y][wall_x] == ' ') {
-			player_position += glm::ivec2(-1, 0);
+			new_player_position += glm::ivec2(-1, 0);
 		}
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
-			player_position += glm::ivec2(-1, 0);
+			new_player_position += glm::ivec2(-1, 0);
 		}
 	}
 	else {
@@ -173,7 +174,9 @@ void Engine::Update()
 		}
 	}
 
-
+	if (Is_Valid_Move(new_player_position)) {
+		player_position = new_player_position;
+	}
 
 }
 
