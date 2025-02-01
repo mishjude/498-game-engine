@@ -156,7 +156,44 @@ void Engine::Update()
 		invalid = true;
 	}
 
+	//NPC movement
+	for (Actor& actor : hardcoded_actors) {
+		if (actor.actor_name != "player") {
+			glm::ivec2 new_position = actor.position + actor.velocity;
+			if (new_position != actor.position) { //if its a non-moving actor no need to check 
+				if (Is_Valid_Move(new_position)) {
+					actor.position = new_position;
+				}
+				else {
+					//reverse velocity
+					actor.velocity = -actor.velocity;
+				}
+			}
+			
+		}
+	}
 
+
+
+}
+
+bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
+{
+	//if within bounds/is a wall
+	if (new_position.x < 0 || new_position.x >= HARDCODED_MAP_WIDTH || new_position.y < 0 || new_position.y >= HARDCODED_MAP_HEIGHT) {
+		return false;
+	}
+	else if (hardcoded_map[new_position.y][new_position.x] == 'b') {
+		return false;
+	}
+
+	//if blocked by blocking actor
+	for (const Actor& actor : hardcoded_actors) {
+		if (actor.position == new_position && actor.blocking) { // if it's not a blocking actor, then can be written over
+			return false;
+		}
+	}
+	return true;
 }
 
 void Engine::Render()
@@ -243,11 +280,6 @@ void Engine::Render()
 			std::cout << adjacent_actors[i] << std::endl;
 		}
 	}
-
-	/*if (contact_msg != "") {
-		std::cout << contact_msg << std::endl;
-	}*/
-	
 	//reset so it doesnt print every time
 	contact_msg = "";
 	contact = ' ';
@@ -256,8 +288,5 @@ void Engine::Render()
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 	std::cout << "Please make a decision..." << std::endl;
 	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
-			
-	
-	
-	
+				
 }

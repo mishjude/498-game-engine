@@ -7,6 +7,7 @@ public:
 	void Input();
 	void Update();
 	void Render();
+	bool Is_Valid_Move(const glm::ivec2& new_position);
 private:
 	bool running = true;
 	bool invalid = false;
