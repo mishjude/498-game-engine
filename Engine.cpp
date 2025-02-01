@@ -260,8 +260,6 @@ void Engine::Render()
 	}
 
 	//render player last 
-	/*int player_x = player_position.x - cam_pos.x;
-	int player_y = player_position.y - cam_pos.y;*/
 	if (player_x >= 0 && player_x < cam_width && player_y >= 0 && player_y < cam_height) {
 		current_map[player_y][player_x] = 'p';
 	}
@@ -274,6 +272,7 @@ void Engine::Render()
 		std::cout << std::endl;
 	}
 
+	//checking for substrings
 	std::string score = "[score up]";
 	std::string health = "[health down]";
 	std::string win = "[you win]";
@@ -281,7 +280,6 @@ void Engine::Render()
 
 	//if prompting next steps or not
 	bool cont = true;
-
 	bool won = false;
 	bool lost = true;
 
@@ -327,7 +325,5 @@ void Engine::Render()
 	else if (player_health <= 0) {
 		std::cout << game_over_bad_message << std::endl;
 		exit(0);
-	}
-	
-				
+	}			
 }
