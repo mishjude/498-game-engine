@@ -274,19 +274,60 @@ void Engine::Render()
 		std::cout << std::endl;
 	}
 
+	std::string score = "[score up]";
+	std::string health = "[health down]";
+	std::string win = "[you win]";
+	std::string lose = "[game over]";
+
+	//if prompting next steps or not
+	bool cont = true;
+
+	bool won = false;
+	bool lost = true;
+
 	//checking for nearby dialogue (in the order they appear)
 	for (int i = 0; i < adjacent_actors.size(); i++) {
 		if (adjacent_actors[i] != "") {
 			std::cout << adjacent_actors[i] << std::endl;
+			if (adjacent_actors[i].find(score) != std::string::npos) {
+				player_score++;
+			}
+			else if (adjacent_actors[i].find(health) != std::string::npos) {
+				player_health--;
+			}
+			else if (adjacent_actors[i].find(win) != std::string::npos) {
+				cont = false;
+				won = true;
+			}
+			else if (adjacent_actors[i].find(lose) != std::string::npos) {
+				cont = false;
+				lost = true;
+			}
 		}
 	}
 	//reset so it doesnt print every time
 	contact_msg = "";
 	contact = ' ';
 
-	//prompting next steps
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
-	std::cout << "Please make a decision..." << std::endl;
-	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+
+	//prompting next steps
+	if (cont && player_health > 0) {
+		std::cout << "Please make a decision..." << std::endl;
+		std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+	}
+	else if (won) {
+		std::cout << game_over_good_message << std::endl;
+		exit(0);
+	}
+	else if (lost) {
+		std::cout << game_over_bad_message << std::endl;
+		exit(0);
+	}
+	else if (player_health <= 0) {
+		std::cout << game_over_bad_message << std::endl;
+		exit(0);
+	}
+	
 				
 }
