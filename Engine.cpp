@@ -98,10 +98,6 @@ void Engine::Update()
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(0, -1);
-
-			if (contact == 'd') {
-				contact_pos = { wall_x, wall_y };
-			}
 		}
 
 	}
@@ -111,18 +107,12 @@ void Engine::Update()
 		//height
 		int wall_y = cam_height / 2;
 
-		//std::cout << wall_y << " " << wall_x << std::endl;
-
 		if (current_map[wall_y][wall_x] == ' ') {
 			new_player_position += glm::ivec2(1, 0);
 		}
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(1, 0);
-
-			if (contact == 'd') {
-				contact_pos = { wall_x, wall_y };
-			}
 		}
 	}
 	else if (user_input == "s") {
@@ -137,10 +127,6 @@ void Engine::Update()
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(0, 1);
-
-			if (contact == 'd') {
-				contact_pos = { wall_x, wall_y };
-			}
 		}
 	}
 	else if (user_input == "w") {
@@ -154,10 +140,6 @@ void Engine::Update()
 		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
 			contact = current_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(-1, 0);
-
-			if (contact == 'd') {
-				contact_pos = { wall_x, wall_y };
-			}
 		}
 	}
 	else {
@@ -223,7 +205,6 @@ void Engine::Render()
 	//centered on player
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - cam_width / 2, player_position.y - cam_height / 2);
 
-	
 	//hardcoded map view 
 	for (int i = cam_pos.y; i < cam_pos.y + cam_height; i++) {
 		for (int j = cam_pos.x; j < cam_pos.x + cam_width; j++) {
@@ -239,6 +220,7 @@ void Engine::Render()
 	std::vector<std::string> adjacent_actors;
 	int player_x = player_position.x - cam_pos.x;
 	int player_y = player_position.y - cam_pos.y;
+
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
 	for (const Actor& actor : hardcoded_actors) {
@@ -248,8 +230,6 @@ void Engine::Render()
 		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
 			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
 			if (actor.actor_name != "player") { //making sure other actors are updated first
-				/*int actor_x = actor.position.x - cam_pos.x;
-				int actor_y = actor.position.y - cam_pos.y;*/
 				//if it's empty, render them in
 				if (current_map[actor_y][actor_x] == ' ') { 
 					current_map[actor_y][actor_x] = actor.view;

@@ -22,6 +22,5 @@ private:
 	char current_map[9][13] = {};
 	char contact = ' ';
 	std::string contact_msg = "";
-	glm::ivec2 contact_pos;
 	std::vector<std::string> alr_score_up;
 };
