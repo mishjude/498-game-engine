@@ -59,7 +59,7 @@ void Engine::GameLoop()
 
 		Update();
 
-		if (running && !invalid) {
+		if (running) {
 			Render();
 		}
 
@@ -142,22 +142,20 @@ void Engine::Update()
 			new_player_position += glm::ivec2(-1, 0);
 		}
 	}
-	else {
-		for (int k = 0; k < cam_height; k++) {
-			for (int l = 0; l < cam_width; l++) {
-				std::cout << current_map[k][l];
-			}
-			std::cout << std::endl;
-		}
-		std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
-		std::cout << "Please make a decision..." << std::endl;
-		std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
-		invalid = true;
-	}
+	//else {
 
-	if (Is_Valid_Move(new_player_position)) {
-		player_position = new_player_position;
-	}
+	//	//dont want it to print it 
+	//	for (int k = 0; k < cam_height; k++) {
+	//		for (int l = 0; l < cam_width; l++) {
+	//			std::cout << current_map[k][l];
+	//		}
+	//		std::cout << std::endl;
+	//	}
+	//	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+	//	std::cout << "Please make a decision..." << std::endl;
+	//	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+	//	invalid = true;
+	//}
 
 	//NPC movement
 	for (Actor& actor : hardcoded_actors) {
@@ -177,6 +175,10 @@ void Engine::Update()
 			}
 			
 		}
+	}
+
+	if (Is_Valid_Move(new_player_position)) {
+		player_position = new_player_position;
 	}
 
 }
@@ -256,15 +258,23 @@ void Engine::Render()
 				}
 
 				//check contact here ???
+				//if (actor.view == contact) {
+				//	if (contact == 'd') { //if ur in contact with the door, check the position (prevents adding both door win messages)
+				//		if (actor_x == player_x && actor_y == player_y) {
+				//			adjacent_actors.push_back(actor.contact_dialogue);
+				//		}
+				//	}
+				//	else { 
+				//		adjacent_actors.push_back(actor.contact_dialogue);
+				//	}
+				//}
+
 				if (actor.view == contact) {
-					if (contact == 'd') { //if ur in contact with the door, check the position (prevents adding both door win messages)
-						if (actor_x == player_x && actor_y == player_y) {
-							adjacent_actors.push_back(actor.contact_dialogue);
-						}
-					}
-					else { 
+				
+					if (actor_x == player_x && actor_y == player_y) {
 						adjacent_actors.push_back(actor.contact_dialogue);
 					}
+					
 				}
 			}
 		}
