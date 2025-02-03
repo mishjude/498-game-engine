@@ -76,6 +76,42 @@ void Engine::Input()
 
 void Engine::Update()
 {
+	glm::ivec2 cam_pos = glm::ivec2(player_position.x - cam_width / 2, player_position.y - cam_height / 2);
+
+	//NPC movement
+	for (Actor& actor : hardcoded_actors) {
+		if (actor.actor_name != "player") {
+			glm::ivec2 new_position = actor.position + actor.velocity;
+			if (new_position != actor.position) { //if its a non-moving actor no need to check 
+				if (Is_Valid_Move(new_position)) {
+					//reset prev position
+					int actor_x = actor.position.x - cam_pos.x;
+					int actor_y = actor.position.y - cam_pos.y;
+					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
+						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
+						current_map[actor_y][actor_x] = ' ';
+					} 
+					actor.position = new_position;
+					actor_x = actor.position.x - cam_pos.x;
+					actor_y = actor.position.y - cam_pos.y;
+					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
+						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
+						current_map[actor_y][actor_x] = actor.view;
+					}
+
+					if (actor.position == player_position) {
+						contact = actor.view;
+					}
+				}
+				else {
+					//reverse velocity
+					actor.velocity = -actor.velocity;
+				}
+			}
+
+		}
+	}
+
 	glm::ivec2 new_player_position = player_position;
 	
 	if (user_input == "quit") {
@@ -142,40 +178,8 @@ void Engine::Update()
 			new_player_position += glm::ivec2(-1, 0);
 		}
 	}
-	//else {
-
-	//	//dont want it to print it 
-	//	for (int k = 0; k < cam_height; k++) {
-	//		for (int l = 0; l < cam_width; l++) {
-	//			std::cout << current_map[k][l];
-	//		}
-	//		std::cout << std::endl;
-	//	}
-	//	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
-	//	std::cout << "Please make a decision..." << std::endl;
-	//	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
-	//	invalid = true;
-	//}
-
-	//NPC movement
-	for (Actor& actor : hardcoded_actors) {
-		if (actor.actor_name != "player") {
-			glm::ivec2 new_position = actor.position + actor.velocity;
-			if (new_position != actor.position) { //if its a non-moving actor no need to check 
-				if (Is_Valid_Move(new_position)) {
-					actor.position = new_position;
-					if (actor.position == player_position) {
-						contact = actor.view;
-					}
-				}
-				else {
-					//reverse velocity
-					actor.velocity = -actor.velocity;
-				}
-			}
-			
-		}
-	}
+	
+	
 
 	if (Is_Valid_Move(new_player_position)) {
 		player_position = new_player_position;
@@ -257,17 +261,7 @@ void Engine::Render()
 					adjacent_actors.push_back(actor.nearby_dialogue);
 				}
 
-				//check contact here ???
-				//if (actor.view == contact) {
-				//	if (contact == 'd') { //if ur in contact with the door, check the position (prevents adding both door win messages)
-				//		if (actor_x == player_x && actor_y == player_y) {
-				//			adjacent_actors.push_back(actor.contact_dialogue);
-				//		}
-				//	}
-				//	else { 
-				//		adjacent_actors.push_back(actor.contact_dialogue);
-				//	}
-				//}
+				
 
 				if (actor.view == contact) {
 				
