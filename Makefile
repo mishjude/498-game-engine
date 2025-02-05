@@ -1,8 +1,8 @@
 CXX = clang++
 CXXFLAGS = -O2 -Wall -g
-INCLUDE_DIRS = -I./$(ProjectDir)/glm/glm;%(AdditionalIncludeDirectories)
-LIBRARY_DIRS = -L./lib
-LIBRARIES = -lSomeLibrary  # Replace with actual libraries you need
+INCLUDE_DIRS = -I./$(ProjectDir)/glm/glm
+LIBRARY_DIRS =
+LIBRARIES =
 
 # Sources and object files
 SOURCES = main.cpp Engine.cpp  
