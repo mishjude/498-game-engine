@@ -9,18 +9,18 @@ SOURCES = main.cpp Engine.cpp
 OBJECTS = $(SOURCES:.cpp=.o)
 TARGET = game_engine_linux
 
-#with tabs now hopefully
+#with tabs now
 # Default target: build the executable
 $(TARGET): $(OBJECTS)
-    $(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJECTS) $(LIBRARY_DIRS) $(LIBRARIES)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJECTS) $(LIBRARY_DIRS) $(LIBRARIES)
 
 # Rule to compile .cpp files into .o files
 %.o: %.cpp
-    $(CXX) $(CXXFLAGS) $(INCLUDE_DIRS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) $(INCLUDE_DIRS) -c $< -o $@
 
 # Clean rule: remove object files and executable
 clean:
-    rm -f $(OBJECTS) $(TARGET)
+	rm -f $(OBJECTS) $(TARGET)
 
 # Phony target for convenience (not actually files)
 .PHONY: clean
