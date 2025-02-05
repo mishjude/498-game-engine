@@ -1,6 +1,6 @@
 CXX = clang++
 CXXFLAGS = -O2 -Wall -g
-INCLUDE_DIRS = -I./$(ProjectDir)\glm\glm;%(AdditionalIncludeDirectories)
+INCLUDE_DIRS = -I./$(ProjectDir)/glm/glm;%(AdditionalIncludeDirectories)
 LIBRARY_DIRS = -L./lib
 LIBRARIES = -lSomeLibrary  # Replace with actual libraries you need
 
