@@ -1,6 +1,7 @@
 #pragma once
 #include "glm.hpp"
 #include <vector>
+#include "rapidjson/document.h"
 
 class Engine 
 {
