@@ -125,7 +125,9 @@ void Engine::Update()
 	glm::ivec2 new_player_position = player_position;
 	
 	if (user_input == "quit") {
-		std::cout << game_over_bad_message;
+		if (engine_check.actual_game_over_bad_message != "") {
+			std::cout << engine_check.actual_game_over_bad_message;
+		}
 		running = false;
 	}
 	else if (user_input == "n") {
@@ -350,15 +352,21 @@ void Engine::Render()
 		std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
 	}
 	else if (won) {
-		std::cout << game_over_good_message;
+		if (engine_check.actual_game_over_good_message != "") {
+			std::cout << engine_check.actual_game_over_good_message;
+		}
 		exit(0);
 	}
 	else if (lost) {
-		std::cout << game_over_bad_message;
+		if (engine_check.actual_game_over_bad_message != "") {
+			std::cout << engine_check.actual_game_over_bad_message;
+		}
 		exit(0);
 	}
 	else if (player_health <= 0) {
-		std::cout << game_over_bad_message;
+		if (engine_check.actual_game_over_bad_message != "") {
+			std::cout << engine_check.actual_game_over_bad_message;
+		}
 		exit(0);
 	}			
 }

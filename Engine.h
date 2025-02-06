@@ -2,6 +2,7 @@
 #include "glm.hpp"
 #include <vector>
 #include "rapidjson/document.h"
+#include "EngineUtils.h"
 
 class Engine 
 {
