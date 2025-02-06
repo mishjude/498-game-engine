@@ -19,6 +19,7 @@ class EngineUtils {
 		std::string actual_game_start_message;
 		std::string actual_game_over_bad_message;
 		std::string actual_game_over_good_message;
+
 		static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 		{
 			FILE* file_pointer = nullptr;
