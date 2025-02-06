@@ -3,11 +3,21 @@
 #include <vector>
 #include "Engine.h"
 #include "MapHeader.h"
+#include "EngineUtils.h"
 
 void Engine::GameLoop()
 {
 	//initial rendering
-	std::cout << game_start_message << std::endl;
+	engine_check.checkResourcesDir();
+	engine_check.checkGameConfigFile();
+	engine_check.loadGameConfig();
+	
+	//print the new start message if it exists
+	if (engine_check.actual_game_start_message != "") {
+		std::cout << engine_check.actual_game_start_message << std::endl;
+	}
+
+	
 	std::cout << initial_render << std::endl;
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 	std::cout << "Please make a decision..." << std::endl;

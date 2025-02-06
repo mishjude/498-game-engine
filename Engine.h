@@ -11,6 +11,7 @@ public:
 	void Update();
 	void Render();
 	bool Is_Valid_Move(const glm::ivec2& new_position);
+
 private:
 	bool running = true;
 	bool invalid = false;
@@ -24,4 +25,5 @@ private:
 	char contact = ' ';
 	std::string contact_msg = "";
 	std::vector<std::string> alr_score_up;
+	EngineUtils engine_check;
 };
