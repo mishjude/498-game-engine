@@ -16,9 +16,9 @@ namespace fs = std::filesystem;
 
 class EngineUtils {
 	public:
-		std::string game_start_message;
-		std::string game_over_bad_message;
-		std::string game_over_good_message;
+		std::string actual_game_start_message;
+		std::string actual_game_over_bad_message;
+		std::string actual_game_over_good_message;
 		static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 		{
 			FILE* file_pointer = nullptr;
@@ -53,17 +53,17 @@ class EngineUtils {
 		}
 
 		void loadGameConfig() {
-			rapidjson::Document config;
-			EngineUtils::ReadJsonFile("resources/game.config", config);
+			rapidjson::Document gameDoc;
+			EngineUtils::ReadJsonFile("resources/game.config", gameDoc);
 
-			if (config.HasMember("game_start_message")) {
-				game_start_message = config["game_start_message"].GetString();
+			if (gameDoc.HasMember("game_start_message")) {
+				actual_game_start_message = gameDoc["game_start_message"].GetString();
 			}
-			if (config.HasMember("game_over_bad_message")) {
-				game_over_bad_message = config["game_over_bad_message"].GetString();
+			if (gameDoc.HasMember("game_over_bad_message")) {
+				actual_game_over_bad_message = gameDoc["game_over_bad_message"].GetString();
 			}
-			if (config.HasMember("game_over_good_message")) {
-				game_over_good_message = config["game_over_good_message"].GetString();
+			if (gameDoc.HasMember("game_over_good_message")) {
+				actual_game_over_good_message = gameDoc["game_over_good_message"].GetString();
 			}
 		}
 };
