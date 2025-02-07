@@ -19,6 +19,8 @@ class EngineUtils {
 		std::string actual_game_start_message = "";
 		std::string actual_game_over_bad_message = "";
 		std::string actual_game_over_good_message = "";
+		int actual_cam_width = -1;
+		int actual_cam_height = -1;
 
 		static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 		{
@@ -65,6 +67,19 @@ class EngineUtils {
 			}
 			if (gameDoc.HasMember("game_over_good_message")) {
 				actual_game_over_good_message = gameDoc["game_over_good_message"].GetString();
+			}
+		}
+
+		void loadRenderConfig() {
+			rapidjson::Document renderDoc;
+			EngineUtils::ReadJsonFile("resources/rendering.config", renderDoc);
+
+			if (renderDoc.HasMember("x_resolution")) {
+				actual_cam_width = renderDoc["x_resolution"].GetInt();
+			}
+
+			if (renderDoc.HasMember("y_resolution")) {
+				actual_cam_height = renderDoc["y_resolution"].GetInt();
 			}
 		}
 };
