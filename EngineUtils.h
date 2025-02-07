@@ -19,8 +19,8 @@ class EngineUtils {
 		std::string actual_game_start_message = "";
 		std::string actual_game_over_bad_message = "";
 		std::string actual_game_over_good_message = "";
-		int actual_cam_width = -1;
-		int actual_cam_height = -1;
+		int actual_cam_width = 13;
+		int actual_cam_height = 9;
 
 		static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 		{
