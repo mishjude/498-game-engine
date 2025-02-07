@@ -3,6 +3,7 @@
 #include <vector>
 #include "Engine.h"
 #include "MapHeader.h"
+#include "EngineUtils.h"
 
 void Engine::GameLoop()
 {
@@ -10,15 +11,18 @@ void Engine::GameLoop()
 	engine_check.checkResourcesDir();
 	engine_check.checkGameConfigFile();
 	engine_check.loadGameConfig();
-	engine_check.loadRenderConfig();
-	
+
 	//print the new start message if it exists
 	if (engine_check.actual_game_start_message != "") {
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
 
-	//maybe try to update player position
-	
+
+	std::cout << initial_render << std::endl;
+	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+	std::cout << "Please make a decision..." << std::endl;
+	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+
 	//centered on player
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - cam_width / 2, player_position.y - cam_height / 2);
 
@@ -59,20 +63,6 @@ void Engine::GameLoop()
 		current_map[player_y][player_x] = 'p';
 	}
 
-	//print initial render
-	for (int k = 0; k < cam_height; k++) {
-		for (int l = 0; l < cam_width; l++) {
-			std::cout << current_map[k][l];
-		}
-		std::cout << std::endl;
-	}
-	
-	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
-	std::cout << "Please make a decision..." << std::endl;
-	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
-
-	
-
 	while (running) {
 
 		Input();
@@ -84,8 +74,8 @@ void Engine::GameLoop()
 		}
 
 		invalid = false;
-		
-		
+
+
 	}
 }
 
@@ -110,7 +100,7 @@ void Engine::Update()
 					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
 						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
 						current_map[actor_y][actor_x] = ' ';
-					} 
+					}
 					actor.position = new_position;
 					actor_x = actor.position.x - cam_pos.x;
 					actor_y = actor.position.y - cam_pos.y;
@@ -133,7 +123,7 @@ void Engine::Update()
 	}
 
 	glm::ivec2 new_player_position = player_position;
-	
+
 	if (user_input == "quit") {
 		if (engine_check.actual_game_over_bad_message != "") {
 			std::cout << engine_check.actual_game_over_bad_message;
@@ -200,8 +190,8 @@ void Engine::Update()
 			new_player_position += glm::ivec2(-1, 0);
 		}
 	}
-	
-	
+
+
 
 	if (Is_Valid_Move(new_player_position)) {
 		player_position = new_player_position;
@@ -259,38 +249,45 @@ void Engine::Render()
 			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
 			if (actor.actor_name != "player") { //making sure other actors are updated first
 				//if it's empty, render them in
-				if (current_map[actor_y][actor_x] == ' ') { 
+				if (current_map[actor_y][actor_x] == ' ') {
 					current_map[actor_y][actor_x] = actor.view;
 				}
-				
+
 				//maybe check here if they're adjacent to the player ?
 				//top left corner 
 				if (actor_x == player_x - 1 && actor_y == player_y - 1) {
 					adjacent_actors.push_back(actor.nearby_dialogue);
-				} else if (actor_x == player_x && actor_y == player_y - 1) { //up
+				}
+				else if (actor_x == player_x && actor_y == player_y - 1) { //up
 					adjacent_actors.push_back(actor.nearby_dialogue);
-				} else if (actor_x == player_x + 1 && actor_y == player_y - 1) { //top right corner
+				}
+				else if (actor_x == player_x + 1 && actor_y == player_y - 1) { //top right corner
 					adjacent_actors.push_back(actor.nearby_dialogue);
-				} else if (actor_x == player_x - 1 && actor_y == player_y) { //left
+				}
+				else if (actor_x == player_x - 1 && actor_y == player_y) { //left
 					adjacent_actors.push_back(actor.nearby_dialogue);
-				} else if (actor_x == player_x + 1 && actor_y == player_y) { //right
+				}
+				else if (actor_x == player_x + 1 && actor_y == player_y) { //right
 					adjacent_actors.push_back(actor.nearby_dialogue);
-				} else if (actor_x == player_x - 1 && actor_y == player_y + 1) { //bottom left corner
+				}
+				else if (actor_x == player_x - 1 && actor_y == player_y + 1) { //bottom left corner
 					adjacent_actors.push_back(actor.nearby_dialogue);
-				} else if (actor_x == player_x && actor_y == player_y + 1) { //down
+				}
+				else if (actor_x == player_x && actor_y == player_y + 1) { //down
 					adjacent_actors.push_back(actor.nearby_dialogue);
-				} else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
+				}
+				else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
 					adjacent_actors.push_back(actor.nearby_dialogue);
 				}
 
-				
+
 
 				if (actor.view == contact) {
-				
+
 					if (actor_x == player_x && actor_y == player_y) {
 						adjacent_actors.push_back(actor.contact_dialogue);
 					}
-					
+
 				}
 			}
 		}
@@ -378,5 +375,5 @@ void Engine::Render()
 			std::cout << engine_check.actual_game_over_bad_message;
 		}
 		exit(0);
-	}			
+	}
 }
