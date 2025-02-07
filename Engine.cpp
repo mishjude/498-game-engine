@@ -17,11 +17,11 @@ void Engine::GameLoop()
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
 
-	if (engine_check.actual_cam_width != -1) {
+	if (engine_check.actual_cam_width != 0) {
 		cam_width = engine_check.actual_cam_width;
 	}
 
-	if (engine_check.actual_cam_height != -1) {
+	if (engine_check.actual_cam_height != 0) {
 		cam_height = engine_check.actual_cam_height;
 	}
 
