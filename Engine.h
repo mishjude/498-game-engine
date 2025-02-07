@@ -22,7 +22,7 @@ private:
 	int player_score = 0;
 	int cam_width = 13;
 	int cam_height = 9;
-	std::vector<std::vector<char>> current_map;
+	std::vector<std::vector<char>> current_map = std::vector<std::vector<char>>(9, std::vector<char>(13, ' '));
 	char contact = ' ';
 	std::string contact_msg = "";
 	std::vector<std::string> alr_score_up;

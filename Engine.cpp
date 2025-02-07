@@ -21,7 +21,7 @@ void Engine::GameLoop()
 	/*cam_height = engine_check.actual_cam_height;
 	cam_width = engine_check.actual_cam_width;*/
 
-	current_map.resize(cam_height, std::vector<char>(cam_width, ' '));
+	/*current_map.resize(cam_height, std::vector<char>(cam_width, ' '));*/
 
 	//maybe try to update player position
 	
