@@ -17,10 +17,13 @@ void Engine::GameLoop()
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
 
-	cam_height = engine_check.actual_cam_height;
-	cam_width = engine_check.actual_cam_width;
+
+	/*cam_height = engine_check.actual_cam_height;
+	cam_width = engine_check.actual_cam_width;*/
 
 	current_map.resize(cam_height, std::vector<char>(cam_width, ' '));
+
+	//maybe try to update player position
 	
 	//centered on player
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - cam_width / 2, player_position.y - cam_height / 2);
@@ -30,11 +33,7 @@ void Engine::GameLoop()
 	for (int i = cam_pos.y; i < cam_pos.y + cam_height; i++) {
 		for (int j = cam_pos.x; j < cam_pos.x + cam_width; j++) {
 			if (i >= 0 && i < HARDCODED_MAP_HEIGHT && j >= 0 && j < HARDCODED_MAP_WIDTH) { //make sure not accessing out of bounds?
-				if (i - cam_pos.y >= 0 && i - cam_pos.y < cam_height &&
-					j - cam_pos.x >= 0 && j - cam_pos.x < cam_width) {
-					current_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
-				}
-
+				current_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
 			}
 			else {
 				current_map[i - cam_pos.y][j - cam_pos.x] = ' ';
@@ -63,9 +62,7 @@ void Engine::GameLoop()
 	int player_x = player_position.x - cam_pos.x;
 	int player_y = player_position.y - cam_pos.y;
 	if (player_x >= 0 && player_x < cam_width && player_y >= 0 && player_y < cam_height) {
-		if (player_x >= 0 && player_x < cam_width && player_y >= 0 && player_y < cam_height) {
-			current_map[player_y][player_x] = 'p';
-		}
+		current_map[player_y][player_x] = 'p';
 	}
 
 	//print initial render
@@ -79,6 +76,8 @@ void Engine::GameLoop()
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 	std::cout << "Please make a decision..." << std::endl;
 	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+
+	
 
 	while (running) {
 
