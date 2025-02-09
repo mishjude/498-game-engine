@@ -5,36 +5,35 @@
 #include "MapHeader.h"
 #include "EngineUtils.h"
 
+
 void Engine::GameLoop()
 {
 	//initial rendering
 	engine_check.checkResourcesDir();
 	engine_check.checkGameConfigFile();
 	engine_check.loadGameConfig();
+	engine_check.loadRenderConfig();
 
 	//print the new start message if it exists
 	if (engine_check.actual_game_start_message != "") {
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
 
+	actual_curr_map = std::vector<std::vector<char>>(engine_check.actual_cam_height, std::vector<char>(engine_check.actual_cam_width, ' '));
 
-	std::cout << initial_render << std::endl;
-	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
-	std::cout << "Please make a decision..." << std::endl;
-	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
 
 	//centered on player
-	glm::ivec2 cam_pos = glm::ivec2(player_position.x - cam_width / 2, player_position.y - cam_height / 2);
+	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
 
 
 	//hardcoded map view 
-	for (int i = cam_pos.y; i < cam_pos.y + cam_height; i++) {
-		for (int j = cam_pos.x; j < cam_pos.x + cam_width; j++) {
+	for (int i = cam_pos.y; i < cam_pos.y + engine_check.actual_cam_height; i++) {
+		for (int j = cam_pos.x; j < cam_pos.x + engine_check.actual_cam_width; j++) {
 			if (i >= 0 && i < HARDCODED_MAP_HEIGHT && j >= 0 && j < HARDCODED_MAP_WIDTH) { //make sure not accessing out of bounds?
-				current_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
+				actual_curr_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
 			}
 			else {
-				current_map[i - cam_pos.y][j - cam_pos.x] = ' ';
+				actual_curr_map[i - cam_pos.y][j - cam_pos.x] = ' ';
 			}
 		}
 	}
@@ -43,14 +42,14 @@ void Engine::GameLoop()
 	//if player and actors want to go to same spot, the other actor gets to that spot 
 	for (const Actor& actor : hardcoded_actors) {
 		//if actor is in bounds
-		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
-			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
+		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
+			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor.actor_name != "player") { //making sure other actors are updated first
 				int actor_x = actor.position.x - cam_pos.x;
 				int actor_y = actor.position.y - cam_pos.y;
 				//if it's empty, render them in
-				if (current_map[actor_y][actor_x] == ' ') {
-					current_map[actor_y][actor_x] = actor.view;
+				if (actual_curr_map[actor_y][actor_x] == ' ') {
+					actual_curr_map[actor_y][actor_x] = actor.view;
 				}
 			}
 		}
@@ -59,9 +58,24 @@ void Engine::GameLoop()
 	//render player last -- def need some sort of if statement here (or earlier) to make sure players cant move to unwalkable spots
 	int player_x = player_position.x - cam_pos.x;
 	int player_y = player_position.y - cam_pos.y;
-	if (player_x >= 0 && player_x < cam_width && player_y >= 0 && player_y < cam_height) {
-		current_map[player_y][player_x] = 'p';
+	if (player_x >= 0 && player_x < engine_check.actual_cam_width && player_y >= 0 && player_y < engine_check.actual_cam_height) {
+		actual_curr_map[player_y][player_x] = 'p';
 	}
+
+	//print map
+	for (int k = 0; k < engine_check.actual_cam_height; k++) {
+		for (int l = 0; l < engine_check.actual_cam_width; l++) {
+			std::cout << actual_curr_map[k][l];
+		}
+		std::cout << std::endl;
+	}
+
+	//std::cout << initial_render << std::endl;
+	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+	std::cout << "Please make a decision..." << std::endl;
+	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+
+
 
 	while (running) {
 
@@ -86,7 +100,7 @@ void Engine::Input()
 
 void Engine::Update()
 {
-	glm::ivec2 cam_pos = glm::ivec2(player_position.x - cam_width / 2, player_position.y - cam_height / 2);
+	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
 
 	//NPC movement
 	for (Actor& actor : hardcoded_actors) {
@@ -97,16 +111,16 @@ void Engine::Update()
 					//reset prev position
 					int actor_x = actor.position.x - cam_pos.x;
 					int actor_y = actor.position.y - cam_pos.y;
-					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
-						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
-						current_map[actor_y][actor_x] = ' ';
+					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
+						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
+						actual_curr_map[actor_y][actor_x] = ' ';
 					}
 					actor.position = new_position;
 					actor_x = actor.position.x - cam_pos.x;
 					actor_y = actor.position.y - cam_pos.y;
-					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
-						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
-						current_map[actor_y][actor_x] = actor.view;
+					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
+						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
+						actual_curr_map[actor_y][actor_x] = actor.view;
 					}
 
 					if (actor.position == player_position) {
@@ -132,61 +146,61 @@ void Engine::Update()
 	}
 	else if (user_input == "n") {
 		//width
-		int wall_x = cam_width / 2;
+		int wall_x = engine_check.actual_cam_width / 2;
 		//height
-		int wall_y = cam_height / 2 - 1;
+		int wall_y = engine_check.actual_cam_height / 2 - 1;
 
 		//NOTE!! hardcoded map is coded to be [height][width], so y then x
 		//current map is the same -> use current map instead to account for actors
 
 		//adjust to check if an actor is a blocking actor or not 
-		if (current_map[wall_y][wall_x] == ' ') {
+		if (actual_curr_map[wall_y][wall_x] == ' ') {
 			new_player_position += glm::ivec2(0, -1);
 		}
-		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
-			contact = current_map[wall_y][wall_x];
+		else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
+			contact = actual_curr_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(0, -1);
 		}
 
 	}
 	else if (user_input == "e") {
 		//width
-		int wall_x = cam_width / 2 + 1;
+		int wall_x = engine_check.actual_cam_width / 2 + 1;
 		//height
-		int wall_y = cam_height / 2;
+		int wall_y = engine_check.actual_cam_height / 2;
 
-		if (current_map[wall_y][wall_x] == ' ') {
+		if (actual_curr_map[wall_y][wall_x] == ' ') {
 			new_player_position += glm::ivec2(1, 0);
 		}
-		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
-			contact = current_map[wall_y][wall_x];
+		else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
+			contact = actual_curr_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(1, 0);
 		}
 	}
 	else if (user_input == "s") {
 		//width
-		int wall_x = cam_width / 2;
+		int wall_x = engine_check.actual_cam_width / 2;
 		//height
-		int wall_y = cam_height / 2 + 1;
+		int wall_y = engine_check.actual_cam_height/ 2 + 1;
 
-		if (current_map[wall_y][wall_x] == ' ') {
+		if (actual_curr_map[wall_y][wall_x] == ' ') {
 			new_player_position += glm::ivec2(0, 1);
 		}
-		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
-			contact = current_map[wall_y][wall_x];
+		else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
+			contact = actual_curr_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(0, 1);
 		}
 	}
 	else if (user_input == "w") {
 		//width
-		int wall_x = cam_width / 2 - 1;
+		int wall_x = engine_check.actual_cam_width / 2 - 1;
 		//height
-		int wall_y = cam_height / 2;
-		if (current_map[wall_y][wall_x] == ' ') {
+		int wall_y = engine_check.actual_cam_height / 2;
+		if (actual_curr_map[wall_y][wall_x] == ' ') {
 			new_player_position += glm::ivec2(-1, 0);
 		}
-		else if (current_map[wall_y][wall_x] == 'S' || current_map[wall_y][wall_x] == 'w' || current_map[wall_y][wall_x] == 'd') {
-			contact = current_map[wall_y][wall_x];
+		else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
+			contact = actual_curr_map[wall_y][wall_x];
 			new_player_position += glm::ivec2(-1, 0);
 		}
 	}
@@ -221,16 +235,16 @@ bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
 void Engine::Render()
 {
 	//centered on player
-	glm::ivec2 cam_pos = glm::ivec2(player_position.x - cam_width / 2, player_position.y - cam_height / 2);
+	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
 
 	//hardcoded map view 
-	for (int i = cam_pos.y; i < cam_pos.y + cam_height; i++) {
-		for (int j = cam_pos.x; j < cam_pos.x + cam_width; j++) {
+	for (int i = cam_pos.y; i < cam_pos.y + engine_check.actual_cam_height; i++) {
+		for (int j = cam_pos.x; j < cam_pos.x + engine_check.actual_cam_width; j++) {
 			if (i >= 0 && i < HARDCODED_MAP_HEIGHT && j >= 0 && j < HARDCODED_MAP_WIDTH) { //make sure not accessing out of bounds?
-				current_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
+				actual_curr_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
 			}
 			else {
-				current_map[i - cam_pos.y][j - cam_pos.x] = ' ';
+				actual_curr_map[i - cam_pos.y][j - cam_pos.x] = ' ';
 			}
 		}
 	}
@@ -245,12 +259,12 @@ void Engine::Render()
 		int actor_x = actor.position.x - cam_pos.x;
 		int actor_y = actor.position.y - cam_pos.y;
 		//if actor is in bounds
-		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + cam_width &&
-			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + cam_height) {
+		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
+			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor.actor_name != "player") { //making sure other actors are updated first
 				//if it's empty, render them in
-				if (current_map[actor_y][actor_x] == ' ') {
-					current_map[actor_y][actor_x] = actor.view;
+				if (actual_curr_map[actor_y][actor_x] == ' ') {
+					actual_curr_map[actor_y][actor_x] = actor.view;
 				}
 
 				//maybe check here if they're adjacent to the player ?
@@ -294,14 +308,14 @@ void Engine::Render()
 	}
 
 	//render player last 
-	if (player_x >= 0 && player_x < cam_width && player_y >= 0 && player_y < cam_height) {
-		current_map[player_y][player_x] = 'p';
+	if (player_x >= 0 && player_x < engine_check.actual_cam_width && player_y >= 0 && player_y < engine_check.actual_cam_height) {
+		actual_curr_map[player_y][player_x] = 'p';
 	}
 
 	//print map
-	for (int k = 0; k < cam_height; k++) {
-		for (int l = 0; l < cam_width; l++) {
-			std::cout << current_map[k][l];
+	for (int k = 0; k < engine_check.actual_cam_height; k++) {
+		for (int l = 0; l < engine_check.actual_cam_width; l++) {
+			std::cout << actual_curr_map[k][l];
 		}
 		std::cout << std::endl;
 	}
