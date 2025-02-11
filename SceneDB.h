@@ -16,6 +16,7 @@
 namespace fs = std::filesystem;
 
 struct Modded_Actor {
+    int id;
     std::string actor_name = "";
     char view = '?';
     glm::ivec2 position = glm::ivec2(0,0);
@@ -29,6 +30,7 @@ class SceneDB : EngineUtils {
     
 	public:
         std::vector<Modded_Actor> actual_actors;
+        std::vector<Modded_Actor*> sorted_actors_by_id;
         glm::ivec2 modded_player_position;
         std::string file_path;
 
@@ -43,7 +45,7 @@ class SceneDB : EngineUtils {
 
 			//if initial scene doesn't exist
 			if (!gameDoc.HasMember("initial_scene") || !gameDoc["initial_scene"].IsString()) {
-				std::cout << "error: initial_scene unspecified" << std::endl;
+				std::cout << "error: initial_scene unspecified";
 				exit(0);
 			}
 
@@ -56,7 +58,7 @@ class SceneDB : EngineUtils {
                 SceneDB::actual_actors = loadActorsFromScene(file_path);
 			}
 			else {
-				std::cout << "error: scene " << initial_scene << " is missing" << std::endl;
+				std::cout << "error: scene " << initial_scene << " is missing";
 				exit(0);
 			}
 
@@ -70,10 +72,14 @@ class SceneDB : EngineUtils {
             if (sceneDoc.HasMember("actors") && sceneDoc["actors"].IsArray()) {
                 const rapidjson::Value& actorArray = sceneDoc["actors"];
 
+                static int next_id = 0;
+
                 for (rapidjson::SizeType i = 0; i < actorArray.Size(); ++i) {
                     const rapidjson::Value& actorData = actorArray[i];
 
                     Modded_Actor actor;
+                    actor.id = next_id++;
+
                     if (actorData.HasMember("name") && actorData["name"].IsString()) {
                         actor.actor_name = actorData["name"].GetString();
                     }
@@ -83,6 +89,9 @@ class SceneDB : EngineUtils {
                     //position and velocity check 
                     if (actorData.HasMember("x") && actorData["x"].IsInt() && actorData.HasMember("y") && actorData["y"].IsInt()) {
                         actor.position = glm::ivec2(actorData["x"].GetInt(), actorData["y"].GetInt());
+                        if (actor.actor_name == "player") {
+                            modded_player_position = actor.position;
+                        }
                     }
 
                     if (actorData.HasMember("vel_x") && actorData["vel_x"].IsInt() && actorData.HasMember("vel_y") && actorData["vel_y"].IsInt()) {
@@ -104,6 +113,8 @@ class SceneDB : EngineUtils {
 
             return actors;
         }
+
+
 
 };
 

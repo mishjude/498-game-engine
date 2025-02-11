@@ -22,8 +22,8 @@ void Engine::GameLoop()
 	}
 
 	actual_curr_map = std::vector<std::vector<char>>(engine_check.actual_cam_height, std::vector<char>(engine_check.actual_cam_width, ' '));
-
 	
+	player_position = scene_check.modded_player_position;
 
 	//centered on player
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
@@ -41,18 +41,26 @@ void Engine::GameLoop()
 		}
 	}
 
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		scene_check.sorted_actors_by_id.push_back(&actor);  // Store the address of each actor
+	}
+
+	std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(), [](const Modded_Actor* a, const Modded_Actor* b) {
+		return a->id < b->id;
+	});
+
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
-	for (const Modded_Actor& actor : scene_check.actual_actors) {
+	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
 		//if actor is in bounds
-		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
-			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
-			if (actor.actor_name != "player") { //making sure other actors are updated first
-				int actor_x = actor.position.x - cam_pos.x;
-				int actor_y = actor.position.y - cam_pos.y;
+		if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
+			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+			if (actor->actor_name != "player") { //making sure other actors are updated first
+				int actor_x = actor->position.x - cam_pos.x;
+				int actor_y = actor->position.y - cam_pos.y;
 				//if it's empty, render them in
 				if (actual_curr_map[actor_y][actor_x] == ' ') {
-					actual_curr_map[actor_y][actor_x] = actor.view;
+					actual_curr_map[actor_y][actor_x] = actor->view;
 				}
 			}
 		}
@@ -106,33 +114,33 @@ void Engine::Update()
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
 
 	//NPC movement
-	for (Modded_Actor& actor : scene_check.actual_actors) {
-		if (actor.actor_name != "player") {
-			glm::ivec2 new_position = actor.position + actor.velocity;
-			if (new_position != actor.position) { //if its a non-moving actor no need to check 
+	for (Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+		if (actor->actor_name != "player") {
+			glm::ivec2 new_position = actor->position + actor->velocity;
+			if (new_position != actor->position) { //if its a non-moving actor no need to check 
 				if (Is_Valid_Move(new_position)) {
 					//reset prev position
-					int actor_x = actor.position.x - cam_pos.x;
-					int actor_y = actor.position.y - cam_pos.y;
-					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
-						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
+					int actor_x = actor->position.x - cam_pos.x;
+					int actor_y = actor->position.y - cam_pos.y;
+					if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
+						actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
 						actual_curr_map[actor_y][actor_x] = ' ';
 					}
-					actor.position = new_position;
-					actor_x = actor.position.x - cam_pos.x;
-					actor_y = actor.position.y - cam_pos.y;
-					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
-						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
-						actual_curr_map[actor_y][actor_x] = actor.view;
+					actor->position = new_position;
+					actor_x = actor->position.x - cam_pos.x;
+					actor_y = actor->position.y - cam_pos.y;
+					if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
+						actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+						actual_curr_map[actor_y][actor_x] = actor->view;
 					}
 
-					if (actor.position == player_position) {
-						contact = actor.view;
+					if (actor->position == player_position) {
+						contact = actor->view;
 					}
 				}
 				else {
 					//reverse velocity
-					actor.velocity = -actor.velocity;
+					actor->velocity = -actor->velocity;
 				}
 			}
 
@@ -227,8 +235,8 @@ bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
 	}
 
 	//if blocked by blocking actor
-	for (const Modded_Actor& actor : scene_check.actual_actors) {
-		if (actor.position == new_position && actor.blocking) { // if it's not a blocking actor, then can be written over
+	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+		if (actor->position == new_position && actor->blocking) { // if it's not a blocking actor, then can be written over
 			return false;
 		}
 	}
@@ -258,51 +266,51 @@ void Engine::Render()
 
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
-	for (const Modded_Actor& actor : scene_check.actual_actors) {
-		int actor_x = actor.position.x - cam_pos.x;
-		int actor_y = actor.position.y - cam_pos.y;
+	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+		int actor_x = actor->position.x - cam_pos.x;
+		int actor_y = actor->position.y - cam_pos.y;
 		//if actor is in bounds
-		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
-			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
-			if (actor.actor_name != "player") { //making sure other actors are updated first
+		if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
+			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+			if (actor->actor_name != "player") { //making sure other actors are updated first
 				//if it's empty, render them in
 				if (actual_curr_map[actor_y][actor_x] == ' ') {
-					actual_curr_map[actor_y][actor_x] = actor.view;
+					actual_curr_map[actor_y][actor_x] = actor->view;
 				}
 
 				//maybe check here if they're adjacent to the player ?
 				//top left corner 
 				if (actor_x == player_x - 1 && actor_y == player_y - 1) {
-					adjacent_actors.push_back(actor.nearby_dialogue);
+					adjacent_actors.push_back(actor->nearby_dialogue);
 				}
 				else if (actor_x == player_x && actor_y == player_y - 1) { //up
-					adjacent_actors.push_back(actor.nearby_dialogue);
+					adjacent_actors.push_back(actor->nearby_dialogue);
 				}
 				else if (actor_x == player_x + 1 && actor_y == player_y - 1) { //top right corner
-					adjacent_actors.push_back(actor.nearby_dialogue);
+					adjacent_actors.push_back(actor->nearby_dialogue);
 				}
 				else if (actor_x == player_x - 1 && actor_y == player_y) { //left
-					adjacent_actors.push_back(actor.nearby_dialogue);
+					adjacent_actors.push_back(actor->nearby_dialogue);
 				}
 				else if (actor_x == player_x + 1 && actor_y == player_y) { //right
-					adjacent_actors.push_back(actor.nearby_dialogue);
+					adjacent_actors.push_back(actor->nearby_dialogue);
 				}
 				else if (actor_x == player_x - 1 && actor_y == player_y + 1) { //bottom left corner
-					adjacent_actors.push_back(actor.nearby_dialogue);
+					adjacent_actors.push_back(actor->nearby_dialogue);
 				}
 				else if (actor_x == player_x && actor_y == player_y + 1) { //down
-					adjacent_actors.push_back(actor.nearby_dialogue);
+					adjacent_actors.push_back(actor->nearby_dialogue);
 				}
 				else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
-					adjacent_actors.push_back(actor.nearby_dialogue);
+					adjacent_actors.push_back(actor->nearby_dialogue);
 				}
 
 
 
-				if (actor.view == contact) {
+				if (actor->view == contact) {
 
 					if (actor_x == player_x && actor_y == player_y) {
-						adjacent_actors.push_back(actor.contact_dialogue);
+						adjacent_actors.push_back(actor->contact_dialogue);
 					}
 
 				}
