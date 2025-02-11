@@ -16,13 +16,13 @@
 namespace fs = std::filesystem;
 
 struct Modded_Actor {
-    std::string actor_name;
-    char view;
-    glm::ivec2 position;
-    glm::ivec2 velocity;
-    bool blocking;
-    std::string nearby_dialogue;
-    std::string contact_dialogue;
+    std::string actor_name = "";
+    char view = '?';
+    glm::ivec2 position = glm::ivec2(0,0);
+    glm::ivec2 velocity = glm::ivec2(0,0);
+    bool blocking = false;
+    std::string nearby_dialogue = "";
+    std::string contact_dialogue = "";
 };
 
 class SceneDB : EngineUtils {
@@ -43,7 +43,7 @@ class SceneDB : EngineUtils {
 
 			//if initial scene doesn't exist
 			if (!gameDoc.HasMember("initial_scene") || !gameDoc["initial_scene"].IsString()) {
-				std::cout << "Error: initial_scene unspecified" << std::endl;
+				std::cout << "error: initial_scene unspecified" << std::endl;
 				exit(0);
 			}
 
@@ -56,7 +56,7 @@ class SceneDB : EngineUtils {
                 SceneDB::actual_actors = loadActorsFromScene(file_path);
 			}
 			else {
-				std::cout << "error: " << initial_scene << " is missing" << std::endl;
+				std::cout << "error: scene " << initial_scene << " is missing" << std::endl;
 				exit(0);
 			}
 
