@@ -94,8 +94,12 @@ class SceneDB : EngineUtils {
                         }
                     }
 
-                    if (actorData.HasMember("vel_x") && actorData["vel_x"].IsInt() && actorData.HasMember("vel_y") && actorData["vel_y"].IsInt()) {
-                        actor.velocity = glm::ivec2(actorData["vel_x"].GetInt(), actorData["vel_y"].GetInt());
+                    if (actorData.HasMember("vel_x") && actorData["vel_x"].IsInt()) {
+                        actor.velocity.x = actorData["vel_x"].GetInt();
+                    }
+
+                    if (actorData.HasMember("vel_y") && actorData["vel_y"].IsInt()) {
+                        actor.velocity.y = actorData["vel_y"].GetInt();
                     }
 
                     if (actorData.HasMember("blocking") && actorData["blocking"].IsBool()) {

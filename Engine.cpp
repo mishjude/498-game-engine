@@ -30,16 +30,16 @@ void Engine::GameLoop()
 
 
 	//hardcoded map view 
-	for (int i = cam_pos.y; i < cam_pos.y + engine_check.actual_cam_height; i++) {
-		for (int j = cam_pos.x; j < cam_pos.x + engine_check.actual_cam_width; j++) {
-			if (i >= 0 && i < HARDCODED_MAP_HEIGHT && j >= 0 && j < HARDCODED_MAP_WIDTH) { //make sure not accessing out of bounds?
-				actual_curr_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
-			}
-			else {
-				actual_curr_map[i - cam_pos.y][j - cam_pos.x] = ' ';
-			}
-		}
-	}
+	//for (int i = cam_pos.y; i < cam_pos.y + engine_check.actual_cam_height; i++) {
+	//	for (int j = cam_pos.x; j < cam_pos.x + engine_check.actual_cam_width; j++) {
+	//		if (i >= 0 && i < HARDCODED_MAP_HEIGHT && j >= 0 && j < HARDCODED_MAP_WIDTH) { //make sure not accessing out of bounds?
+	//			actual_curr_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
+	//		}
+	//		else {
+	//			actual_curr_map[i - cam_pos.y][j - cam_pos.x] = ' ';
+	//		}
+	//	}
+	//}
 
 	for (Modded_Actor& actor : scene_check.actual_actors) {
 		scene_check.sorted_actors_by_id.push_back(&actor);  // Store the address of each actor
@@ -248,17 +248,26 @@ void Engine::Render()
 	//centered on player
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
 
-	//hardcoded map view 
-	for (int i = cam_pos.y; i < cam_pos.y + engine_check.actual_cam_height; i++) {
-		for (int j = cam_pos.x; j < cam_pos.x + engine_check.actual_cam_width; j++) {
-			if (i >= 0 && i < HARDCODED_MAP_HEIGHT && j >= 0 && j < HARDCODED_MAP_WIDTH) { //make sure not accessing out of bounds?
-				actual_curr_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
-			}
-			else {
-				actual_curr_map[i - cam_pos.y][j - cam_pos.x] = ' ';
-			}
+	////hardcoded map view 
+	//for (int i = cam_pos.y; i < cam_pos.y + engine_check.actual_cam_height; i++) {
+	//	for (int j = cam_pos.x; j < cam_pos.x + engine_check.actual_cam_width; j++) {
+	//		if (i >= 0 && i < HARDCODED_MAP_HEIGHT && j >= 0 && j < HARDCODED_MAP_WIDTH) { //make sure not accessing out of bounds?
+	//			actual_curr_map[i - cam_pos.y][j - cam_pos.x] = hardcoded_map[i][j];
+	//		}
+	//		else {
+	//			actual_curr_map[i - cam_pos.y][j - cam_pos.x] = ' ';
+	//		}
+	//	}
+	//}
+
+	//reset map?
+	for (int i = 0; i < actual_curr_map.size(); i++) {
+		for (int j = 0; j < actual_curr_map[0].size(); j++) {
+			actual_curr_map[i][j] = ' ';
 		}
 	}
+
+	
 
 	std::vector<std::string> adjacent_actors;
 	int player_x = player_position.x - cam_pos.x;
