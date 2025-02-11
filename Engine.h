@@ -3,6 +3,7 @@
 #include <vector>
 #include "rapidjson/document.h"
 #include "EngineUtils.h"
+#include "SceneDB.h"
 
 class Engine
 {
@@ -28,4 +29,5 @@ private:
 	std::string contact_msg = "";
 	std::vector<std::string> alr_score_up;
 	EngineUtils engine_check;
+	SceneDB scene_check;
 };

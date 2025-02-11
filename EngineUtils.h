@@ -9,18 +9,11 @@
 #include <filesystem>
 #include <cstdlib>
 
+#include "glm.hpp"
 #include "rapidjson/filereadstream.h"
 #include "rapidjson/document.h"
 
-struct Modded_Actor {
-	std::string actor_name;
-	char view;
-	glm::ivec2 position;
-	glm::ivec2 velocity;
-	bool blocking;
-	std::string nearby_dialogue;
-	std::string contact_dialogue;
-};
+
 
 namespace fs = std::filesystem;
 class EngineUtils {
@@ -30,8 +23,6 @@ class EngineUtils {
 		std::string actual_game_over_good_message = "";
 		int actual_cam_width = 13;
 		int actual_cam_height = 9;
-		std::vector<Modded_Actor> actual_actors;
-		glm::ivec2 modded_player_position;
 
 		static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 		{

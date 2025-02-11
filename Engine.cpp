@@ -13,6 +13,8 @@ void Engine::GameLoop()
 	engine_check.checkGameConfigFile();
 	engine_check.loadGameConfig();
 	engine_check.loadRenderConfig();
+	scene_check.loadInitialScene();
+	scene_check.loadActorsFromScene(scene_check.file_path);
 
 	//print the new start message if it exists
 	if (engine_check.actual_game_start_message != "") {
@@ -41,7 +43,7 @@ void Engine::GameLoop()
 
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
-	for (const Modded_Actor& actor : engine_check.actual_actors) {
+	for (const Modded_Actor& actor : scene_check.actual_actors) {
 		//if actor is in bounds
 		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
 			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
@@ -104,7 +106,7 @@ void Engine::Update()
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
 
 	//NPC movement
-	for (Modded_Actor& actor : engine_check.actual_actors) {
+	for (Modded_Actor& actor : scene_check.actual_actors) {
 		if (actor.actor_name != "player") {
 			glm::ivec2 new_position = actor.position + actor.velocity;
 			if (new_position != actor.position) { //if its a non-moving actor no need to check 
@@ -225,7 +227,7 @@ bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
 	}
 
 	//if blocked by blocking actor
-	for (const Modded_Actor& actor : engine_check.actual_actors) {
+	for (const Modded_Actor& actor : scene_check.actual_actors) {
 		if (actor.position == new_position && actor.blocking) { // if it's not a blocking actor, then can be written over
 			return false;
 		}
@@ -256,7 +258,7 @@ void Engine::Render()
 
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
-	for (const Modded_Actor& actor : engine_check.actual_actors) {
+	for (const Modded_Actor& actor : scene_check.actual_actors) {
 		int actor_x = actor.position.x - cam_pos.x;
 		int actor_y = actor.position.y - cam_pos.y;
 		//if actor is in bounds

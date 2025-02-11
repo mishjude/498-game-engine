@@ -11,11 +11,27 @@
 #include "rapidjson/filereadstream.h"
 #include "rapidjson/document.h"
 #include "EngineUtils.h"
+#include "glm.hpp"
 
 namespace fs = std::filesystem;
 
+struct Modded_Actor {
+    std::string actor_name;
+    char view;
+    glm::ivec2 position;
+    glm::ivec2 velocity;
+    bool blocking;
+    std::string nearby_dialogue;
+    std::string contact_dialogue;
+};
+
 class SceneDB : EngineUtils {
+    
 	public:
+        std::vector<Modded_Actor> actual_actors;
+        glm::ivec2 modded_player_position;
+        std::string file_path;
+
 		bool fileExists(const std::string& filename) {
 			struct stat buffer;
 			return (stat(filename.c_str(), &buffer) == 0);
@@ -34,10 +50,10 @@ class SceneDB : EngineUtils {
 			std::string initial_scene = gameDoc["initial_scene"].GetString();
 
 			//checking if it exists
-			std::string file_path = "resources/scenes/" + initial_scene + ".scene";
+			file_path = "resources/scenes/" + initial_scene + ".scene";
 			if (fileExists(file_path)) {
 				//"actual" actor vector, load them all in, use this instead of "hardcoded actors"
-                EngineUtils::actual_actors = loadActorsFromScene(file_path);
+                SceneDB::actual_actors = loadActorsFromScene(file_path);
 			}
 			else {
 				std::cout << "error: " << initial_scene << " is missing" << std::endl;
@@ -66,11 +82,11 @@ class SceneDB : EngineUtils {
                     }
                     //position and velocity check 
                     if (actorData.HasMember("x") && actorData["x"].IsInt() && actorData.HasMember("y") && actorData["y"].IsInt()) {
-                        actor.position = (actorData["x"].GetInt(), actorData["y"].GetInt());
+                        actor.position = glm::ivec2(actorData["x"].GetInt(), actorData["y"].GetInt());
                     }
 
                     if (actorData.HasMember("vel_x") && actorData["vel_x"].IsInt() && actorData.HasMember("vel_y") && actorData["vel_y"].IsInt()) {
-                        actor.velocity = (actorData["vel_x"].GetInt(), actorData["vel_y"].GetInt());
+                        actor.velocity = glm::ivec2(actorData["vel_x"].GetInt(), actorData["vel_y"].GetInt());
                     }
 
                     if (actorData.HasMember("blocking") && actorData["blocking"].IsBool()) {
