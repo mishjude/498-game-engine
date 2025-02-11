@@ -1,6 +1,8 @@
 #pragma once
-#include "glm.hpp"
 #include <vector>
+#include <unordered_map>
+
+#include "glm.hpp"
 #include "rapidjson/document.h"
 #include "EngineUtils.h"
 #include "SceneDB.h"
@@ -30,4 +32,7 @@ private:
 	std::vector<std::string> alr_score_up;
 	EngineUtils engine_check;
 	SceneDB scene_check;
+
+	//relative actor position
+	/*std::unordered_map<uint64_t, std::vector<Modded_Actor*>> relative_actor_pos;*/
 };

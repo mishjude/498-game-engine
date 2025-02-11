@@ -32,6 +32,9 @@
     <ClInclude Include="EngineUtils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="SceneDB.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Makefile" />
