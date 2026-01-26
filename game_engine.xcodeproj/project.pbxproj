@@ -1,0 +1,1963 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B018EAAD2D5370D0001DAEB9 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B018E7AA2D536BE7001DAEB9 /* main.cpp */; };
+		B018EAAE2D5370D0001DAEB9 /* Engine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B018E7A92D536BCC001DAEB9 /* Engine.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B018E79D2D5368E9001DAEB9 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = /usr/share/man/man1/;
+			dstSubfolderSpec = 0;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B018E79F2D5368E9001DAEB9 /* game_engine */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = game_engine; sourceTree = BUILT_PRODUCTS_DIR; };
+		B018E7A92D536BCC001DAEB9 /* Engine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Engine.cpp; sourceTree = "<group>"; };
+		B018E7AA2D536BE7001DAEB9 /* main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = main.cpp; sourceTree = "<group>"; };
+		B018E7AB2D536C07001DAEB9 /* Engine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Engine.h; sourceTree = "<group>"; };
+		B018E7AC2D536C07001DAEB9 /* MapHeader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MapHeader.h; sourceTree = "<group>"; };
+		B018E7AD2D536D2D001DAEB9 /* glmConfig.cmake */ = {isa = PBXFileReference; lastKnownFileType = text; path = glmConfig.cmake; sourceTree = "<group>"; };
+		B018E7AE2D536D2D001DAEB9 /* glmConfig-version.cmake */ = {isa = PBXFileReference; lastKnownFileType = text; path = "glmConfig-version.cmake"; sourceTree = "<group>"; };
+		B018E7B12D536D2D001DAEB9 /* all_0.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_0.js; sourceTree = "<group>"; };
+		B018E7B22D536D2D001DAEB9 /* all_1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_1.js; sourceTree = "<group>"; };
+		B018E7B32D536D2D001DAEB9 /* all_2.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_2.js; sourceTree = "<group>"; };
+		B018E7B42D536D2D001DAEB9 /* all_3.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_3.js; sourceTree = "<group>"; };
+		B018E7B52D536D2D001DAEB9 /* all_4.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_4.js; sourceTree = "<group>"; };
+		B018E7B62D536D2D001DAEB9 /* all_5.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_5.js; sourceTree = "<group>"; };
+		B018E7B72D536D2D001DAEB9 /* all_6.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_6.js; sourceTree = "<group>"; };
+		B018E7B82D536D2D001DAEB9 /* all_7.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_7.js; sourceTree = "<group>"; };
+		B018E7B92D536D2D001DAEB9 /* all_8.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_8.js; sourceTree = "<group>"; };
+		B018E7BA2D536D2D001DAEB9 /* all_9.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_9.js; sourceTree = "<group>"; };
+		B018E7BB2D536D2D001DAEB9 /* all_10.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_10.js; sourceTree = "<group>"; };
+		B018E7BC2D536D2D001DAEB9 /* all_11.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_11.js; sourceTree = "<group>"; };
+		B018E7BD2D536D2D001DAEB9 /* all_12.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_12.js; sourceTree = "<group>"; };
+		B018E7BE2D536D2D001DAEB9 /* all_13.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_13.js; sourceTree = "<group>"; };
+		B018E7BF2D536D2D001DAEB9 /* all_14.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_14.js; sourceTree = "<group>"; };
+		B018E7C02D536D2D001DAEB9 /* all_15.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_15.js; sourceTree = "<group>"; };
+		B018E7C12D536D2D001DAEB9 /* all_16.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_16.js; sourceTree = "<group>"; };
+		B018E7C22D536D2D001DAEB9 /* all_a.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_a.js; sourceTree = "<group>"; };
+		B018E7C32D536D2D001DAEB9 /* all_b.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_b.js; sourceTree = "<group>"; };
+		B018E7C42D536D2D001DAEB9 /* all_c.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_c.js; sourceTree = "<group>"; };
+		B018E7C52D536D2D001DAEB9 /* all_d.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_d.js; sourceTree = "<group>"; };
+		B018E7C62D536D2D001DAEB9 /* all_e.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_e.js; sourceTree = "<group>"; };
+		B018E7C72D536D2D001DAEB9 /* all_f.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = all_f.js; sourceTree = "<group>"; };
+		B018E7C82D536D2D001DAEB9 /* files_0.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_0.js; sourceTree = "<group>"; };
+		B018E7C92D536D2D001DAEB9 /* files_1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_1.js; sourceTree = "<group>"; };
+		B018E7CA2D536D2D001DAEB9 /* files_2.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_2.js; sourceTree = "<group>"; };
+		B018E7CB2D536D2D001DAEB9 /* files_3.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_3.js; sourceTree = "<group>"; };
+		B018E7CC2D536D2D001DAEB9 /* files_4.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_4.js; sourceTree = "<group>"; };
+		B018E7CD2D536D2D001DAEB9 /* files_5.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_5.js; sourceTree = "<group>"; };
+		B018E7CE2D536D2D001DAEB9 /* files_6.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_6.js; sourceTree = "<group>"; };
+		B018E7CF2D536D2D001DAEB9 /* files_7.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_7.js; sourceTree = "<group>"; };
+		B018E7D02D536D2D001DAEB9 /* files_8.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_8.js; sourceTree = "<group>"; };
+		B018E7D12D536D2D001DAEB9 /* files_9.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_9.js; sourceTree = "<group>"; };
+		B018E7D22D536D2D001DAEB9 /* files_10.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_10.js; sourceTree = "<group>"; };
+		B018E7D32D536D2D001DAEB9 /* files_11.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_11.js; sourceTree = "<group>"; };
+		B018E7D42D536D2D001DAEB9 /* files_12.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_12.js; sourceTree = "<group>"; };
+		B018E7D52D536D2D001DAEB9 /* files_13.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_13.js; sourceTree = "<group>"; };
+		B018E7D62D536D2D001DAEB9 /* files_14.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_14.js; sourceTree = "<group>"; };
+		B018E7D72D536D2D001DAEB9 /* files_a.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_a.js; sourceTree = "<group>"; };
+		B018E7D82D536D2D001DAEB9 /* files_b.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_b.js; sourceTree = "<group>"; };
+		B018E7D92D536D2D001DAEB9 /* files_c.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_c.js; sourceTree = "<group>"; };
+		B018E7DA2D536D2D001DAEB9 /* files_d.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_d.js; sourceTree = "<group>"; };
+		B018E7DB2D536D2D001DAEB9 /* files_e.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_e.js; sourceTree = "<group>"; };
+		B018E7DC2D536D2D001DAEB9 /* files_f.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = files_f.js; sourceTree = "<group>"; };
+		B018E7DD2D536D2D001DAEB9 /* functions_0.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_0.js; sourceTree = "<group>"; };
+		B018E7DE2D536D2D001DAEB9 /* functions_1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_1.js; sourceTree = "<group>"; };
+		B018E7DF2D536D2D001DAEB9 /* functions_2.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_2.js; sourceTree = "<group>"; };
+		B018E7E02D536D2D001DAEB9 /* functions_3.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_3.js; sourceTree = "<group>"; };
+		B018E7E12D536D2D001DAEB9 /* functions_4.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_4.js; sourceTree = "<group>"; };
+		B018E7E22D536D2D001DAEB9 /* functions_5.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_5.js; sourceTree = "<group>"; };
+		B018E7E32D536D2D001DAEB9 /* functions_6.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_6.js; sourceTree = "<group>"; };
+		B018E7E42D536D2D001DAEB9 /* functions_7.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_7.js; sourceTree = "<group>"; };
+		B018E7E52D536D2D001DAEB9 /* functions_8.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_8.js; sourceTree = "<group>"; };
+		B018E7E62D536D2D001DAEB9 /* functions_9.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_9.js; sourceTree = "<group>"; };
+		B018E7E72D536D2D001DAEB9 /* functions_10.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_10.js; sourceTree = "<group>"; };
+		B018E7E82D536D2D001DAEB9 /* functions_11.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_11.js; sourceTree = "<group>"; };
+		B018E7E92D536D2D001DAEB9 /* functions_12.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_12.js; sourceTree = "<group>"; };
+		B018E7EA2D536D2D001DAEB9 /* functions_13.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_13.js; sourceTree = "<group>"; };
+		B018E7EB2D536D2D001DAEB9 /* functions_14.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_14.js; sourceTree = "<group>"; };
+		B018E7EC2D536D2D001DAEB9 /* functions_15.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_15.js; sourceTree = "<group>"; };
+		B018E7ED2D536D2D001DAEB9 /* functions_16.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_16.js; sourceTree = "<group>"; };
+		B018E7EE2D536D2D001DAEB9 /* functions_a.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_a.js; sourceTree = "<group>"; };
+		B018E7EF2D536D2D001DAEB9 /* functions_b.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_b.js; sourceTree = "<group>"; };
+		B018E7F02D536D2D001DAEB9 /* functions_c.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_c.js; sourceTree = "<group>"; };
+		B018E7F12D536D2D001DAEB9 /* functions_d.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_d.js; sourceTree = "<group>"; };
+		B018E7F22D536D2D001DAEB9 /* functions_e.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_e.js; sourceTree = "<group>"; };
+		B018E7F32D536D2D001DAEB9 /* functions_f.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = functions_f.js; sourceTree = "<group>"; };
+		B018E7F42D536D2D001DAEB9 /* groups_0.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_0.js; sourceTree = "<group>"; };
+		B018E7F52D536D2D001DAEB9 /* groups_1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_1.js; sourceTree = "<group>"; };
+		B018E7F62D536D2D001DAEB9 /* groups_2.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_2.js; sourceTree = "<group>"; };
+		B018E7F72D536D2D001DAEB9 /* groups_3.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_3.js; sourceTree = "<group>"; };
+		B018E7F82D536D2D001DAEB9 /* groups_4.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_4.js; sourceTree = "<group>"; };
+		B018E7F92D536D2D001DAEB9 /* groups_5.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_5.js; sourceTree = "<group>"; };
+		B018E7FA2D536D2D001DAEB9 /* groups_6.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_6.js; sourceTree = "<group>"; };
+		B018E7FB2D536D2D001DAEB9 /* groups_7.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_7.js; sourceTree = "<group>"; };
+		B018E7FC2D536D2D001DAEB9 /* groups_8.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_8.js; sourceTree = "<group>"; };
+		B018E7FD2D536D2D001DAEB9 /* groups_9.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = groups_9.js; sourceTree = "<group>"; };
+		B018E7FE2D536D2D001DAEB9 /* pages_0.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = pages_0.js; sourceTree = "<group>"; };
+		B018E7FF2D536D2D001DAEB9 /* search.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = search.css; sourceTree = "<group>"; };
+		B018E8002D536D2D001DAEB9 /* search.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = search.js; sourceTree = "<group>"; };
+		B018E8012D536D2D001DAEB9 /* searchdata.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = searchdata.js; sourceTree = "<group>"; };
+		B018E8022D536D2D001DAEB9 /* typedefs_0.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_0.js; sourceTree = "<group>"; };
+		B018E8032D536D2D001DAEB9 /* typedefs_1.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_1.js; sourceTree = "<group>"; };
+		B018E8042D536D2D001DAEB9 /* typedefs_2.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_2.js; sourceTree = "<group>"; };
+		B018E8052D536D2D001DAEB9 /* typedefs_3.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_3.js; sourceTree = "<group>"; };
+		B018E8062D536D2D001DAEB9 /* typedefs_4.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_4.js; sourceTree = "<group>"; };
+		B018E8072D536D2D001DAEB9 /* typedefs_5.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_5.js; sourceTree = "<group>"; };
+		B018E8082D536D2D001DAEB9 /* typedefs_6.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_6.js; sourceTree = "<group>"; };
+		B018E8092D536D2D001DAEB9 /* typedefs_7.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_7.js; sourceTree = "<group>"; };
+		B018E80A2D536D2D001DAEB9 /* typedefs_8.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_8.js; sourceTree = "<group>"; };
+		B018E80B2D536D2D001DAEB9 /* typedefs_9.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_9.js; sourceTree = "<group>"; };
+		B018E80C2D536D2D001DAEB9 /* typedefs_a.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_a.js; sourceTree = "<group>"; };
+		B018E80D2D536D2D001DAEB9 /* typedefs_b.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_b.js; sourceTree = "<group>"; };
+		B018E80E2D536D2D001DAEB9 /* typedefs_c.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_c.js; sourceTree = "<group>"; };
+		B018E80F2D536D2D001DAEB9 /* typedefs_d.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = typedefs_d.js; sourceTree = "<group>"; };
+		B018E8112D536D2D001DAEB9 /* doxygen.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = doxygen.css; sourceTree = "<group>"; };
+		B018E8122D536D2D001DAEB9 /* dynsections.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = dynsections.js; sourceTree = "<group>"; };
+		B018E8132D536D2D001DAEB9 /* jquery.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = jquery.js; sourceTree = "<group>"; };
+		B018E8142D536D2D001DAEB9 /* tabs.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = tabs.css; sourceTree = "<group>"; };
+		B018E8162D536D2D001DAEB9 /* doxygen.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = doxygen.css; sourceTree = "<group>"; };
+		B018E8182D536D2D001DAEB9 /* man.doxy */ = {isa = PBXFileReference; lastKnownFileType = text; path = man.doxy; sourceTree = "<group>"; };
+		B018E81A2D536D2D001DAEB9 /* _features.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = _features.hpp; sourceTree = "<group>"; };
+		B018E81B2D536D2D001DAEB9 /* _fixes.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = _fixes.hpp; sourceTree = "<group>"; };
+		B018E81C2D536D2D001DAEB9 /* _noise.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = _noise.hpp; sourceTree = "<group>"; };
+		B018E81D2D536D2D001DAEB9 /* _swizzle.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = _swizzle.hpp; sourceTree = "<group>"; };
+		B018E81E2D536D2D001DAEB9 /* _swizzle_func.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = _swizzle_func.hpp; sourceTree = "<group>"; };
+		B018E81F2D536D2D001DAEB9 /* _vectorize.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = _vectorize.hpp; sourceTree = "<group>"; };
+		B018E8202D536D2D001DAEB9 /* compute_common.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = compute_common.hpp; sourceTree = "<group>"; };
+		B018E8212D536D2D001DAEB9 /* compute_vector_relational.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = compute_vector_relational.hpp; sourceTree = "<group>"; };
+		B018E8222D536D2D001DAEB9 /* func_common.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_common.inl; sourceTree = "<group>"; };
+		B018E8232D536D2D001DAEB9 /* func_common_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_common_simd.inl; sourceTree = "<group>"; };
+		B018E8242D536D2D001DAEB9 /* func_exponential.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_exponential.inl; sourceTree = "<group>"; };
+		B018E8252D536D2D001DAEB9 /* func_exponential_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_exponential_simd.inl; sourceTree = "<group>"; };
+		B018E8262D536D2D001DAEB9 /* func_geometric.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_geometric.inl; sourceTree = "<group>"; };
+		B018E8272D536D2D001DAEB9 /* func_geometric_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_geometric_simd.inl; sourceTree = "<group>"; };
+		B018E8282D536D2D001DAEB9 /* func_integer.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_integer.inl; sourceTree = "<group>"; };
+		B018E8292D536D2D001DAEB9 /* func_integer_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_integer_simd.inl; sourceTree = "<group>"; };
+		B018E82A2D536D2D001DAEB9 /* func_matrix.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_matrix.inl; sourceTree = "<group>"; };
+		B018E82B2D536D2D001DAEB9 /* func_matrix_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_matrix_simd.inl; sourceTree = "<group>"; };
+		B018E82C2D536D2D001DAEB9 /* func_packing.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_packing.inl; sourceTree = "<group>"; };
+		B018E82D2D536D2D001DAEB9 /* func_packing_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_packing_simd.inl; sourceTree = "<group>"; };
+		B018E82E2D536D2D001DAEB9 /* func_trigonometric.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_trigonometric.inl; sourceTree = "<group>"; };
+		B018E82F2D536D2D001DAEB9 /* func_trigonometric_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_trigonometric_simd.inl; sourceTree = "<group>"; };
+		B018E8302D536D2D001DAEB9 /* func_vector_relational.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_vector_relational.inl; sourceTree = "<group>"; };
+		B018E8312D536D2D001DAEB9 /* func_vector_relational_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = func_vector_relational_simd.inl; sourceTree = "<group>"; };
+		B018E8322D536D2D001DAEB9 /* glm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = glm.cpp; sourceTree = "<group>"; };
+		B018E8332D536D2D001DAEB9 /* qualifier.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = qualifier.hpp; sourceTree = "<group>"; };
+		B018E8342D536D2D001DAEB9 /* setup.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = setup.hpp; sourceTree = "<group>"; };
+		B018E8352D536D2D001DAEB9 /* type_float.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_float.hpp; sourceTree = "<group>"; };
+		B018E8362D536D2D001DAEB9 /* type_half.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_half.hpp; sourceTree = "<group>"; };
+		B018E8372D536D2D001DAEB9 /* type_half.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_half.inl; sourceTree = "<group>"; };
+		B018E8382D536D2D001DAEB9 /* type_mat2x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat2x2.hpp; sourceTree = "<group>"; };
+		B018E8392D536D2D001DAEB9 /* type_mat2x2.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat2x2.inl; sourceTree = "<group>"; };
+		B018E83A2D536D2D001DAEB9 /* type_mat2x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat2x3.hpp; sourceTree = "<group>"; };
+		B018E83B2D536D2D001DAEB9 /* type_mat2x3.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat2x3.inl; sourceTree = "<group>"; };
+		B018E83C2D536D2D001DAEB9 /* type_mat2x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat2x4.hpp; sourceTree = "<group>"; };
+		B018E83D2D536D2D001DAEB9 /* type_mat2x4.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat2x4.inl; sourceTree = "<group>"; };
+		B018E83E2D536D2D001DAEB9 /* type_mat3x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat3x2.hpp; sourceTree = "<group>"; };
+		B018E83F2D536D2D001DAEB9 /* type_mat3x2.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat3x2.inl; sourceTree = "<group>"; };
+		B018E8402D536D2D001DAEB9 /* type_mat3x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat3x3.hpp; sourceTree = "<group>"; };
+		B018E8412D536D2D001DAEB9 /* type_mat3x3.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat3x3.inl; sourceTree = "<group>"; };
+		B018E8422D536D2D001DAEB9 /* type_mat3x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat3x4.hpp; sourceTree = "<group>"; };
+		B018E8432D536D2D001DAEB9 /* type_mat3x4.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat3x4.inl; sourceTree = "<group>"; };
+		B018E8442D536D2D001DAEB9 /* type_mat4x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat4x2.hpp; sourceTree = "<group>"; };
+		B018E8452D536D2D001DAEB9 /* type_mat4x2.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat4x2.inl; sourceTree = "<group>"; };
+		B018E8462D536D2D001DAEB9 /* type_mat4x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat4x3.hpp; sourceTree = "<group>"; };
+		B018E8472D536D2D001DAEB9 /* type_mat4x3.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat4x3.inl; sourceTree = "<group>"; };
+		B018E8482D536D2D001DAEB9 /* type_mat4x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_mat4x4.hpp; sourceTree = "<group>"; };
+		B018E8492D536D2D001DAEB9 /* type_mat4x4.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat4x4.inl; sourceTree = "<group>"; };
+		B018E84A2D536D2D001DAEB9 /* type_mat4x4_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_mat4x4_simd.inl; sourceTree = "<group>"; };
+		B018E84B2D536D2D001DAEB9 /* type_quat.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_quat.hpp; sourceTree = "<group>"; };
+		B018E84C2D536D2D001DAEB9 /* type_quat.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_quat.inl; sourceTree = "<group>"; };
+		B018E84D2D536D2D001DAEB9 /* type_quat_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_quat_simd.inl; sourceTree = "<group>"; };
+		B018E84E2D536D2D001DAEB9 /* type_vec1.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_vec1.hpp; sourceTree = "<group>"; };
+		B018E84F2D536D2D001DAEB9 /* type_vec1.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_vec1.inl; sourceTree = "<group>"; };
+		B018E8502D536D2D001DAEB9 /* type_vec2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_vec2.hpp; sourceTree = "<group>"; };
+		B018E8512D536D2D001DAEB9 /* type_vec2.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_vec2.inl; sourceTree = "<group>"; };
+		B018E8522D536D2D001DAEB9 /* type_vec3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_vec3.hpp; sourceTree = "<group>"; };
+		B018E8532D536D2D001DAEB9 /* type_vec3.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_vec3.inl; sourceTree = "<group>"; };
+		B018E8542D536D2D001DAEB9 /* type_vec4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_vec4.hpp; sourceTree = "<group>"; };
+		B018E8552D536D2D001DAEB9 /* type_vec4.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_vec4.inl; sourceTree = "<group>"; };
+		B018E8562D536D2D001DAEB9 /* type_vec4_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_vec4_simd.inl; sourceTree = "<group>"; };
+		B018E8582D536D2D001DAEB9 /* matrix_clip_space.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_clip_space.hpp; sourceTree = "<group>"; };
+		B018E8592D536D2D001DAEB9 /* matrix_clip_space.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_clip_space.inl; sourceTree = "<group>"; };
+		B018E85A2D536D2D001DAEB9 /* matrix_common.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_common.hpp; sourceTree = "<group>"; };
+		B018E85B2D536D2D001DAEB9 /* matrix_common.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_common.inl; sourceTree = "<group>"; };
+		B018E85C2D536D2D001DAEB9 /* matrix_double2x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double2x2.hpp; sourceTree = "<group>"; };
+		B018E85D2D536D2D001DAEB9 /* matrix_double2x2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double2x2_precision.hpp; sourceTree = "<group>"; };
+		B018E85E2D536D2D001DAEB9 /* matrix_double2x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double2x3.hpp; sourceTree = "<group>"; };
+		B018E85F2D536D2D001DAEB9 /* matrix_double2x3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double2x3_precision.hpp; sourceTree = "<group>"; };
+		B018E8602D536D2D001DAEB9 /* matrix_double2x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double2x4.hpp; sourceTree = "<group>"; };
+		B018E8612D536D2D001DAEB9 /* matrix_double2x4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double2x4_precision.hpp; sourceTree = "<group>"; };
+		B018E8622D536D2D001DAEB9 /* matrix_double3x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double3x2.hpp; sourceTree = "<group>"; };
+		B018E8632D536D2D001DAEB9 /* matrix_double3x2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double3x2_precision.hpp; sourceTree = "<group>"; };
+		B018E8642D536D2D001DAEB9 /* matrix_double3x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double3x3.hpp; sourceTree = "<group>"; };
+		B018E8652D536D2D001DAEB9 /* matrix_double3x3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double3x3_precision.hpp; sourceTree = "<group>"; };
+		B018E8662D536D2D001DAEB9 /* matrix_double3x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double3x4.hpp; sourceTree = "<group>"; };
+		B018E8672D536D2D001DAEB9 /* matrix_double3x4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double3x4_precision.hpp; sourceTree = "<group>"; };
+		B018E8682D536D2D001DAEB9 /* matrix_double4x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double4x2.hpp; sourceTree = "<group>"; };
+		B018E8692D536D2D001DAEB9 /* matrix_double4x2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double4x2_precision.hpp; sourceTree = "<group>"; };
+		B018E86A2D536D2D001DAEB9 /* matrix_double4x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double4x3.hpp; sourceTree = "<group>"; };
+		B018E86B2D536D2D001DAEB9 /* matrix_double4x3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double4x3_precision.hpp; sourceTree = "<group>"; };
+		B018E86C2D536D2D001DAEB9 /* matrix_double4x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double4x4.hpp; sourceTree = "<group>"; };
+		B018E86D2D536D2D001DAEB9 /* matrix_double4x4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_double4x4_precision.hpp; sourceTree = "<group>"; };
+		B018E86E2D536D2D001DAEB9 /* matrix_float2x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float2x2.hpp; sourceTree = "<group>"; };
+		B018E86F2D536D2D001DAEB9 /* matrix_float2x2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float2x2_precision.hpp; sourceTree = "<group>"; };
+		B018E8702D536D2D001DAEB9 /* matrix_float2x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float2x3.hpp; sourceTree = "<group>"; };
+		B018E8712D536D2D001DAEB9 /* matrix_float2x3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float2x3_precision.hpp; sourceTree = "<group>"; };
+		B018E8722D536D2D001DAEB9 /* matrix_float2x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float2x4.hpp; sourceTree = "<group>"; };
+		B018E8732D536D2D001DAEB9 /* matrix_float2x4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float2x4_precision.hpp; sourceTree = "<group>"; };
+		B018E8742D536D2D001DAEB9 /* matrix_float3x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float3x2.hpp; sourceTree = "<group>"; };
+		B018E8752D536D2D001DAEB9 /* matrix_float3x2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float3x2_precision.hpp; sourceTree = "<group>"; };
+		B018E8762D536D2D001DAEB9 /* matrix_float3x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float3x3.hpp; sourceTree = "<group>"; };
+		B018E8772D536D2D001DAEB9 /* matrix_float3x3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float3x3_precision.hpp; sourceTree = "<group>"; };
+		B018E8782D536D2D001DAEB9 /* matrix_float3x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float3x4.hpp; sourceTree = "<group>"; };
+		B018E8792D536D2D001DAEB9 /* matrix_float3x4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float3x4_precision.hpp; sourceTree = "<group>"; };
+		B018E87A2D536D2D001DAEB9 /* matrix_float4x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float4x2.hpp; sourceTree = "<group>"; };
+		B018E87B2D536D2D001DAEB9 /* matrix_float4x2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float4x2_precision.hpp; sourceTree = "<group>"; };
+		B018E87C2D536D2D001DAEB9 /* matrix_float4x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float4x3.hpp; sourceTree = "<group>"; };
+		B018E87D2D536D2D001DAEB9 /* matrix_float4x3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float4x3_precision.hpp; sourceTree = "<group>"; };
+		B018E87E2D536D2D001DAEB9 /* matrix_float4x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float4x4.hpp; sourceTree = "<group>"; };
+		B018E87F2D536D2D001DAEB9 /* matrix_float4x4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_float4x4_precision.hpp; sourceTree = "<group>"; };
+		B018E8802D536D2D001DAEB9 /* matrix_int2x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int2x2.hpp; sourceTree = "<group>"; };
+		B018E8812D536D2D001DAEB9 /* matrix_int2x2_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int2x2_sized.hpp; sourceTree = "<group>"; };
+		B018E8822D536D2D001DAEB9 /* matrix_int2x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int2x3.hpp; sourceTree = "<group>"; };
+		B018E8832D536D2D001DAEB9 /* matrix_int2x3_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int2x3_sized.hpp; sourceTree = "<group>"; };
+		B018E8842D536D2D001DAEB9 /* matrix_int2x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int2x4.hpp; sourceTree = "<group>"; };
+		B018E8852D536D2D001DAEB9 /* matrix_int2x4_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int2x4_sized.hpp; sourceTree = "<group>"; };
+		B018E8862D536D2D001DAEB9 /* matrix_int3x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int3x2.hpp; sourceTree = "<group>"; };
+		B018E8872D536D2D001DAEB9 /* matrix_int3x2_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int3x2_sized.hpp; sourceTree = "<group>"; };
+		B018E8882D536D2D001DAEB9 /* matrix_int3x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int3x3.hpp; sourceTree = "<group>"; };
+		B018E8892D536D2D001DAEB9 /* matrix_int3x3_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int3x3_sized.hpp; sourceTree = "<group>"; };
+		B018E88A2D536D2D001DAEB9 /* matrix_int3x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int3x4.hpp; sourceTree = "<group>"; };
+		B018E88B2D536D2D001DAEB9 /* matrix_int3x4_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int3x4_sized.hpp; sourceTree = "<group>"; };
+		B018E88C2D536D2D001DAEB9 /* matrix_int4x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int4x2.hpp; sourceTree = "<group>"; };
+		B018E88D2D536D2D001DAEB9 /* matrix_int4x2_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int4x2_sized.hpp; sourceTree = "<group>"; };
+		B018E88E2D536D2D001DAEB9 /* matrix_int4x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int4x3.hpp; sourceTree = "<group>"; };
+		B018E88F2D536D2D001DAEB9 /* matrix_int4x3_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int4x3_sized.hpp; sourceTree = "<group>"; };
+		B018E8902D536D2D001DAEB9 /* matrix_int4x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int4x4.hpp; sourceTree = "<group>"; };
+		B018E8912D536D2D001DAEB9 /* matrix_int4x4_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_int4x4_sized.hpp; sourceTree = "<group>"; };
+		B018E8922D536D2D001DAEB9 /* matrix_projection.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_projection.hpp; sourceTree = "<group>"; };
+		B018E8932D536D2D001DAEB9 /* matrix_projection.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_projection.inl; sourceTree = "<group>"; };
+		B018E8942D536D2D001DAEB9 /* matrix_relational.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_relational.hpp; sourceTree = "<group>"; };
+		B018E8952D536D2D001DAEB9 /* matrix_relational.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_relational.inl; sourceTree = "<group>"; };
+		B018E8962D536D2D001DAEB9 /* matrix_transform.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_transform.hpp; sourceTree = "<group>"; };
+		B018E8972D536D2D001DAEB9 /* matrix_transform.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_transform.inl; sourceTree = "<group>"; };
+		B018E8982D536D2D001DAEB9 /* matrix_uint2x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint2x2.hpp; sourceTree = "<group>"; };
+		B018E8992D536D2D001DAEB9 /* matrix_uint2x2_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint2x2_sized.hpp; sourceTree = "<group>"; };
+		B018E89A2D536D2D001DAEB9 /* matrix_uint2x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint2x3.hpp; sourceTree = "<group>"; };
+		B018E89B2D536D2D001DAEB9 /* matrix_uint2x3_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint2x3_sized.hpp; sourceTree = "<group>"; };
+		B018E89C2D536D2D001DAEB9 /* matrix_uint2x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint2x4.hpp; sourceTree = "<group>"; };
+		B018E89D2D536D2D001DAEB9 /* matrix_uint2x4_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint2x4_sized.hpp; sourceTree = "<group>"; };
+		B018E89E2D536D2D001DAEB9 /* matrix_uint3x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint3x2.hpp; sourceTree = "<group>"; };
+		B018E89F2D536D2D001DAEB9 /* matrix_uint3x2_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint3x2_sized.hpp; sourceTree = "<group>"; };
+		B018E8A02D536D2D001DAEB9 /* matrix_uint3x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint3x3.hpp; sourceTree = "<group>"; };
+		B018E8A12D536D2D001DAEB9 /* matrix_uint3x3_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint3x3_sized.hpp; sourceTree = "<group>"; };
+		B018E8A22D536D2D001DAEB9 /* matrix_uint3x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint3x4.hpp; sourceTree = "<group>"; };
+		B018E8A32D536D2D001DAEB9 /* matrix_uint3x4_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint3x4_sized.hpp; sourceTree = "<group>"; };
+		B018E8A42D536D2D001DAEB9 /* matrix_uint4x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint4x2.hpp; sourceTree = "<group>"; };
+		B018E8A52D536D2D001DAEB9 /* matrix_uint4x2_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint4x2_sized.hpp; sourceTree = "<group>"; };
+		B018E8A62D536D2D001DAEB9 /* matrix_uint4x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint4x3.hpp; sourceTree = "<group>"; };
+		B018E8A72D536D2D001DAEB9 /* matrix_uint4x3_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint4x3_sized.hpp; sourceTree = "<group>"; };
+		B018E8A82D536D2D001DAEB9 /* matrix_uint4x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint4x4.hpp; sourceTree = "<group>"; };
+		B018E8A92D536D2D001DAEB9 /* matrix_uint4x4_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_uint4x4_sized.hpp; sourceTree = "<group>"; };
+		B018E8AA2D536D2D001DAEB9 /* quaternion_common.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_common.hpp; sourceTree = "<group>"; };
+		B018E8AB2D536D2D001DAEB9 /* quaternion_common.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion_common.inl; sourceTree = "<group>"; };
+		B018E8AC2D536D2D001DAEB9 /* quaternion_common_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion_common_simd.inl; sourceTree = "<group>"; };
+		B018E8AD2D536D2D001DAEB9 /* quaternion_double.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_double.hpp; sourceTree = "<group>"; };
+		B018E8AE2D536D2D001DAEB9 /* quaternion_double_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_double_precision.hpp; sourceTree = "<group>"; };
+		B018E8AF2D536D2D001DAEB9 /* quaternion_exponential.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_exponential.hpp; sourceTree = "<group>"; };
+		B018E8B02D536D2D001DAEB9 /* quaternion_exponential.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion_exponential.inl; sourceTree = "<group>"; };
+		B018E8B12D536D2D001DAEB9 /* quaternion_float.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_float.hpp; sourceTree = "<group>"; };
+		B018E8B22D536D2D001DAEB9 /* quaternion_float_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_float_precision.hpp; sourceTree = "<group>"; };
+		B018E8B32D536D2D001DAEB9 /* quaternion_geometric.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_geometric.hpp; sourceTree = "<group>"; };
+		B018E8B42D536D2D001DAEB9 /* quaternion_geometric.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion_geometric.inl; sourceTree = "<group>"; };
+		B018E8B52D536D2D001DAEB9 /* quaternion_relational.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_relational.hpp; sourceTree = "<group>"; };
+		B018E8B62D536D2D001DAEB9 /* quaternion_relational.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion_relational.inl; sourceTree = "<group>"; };
+		B018E8B72D536D2D001DAEB9 /* quaternion_transform.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_transform.hpp; sourceTree = "<group>"; };
+		B018E8B82D536D2D001DAEB9 /* quaternion_transform.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion_transform.inl; sourceTree = "<group>"; };
+		B018E8B92D536D2D001DAEB9 /* quaternion_trigonometric.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion_trigonometric.hpp; sourceTree = "<group>"; };
+		B018E8BA2D536D2D001DAEB9 /* quaternion_trigonometric.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion_trigonometric.inl; sourceTree = "<group>"; };
+		B018E8BB2D536D2D001DAEB9 /* scalar_common.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_common.hpp; sourceTree = "<group>"; };
+		B018E8BC2D536D2D001DAEB9 /* scalar_common.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = scalar_common.inl; sourceTree = "<group>"; };
+		B018E8BD2D536D2D001DAEB9 /* scalar_constants.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_constants.hpp; sourceTree = "<group>"; };
+		B018E8BE2D536D2D001DAEB9 /* scalar_constants.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = scalar_constants.inl; sourceTree = "<group>"; };
+		B018E8BF2D536D2D001DAEB9 /* scalar_int_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_int_sized.hpp; sourceTree = "<group>"; };
+		B018E8C02D536D2D001DAEB9 /* scalar_integer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_integer.hpp; sourceTree = "<group>"; };
+		B018E8C12D536D2D001DAEB9 /* scalar_integer.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = scalar_integer.inl; sourceTree = "<group>"; };
+		B018E8C22D536D2D001DAEB9 /* scalar_packing.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_packing.hpp; sourceTree = "<group>"; };
+		B018E8C32D536D2D001DAEB9 /* scalar_packing.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = scalar_packing.inl; sourceTree = "<group>"; };
+		B018E8C42D536D2D001DAEB9 /* scalar_relational.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_relational.hpp; sourceTree = "<group>"; };
+		B018E8C52D536D2D001DAEB9 /* scalar_relational.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = scalar_relational.inl; sourceTree = "<group>"; };
+		B018E8C62D536D2D001DAEB9 /* scalar_uint_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_uint_sized.hpp; sourceTree = "<group>"; };
+		B018E8C72D536D2D001DAEB9 /* scalar_ulp.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_ulp.hpp; sourceTree = "<group>"; };
+		B018E8C82D536D2D001DAEB9 /* scalar_ulp.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = scalar_ulp.inl; sourceTree = "<group>"; };
+		B018E8C92D536D2D001DAEB9 /* vector_bool1.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_bool1.hpp; sourceTree = "<group>"; };
+		B018E8CA2D536D2D001DAEB9 /* vector_bool1_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_bool1_precision.hpp; sourceTree = "<group>"; };
+		B018E8CB2D536D2D001DAEB9 /* vector_bool2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_bool2.hpp; sourceTree = "<group>"; };
+		B018E8CC2D536D2D001DAEB9 /* vector_bool2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_bool2_precision.hpp; sourceTree = "<group>"; };
+		B018E8CD2D536D2D001DAEB9 /* vector_bool3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_bool3.hpp; sourceTree = "<group>"; };
+		B018E8CE2D536D2D001DAEB9 /* vector_bool3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_bool3_precision.hpp; sourceTree = "<group>"; };
+		B018E8CF2D536D2D001DAEB9 /* vector_bool4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_bool4.hpp; sourceTree = "<group>"; };
+		B018E8D02D536D2D001DAEB9 /* vector_bool4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_bool4_precision.hpp; sourceTree = "<group>"; };
+		B018E8D12D536D2D001DAEB9 /* vector_common.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_common.hpp; sourceTree = "<group>"; };
+		B018E8D22D536D2D001DAEB9 /* vector_common.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector_common.inl; sourceTree = "<group>"; };
+		B018E8D32D536D2D001DAEB9 /* vector_double1.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_double1.hpp; sourceTree = "<group>"; };
+		B018E8D42D536D2D001DAEB9 /* vector_double1_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_double1_precision.hpp; sourceTree = "<group>"; };
+		B018E8D52D536D2D001DAEB9 /* vector_double2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_double2.hpp; sourceTree = "<group>"; };
+		B018E8D62D536D2D001DAEB9 /* vector_double2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_double2_precision.hpp; sourceTree = "<group>"; };
+		B018E8D72D536D2D001DAEB9 /* vector_double3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_double3.hpp; sourceTree = "<group>"; };
+		B018E8D82D536D2D001DAEB9 /* vector_double3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_double3_precision.hpp; sourceTree = "<group>"; };
+		B018E8D92D536D2D001DAEB9 /* vector_double4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_double4.hpp; sourceTree = "<group>"; };
+		B018E8DA2D536D2D001DAEB9 /* vector_double4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_double4_precision.hpp; sourceTree = "<group>"; };
+		B018E8DB2D536D2D001DAEB9 /* vector_float1.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_float1.hpp; sourceTree = "<group>"; };
+		B018E8DC2D536D2D001DAEB9 /* vector_float1_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_float1_precision.hpp; sourceTree = "<group>"; };
+		B018E8DD2D536D2D001DAEB9 /* vector_float2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_float2.hpp; sourceTree = "<group>"; };
+		B018E8DE2D536D2D001DAEB9 /* vector_float2_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_float2_precision.hpp; sourceTree = "<group>"; };
+		B018E8DF2D536D2D001DAEB9 /* vector_float3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_float3.hpp; sourceTree = "<group>"; };
+		B018E8E02D536D2D001DAEB9 /* vector_float3_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_float3_precision.hpp; sourceTree = "<group>"; };
+		B018E8E12D536D2D001DAEB9 /* vector_float4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_float4.hpp; sourceTree = "<group>"; };
+		B018E8E22D536D2D001DAEB9 /* vector_float4_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_float4_precision.hpp; sourceTree = "<group>"; };
+		B018E8E32D536D2D001DAEB9 /* vector_int1.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_int1.hpp; sourceTree = "<group>"; };
+		B018E8E42D536D2D001DAEB9 /* vector_int1_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_int1_sized.hpp; sourceTree = "<group>"; };
+		B018E8E52D536D2D001DAEB9 /* vector_int2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_int2.hpp; sourceTree = "<group>"; };
+		B018E8E62D536D2D001DAEB9 /* vector_int2_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_int2_sized.hpp; sourceTree = "<group>"; };
+		B018E8E72D536D2D001DAEB9 /* vector_int3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_int3.hpp; sourceTree = "<group>"; };
+		B018E8E82D536D2D001DAEB9 /* vector_int3_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_int3_sized.hpp; sourceTree = "<group>"; };
+		B018E8E92D536D2D001DAEB9 /* vector_int4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_int4.hpp; sourceTree = "<group>"; };
+		B018E8EA2D536D2D001DAEB9 /* vector_int4_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_int4_sized.hpp; sourceTree = "<group>"; };
+		B018E8EB2D536D2D001DAEB9 /* vector_integer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_integer.hpp; sourceTree = "<group>"; };
+		B018E8EC2D536D2D001DAEB9 /* vector_integer.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector_integer.inl; sourceTree = "<group>"; };
+		B018E8ED2D536D2D001DAEB9 /* vector_packing.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_packing.hpp; sourceTree = "<group>"; };
+		B018E8EE2D536D2D001DAEB9 /* vector_packing.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector_packing.inl; sourceTree = "<group>"; };
+		B018E8EF2D536D2D001DAEB9 /* vector_relational.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_relational.hpp; sourceTree = "<group>"; };
+		B018E8F02D536D2D001DAEB9 /* vector_relational.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector_relational.inl; sourceTree = "<group>"; };
+		B018E8F12D536D2D001DAEB9 /* vector_uint1.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_uint1.hpp; sourceTree = "<group>"; };
+		B018E8F22D536D2D001DAEB9 /* vector_uint1_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_uint1_sized.hpp; sourceTree = "<group>"; };
+		B018E8F32D536D2D001DAEB9 /* vector_uint2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_uint2.hpp; sourceTree = "<group>"; };
+		B018E8F42D536D2D001DAEB9 /* vector_uint2_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_uint2_sized.hpp; sourceTree = "<group>"; };
+		B018E8F52D536D2D001DAEB9 /* vector_uint3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_uint3.hpp; sourceTree = "<group>"; };
+		B018E8F62D536D2D001DAEB9 /* vector_uint3_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_uint3_sized.hpp; sourceTree = "<group>"; };
+		B018E8F72D536D2D001DAEB9 /* vector_uint4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_uint4.hpp; sourceTree = "<group>"; };
+		B018E8F82D536D2D001DAEB9 /* vector_uint4_sized.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_uint4_sized.hpp; sourceTree = "<group>"; };
+		B018E8F92D536D2D001DAEB9 /* vector_ulp.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_ulp.hpp; sourceTree = "<group>"; };
+		B018E8FA2D536D2D001DAEB9 /* vector_ulp.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector_ulp.inl; sourceTree = "<group>"; };
+		B018E8FC2D536D2D001DAEB9 /* bitfield.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = bitfield.hpp; sourceTree = "<group>"; };
+		B018E8FD2D536D2D001DAEB9 /* bitfield.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = bitfield.inl; sourceTree = "<group>"; };
+		B018E8FE2D536D2D001DAEB9 /* color_space.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = color_space.hpp; sourceTree = "<group>"; };
+		B018E8FF2D536D2D001DAEB9 /* color_space.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = color_space.inl; sourceTree = "<group>"; };
+		B018E9002D536D2D001DAEB9 /* constants.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = constants.hpp; sourceTree = "<group>"; };
+		B018E9012D536D2D001DAEB9 /* constants.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = constants.inl; sourceTree = "<group>"; };
+		B018E9022D536D2D001DAEB9 /* epsilon.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = epsilon.hpp; sourceTree = "<group>"; };
+		B018E9032D536D2D001DAEB9 /* epsilon.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = epsilon.inl; sourceTree = "<group>"; };
+		B018E9042D536D2D001DAEB9 /* integer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = integer.hpp; sourceTree = "<group>"; };
+		B018E9052D536D2D001DAEB9 /* integer.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = integer.inl; sourceTree = "<group>"; };
+		B018E9062D536D2D001DAEB9 /* matrix_access.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_access.hpp; sourceTree = "<group>"; };
+		B018E9072D536D2D001DAEB9 /* matrix_access.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_access.inl; sourceTree = "<group>"; };
+		B018E9082D536D2D001DAEB9 /* matrix_integer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_integer.hpp; sourceTree = "<group>"; };
+		B018E9092D536D2D001DAEB9 /* matrix_inverse.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_inverse.hpp; sourceTree = "<group>"; };
+		B018E90A2D536D2D001DAEB9 /* matrix_inverse.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_inverse.inl; sourceTree = "<group>"; };
+		B018E90B2D536D2D001DAEB9 /* matrix_transform.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_transform.hpp; sourceTree = "<group>"; };
+		B018E90C2D536D2D001DAEB9 /* matrix_transform.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_transform.inl; sourceTree = "<group>"; };
+		B018E90D2D536D2D001DAEB9 /* noise.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = noise.hpp; sourceTree = "<group>"; };
+		B018E90E2D536D2D001DAEB9 /* noise.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = noise.inl; sourceTree = "<group>"; };
+		B018E90F2D536D2D001DAEB9 /* packing.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = packing.hpp; sourceTree = "<group>"; };
+		B018E9102D536D2D001DAEB9 /* packing.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = packing.inl; sourceTree = "<group>"; };
+		B018E9112D536D2D001DAEB9 /* quaternion.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion.hpp; sourceTree = "<group>"; };
+		B018E9122D536D2D001DAEB9 /* quaternion.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion.inl; sourceTree = "<group>"; };
+		B018E9132D536D2D001DAEB9 /* quaternion_simd.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion_simd.inl; sourceTree = "<group>"; };
+		B018E9142D536D2D001DAEB9 /* random.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = random.hpp; sourceTree = "<group>"; };
+		B018E9152D536D2D001DAEB9 /* random.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = random.inl; sourceTree = "<group>"; };
+		B018E9162D536D2D001DAEB9 /* reciprocal.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = reciprocal.hpp; sourceTree = "<group>"; };
+		B018E9172D536D2D001DAEB9 /* reciprocal.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = reciprocal.inl; sourceTree = "<group>"; };
+		B018E9182D536D2D001DAEB9 /* round.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = round.hpp; sourceTree = "<group>"; };
+		B018E9192D536D2D001DAEB9 /* round.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = round.inl; sourceTree = "<group>"; };
+		B018E91A2D536D2D001DAEB9 /* type_aligned.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_aligned.hpp; sourceTree = "<group>"; };
+		B018E91B2D536D2D001DAEB9 /* type_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_precision.hpp; sourceTree = "<group>"; };
+		B018E91C2D536D2D001DAEB9 /* type_precision.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_precision.inl; sourceTree = "<group>"; };
+		B018E91D2D536D2D001DAEB9 /* type_ptr.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_ptr.hpp; sourceTree = "<group>"; };
+		B018E91E2D536D2D001DAEB9 /* type_ptr.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_ptr.inl; sourceTree = "<group>"; };
+		B018E91F2D536D2D001DAEB9 /* ulp.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ulp.hpp; sourceTree = "<group>"; };
+		B018E9202D536D2D001DAEB9 /* ulp.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = ulp.inl; sourceTree = "<group>"; };
+		B018E9212D536D2D001DAEB9 /* vec1.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vec1.hpp; sourceTree = "<group>"; };
+		B018E9232D536D2D001DAEB9 /* associated_min_max.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = associated_min_max.hpp; sourceTree = "<group>"; };
+		B018E9242D536D2D001DAEB9 /* associated_min_max.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = associated_min_max.inl; sourceTree = "<group>"; };
+		B018E9252D536D2D001DAEB9 /* bit.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = bit.hpp; sourceTree = "<group>"; };
+		B018E9262D536D2D001DAEB9 /* bit.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = bit.inl; sourceTree = "<group>"; };
+		B018E9272D536D2D001DAEB9 /* closest_point.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = closest_point.hpp; sourceTree = "<group>"; };
+		B018E9282D536D2D001DAEB9 /* closest_point.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = closest_point.inl; sourceTree = "<group>"; };
+		B018E9292D536D2D001DAEB9 /* color_encoding.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = color_encoding.hpp; sourceTree = "<group>"; };
+		B018E92A2D536D2D001DAEB9 /* color_encoding.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = color_encoding.inl; sourceTree = "<group>"; };
+		B018E92B2D536D2D001DAEB9 /* color_space.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = color_space.hpp; sourceTree = "<group>"; };
+		B018E92C2D536D2D001DAEB9 /* color_space.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = color_space.inl; sourceTree = "<group>"; };
+		B018E92D2D536D2D001DAEB9 /* color_space_YCoCg.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = color_space_YCoCg.hpp; sourceTree = "<group>"; };
+		B018E92E2D536D2D001DAEB9 /* color_space_YCoCg.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = color_space_YCoCg.inl; sourceTree = "<group>"; };
+		B018E92F2D536D2D001DAEB9 /* common.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = common.hpp; sourceTree = "<group>"; };
+		B018E9302D536D2D001DAEB9 /* common.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = common.inl; sourceTree = "<group>"; };
+		B018E9312D536D2D001DAEB9 /* compatibility.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = compatibility.hpp; sourceTree = "<group>"; };
+		B018E9322D536D2D001DAEB9 /* compatibility.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = compatibility.inl; sourceTree = "<group>"; };
+		B018E9332D536D2D001DAEB9 /* component_wise.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = component_wise.hpp; sourceTree = "<group>"; };
+		B018E9342D536D2D001DAEB9 /* component_wise.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = component_wise.inl; sourceTree = "<group>"; };
+		B018E9352D536D2D001DAEB9 /* dual_quaternion.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = dual_quaternion.hpp; sourceTree = "<group>"; };
+		B018E9362D536D2D001DAEB9 /* dual_quaternion.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = dual_quaternion.inl; sourceTree = "<group>"; };
+		B018E9372D536D2D001DAEB9 /* easing.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = easing.hpp; sourceTree = "<group>"; };
+		B018E9382D536D2D001DAEB9 /* easing.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = easing.inl; sourceTree = "<group>"; };
+		B018E9392D536D2D001DAEB9 /* euler_angles.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = euler_angles.hpp; sourceTree = "<group>"; };
+		B018E93A2D536D2D001DAEB9 /* euler_angles.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = euler_angles.inl; sourceTree = "<group>"; };
+		B018E93B2D536D2D001DAEB9 /* extend.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = extend.hpp; sourceTree = "<group>"; };
+		B018E93C2D536D2D001DAEB9 /* extend.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = extend.inl; sourceTree = "<group>"; };
+		B018E93D2D536D2D001DAEB9 /* extended_min_max.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = extended_min_max.hpp; sourceTree = "<group>"; };
+		B018E93E2D536D2D001DAEB9 /* extended_min_max.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = extended_min_max.inl; sourceTree = "<group>"; };
+		B018E93F2D536D2D001DAEB9 /* exterior_product.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = exterior_product.hpp; sourceTree = "<group>"; };
+		B018E9402D536D2D001DAEB9 /* exterior_product.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = exterior_product.inl; sourceTree = "<group>"; };
+		B018E9412D536D2D001DAEB9 /* fast_exponential.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = fast_exponential.hpp; sourceTree = "<group>"; };
+		B018E9422D536D2D001DAEB9 /* fast_exponential.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = fast_exponential.inl; sourceTree = "<group>"; };
+		B018E9432D536D2D001DAEB9 /* fast_square_root.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = fast_square_root.hpp; sourceTree = "<group>"; };
+		B018E9442D536D2D001DAEB9 /* fast_square_root.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = fast_square_root.inl; sourceTree = "<group>"; };
+		B018E9452D536D2D001DAEB9 /* fast_trigonometry.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = fast_trigonometry.hpp; sourceTree = "<group>"; };
+		B018E9462D536D2D001DAEB9 /* fast_trigonometry.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = fast_trigonometry.inl; sourceTree = "<group>"; };
+		B018E9472D536D2D001DAEB9 /* float_notmalize.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = float_notmalize.inl; sourceTree = "<group>"; };
+		B018E9482D536D2D001DAEB9 /* functions.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = functions.hpp; sourceTree = "<group>"; };
+		B018E9492D536D2D001DAEB9 /* functions.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = functions.inl; sourceTree = "<group>"; };
+		B018E94A2D536D2D001DAEB9 /* gradient_paint.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = gradient_paint.hpp; sourceTree = "<group>"; };
+		B018E94B2D536D2D001DAEB9 /* gradient_paint.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = gradient_paint.inl; sourceTree = "<group>"; };
+		B018E94C2D536D2D001DAEB9 /* handed_coordinate_space.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = handed_coordinate_space.hpp; sourceTree = "<group>"; };
+		B018E94D2D536D2D001DAEB9 /* handed_coordinate_space.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = handed_coordinate_space.inl; sourceTree = "<group>"; };
+		B018E94E2D536D2D001DAEB9 /* hash.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = hash.hpp; sourceTree = "<group>"; };
+		B018E94F2D536D2D001DAEB9 /* hash.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = hash.inl; sourceTree = "<group>"; };
+		B018E9502D536D2D001DAEB9 /* integer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = integer.hpp; sourceTree = "<group>"; };
+		B018E9512D536D2D001DAEB9 /* integer.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = integer.inl; sourceTree = "<group>"; };
+		B018E9522D536D2D001DAEB9 /* intersect.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = intersect.hpp; sourceTree = "<group>"; };
+		B018E9532D536D2D001DAEB9 /* intersect.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = intersect.inl; sourceTree = "<group>"; };
+		B018E9542D536D2D001DAEB9 /* io.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = io.hpp; sourceTree = "<group>"; };
+		B018E9552D536D2D001DAEB9 /* io.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = io.inl; sourceTree = "<group>"; };
+		B018E9562D536D2D001DAEB9 /* log_base.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = log_base.hpp; sourceTree = "<group>"; };
+		B018E9572D536D2D001DAEB9 /* log_base.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = log_base.inl; sourceTree = "<group>"; };
+		B018E9582D536D2D001DAEB9 /* matrix_cross_product.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_cross_product.hpp; sourceTree = "<group>"; };
+		B018E9592D536D2D001DAEB9 /* matrix_cross_product.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_cross_product.inl; sourceTree = "<group>"; };
+		B018E95A2D536D2D001DAEB9 /* matrix_decompose.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_decompose.hpp; sourceTree = "<group>"; };
+		B018E95B2D536D2D001DAEB9 /* matrix_decompose.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_decompose.inl; sourceTree = "<group>"; };
+		B018E95C2D536D2D001DAEB9 /* matrix_factorisation.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_factorisation.hpp; sourceTree = "<group>"; };
+		B018E95D2D536D2D001DAEB9 /* matrix_factorisation.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_factorisation.inl; sourceTree = "<group>"; };
+		B018E95E2D536D2D001DAEB9 /* matrix_interpolation.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_interpolation.hpp; sourceTree = "<group>"; };
+		B018E95F2D536D2D001DAEB9 /* matrix_interpolation.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_interpolation.inl; sourceTree = "<group>"; };
+		B018E9602D536D2D001DAEB9 /* matrix_major_storage.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_major_storage.hpp; sourceTree = "<group>"; };
+		B018E9612D536D2D001DAEB9 /* matrix_major_storage.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_major_storage.inl; sourceTree = "<group>"; };
+		B018E9622D536D2D001DAEB9 /* matrix_operation.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_operation.hpp; sourceTree = "<group>"; };
+		B018E9632D536D2D001DAEB9 /* matrix_operation.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_operation.inl; sourceTree = "<group>"; };
+		B018E9642D536D2D001DAEB9 /* matrix_query.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_query.hpp; sourceTree = "<group>"; };
+		B018E9652D536D2D001DAEB9 /* matrix_query.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_query.inl; sourceTree = "<group>"; };
+		B018E9662D536D2D001DAEB9 /* matrix_transform_2d.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix_transform_2d.hpp; sourceTree = "<group>"; };
+		B018E9672D536D2D001DAEB9 /* matrix_transform_2d.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = matrix_transform_2d.inl; sourceTree = "<group>"; };
+		B018E9682D536D2D001DAEB9 /* mixed_product.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mixed_product.hpp; sourceTree = "<group>"; };
+		B018E9692D536D2D001DAEB9 /* mixed_product.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = mixed_product.inl; sourceTree = "<group>"; };
+		B018E96A2D536D2D001DAEB9 /* norm.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = norm.hpp; sourceTree = "<group>"; };
+		B018E96B2D536D2D001DAEB9 /* norm.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = norm.inl; sourceTree = "<group>"; };
+		B018E96C2D536D2D001DAEB9 /* normal.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = normal.hpp; sourceTree = "<group>"; };
+		B018E96D2D536D2D001DAEB9 /* normal.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = normal.inl; sourceTree = "<group>"; };
+		B018E96E2D536D2D001DAEB9 /* normalize_dot.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = normalize_dot.hpp; sourceTree = "<group>"; };
+		B018E96F2D536D2D001DAEB9 /* normalize_dot.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = normalize_dot.inl; sourceTree = "<group>"; };
+		B018E9702D536D2D001DAEB9 /* number_precision.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = number_precision.hpp; sourceTree = "<group>"; };
+		B018E9712D536D2D001DAEB9 /* number_precision.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = number_precision.inl; sourceTree = "<group>"; };
+		B018E9722D536D2D001DAEB9 /* optimum_pow.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = optimum_pow.hpp; sourceTree = "<group>"; };
+		B018E9732D536D2D001DAEB9 /* optimum_pow.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = optimum_pow.inl; sourceTree = "<group>"; };
+		B018E9742D536D2D001DAEB9 /* orthonormalize.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = orthonormalize.hpp; sourceTree = "<group>"; };
+		B018E9752D536D2D001DAEB9 /* orthonormalize.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = orthonormalize.inl; sourceTree = "<group>"; };
+		B018E9762D536D2D001DAEB9 /* perpendicular.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = perpendicular.hpp; sourceTree = "<group>"; };
+		B018E9772D536D2D001DAEB9 /* perpendicular.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = perpendicular.inl; sourceTree = "<group>"; };
+		B018E9782D536D2D001DAEB9 /* polar_coordinates.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = polar_coordinates.hpp; sourceTree = "<group>"; };
+		B018E9792D536D2D001DAEB9 /* polar_coordinates.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = polar_coordinates.inl; sourceTree = "<group>"; };
+		B018E97A2D536D2D001DAEB9 /* projection.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = projection.hpp; sourceTree = "<group>"; };
+		B018E97B2D536D2D001DAEB9 /* projection.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = projection.inl; sourceTree = "<group>"; };
+		B018E97C2D536D2D001DAEB9 /* quaternion.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = quaternion.hpp; sourceTree = "<group>"; };
+		B018E97D2D536D2D001DAEB9 /* quaternion.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = quaternion.inl; sourceTree = "<group>"; };
+		B018E97E2D536D2D001DAEB9 /* range.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = range.hpp; sourceTree = "<group>"; };
+		B018E97F2D536D2D001DAEB9 /* raw_data.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = raw_data.hpp; sourceTree = "<group>"; };
+		B018E9802D536D2D001DAEB9 /* raw_data.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = raw_data.inl; sourceTree = "<group>"; };
+		B018E9812D536D2D001DAEB9 /* rotate_normalized_axis.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = rotate_normalized_axis.hpp; sourceTree = "<group>"; };
+		B018E9822D536D2D001DAEB9 /* rotate_normalized_axis.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = rotate_normalized_axis.inl; sourceTree = "<group>"; };
+		B018E9832D536D2D001DAEB9 /* rotate_vector.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = rotate_vector.hpp; sourceTree = "<group>"; };
+		B018E9842D536D2D001DAEB9 /* rotate_vector.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = rotate_vector.inl; sourceTree = "<group>"; };
+		B018E9852D536D2D001DAEB9 /* scalar_multiplication.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_multiplication.hpp; sourceTree = "<group>"; };
+		B018E9862D536D2D001DAEB9 /* scalar_relational.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = scalar_relational.hpp; sourceTree = "<group>"; };
+		B018E9872D536D2D001DAEB9 /* scalar_relational.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = scalar_relational.inl; sourceTree = "<group>"; };
+		B018E9882D536D2D001DAEB9 /* spline.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = spline.hpp; sourceTree = "<group>"; };
+		B018E9892D536D2D001DAEB9 /* spline.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = spline.inl; sourceTree = "<group>"; };
+		B018E98A2D536D2D001DAEB9 /* std_based_type.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = std_based_type.hpp; sourceTree = "<group>"; };
+		B018E98B2D536D2D001DAEB9 /* std_based_type.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = std_based_type.inl; sourceTree = "<group>"; };
+		B018E98C2D536D2D001DAEB9 /* string_cast.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = string_cast.hpp; sourceTree = "<group>"; };
+		B018E98D2D536D2D001DAEB9 /* string_cast.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = string_cast.inl; sourceTree = "<group>"; };
+		B018E98E2D536D2D001DAEB9 /* texture.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = texture.hpp; sourceTree = "<group>"; };
+		B018E98F2D536D2D001DAEB9 /* texture.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = texture.inl; sourceTree = "<group>"; };
+		B018E9902D536D2D001DAEB9 /* transform.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = transform.hpp; sourceTree = "<group>"; };
+		B018E9912D536D2D001DAEB9 /* transform.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = transform.inl; sourceTree = "<group>"; };
+		B018E9922D536D2D001DAEB9 /* transform2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = transform2.hpp; sourceTree = "<group>"; };
+		B018E9932D536D2D001DAEB9 /* transform2.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = transform2.inl; sourceTree = "<group>"; };
+		B018E9942D536D2D001DAEB9 /* type_aligned.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_aligned.hpp; sourceTree = "<group>"; };
+		B018E9952D536D2D001DAEB9 /* type_aligned.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_aligned.inl; sourceTree = "<group>"; };
+		B018E9962D536D2D001DAEB9 /* type_trait.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = type_trait.hpp; sourceTree = "<group>"; };
+		B018E9972D536D2D001DAEB9 /* type_trait.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = type_trait.inl; sourceTree = "<group>"; };
+		B018E9982D536D2D001DAEB9 /* vec_swizzle.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vec_swizzle.hpp; sourceTree = "<group>"; };
+		B018E9992D536D2D001DAEB9 /* vector_angle.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_angle.hpp; sourceTree = "<group>"; };
+		B018E99A2D536D2D001DAEB9 /* vector_angle.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector_angle.inl; sourceTree = "<group>"; };
+		B018E99B2D536D2D001DAEB9 /* vector_query.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_query.hpp; sourceTree = "<group>"; };
+		B018E99C2D536D2D001DAEB9 /* vector_query.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector_query.inl; sourceTree = "<group>"; };
+		B018E99D2D536D2D001DAEB9 /* wrap.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = wrap.hpp; sourceTree = "<group>"; };
+		B018E99E2D536D2D001DAEB9 /* wrap.inl */ = {isa = PBXFileReference; lastKnownFileType = text; path = wrap.inl; sourceTree = "<group>"; };
+		B018E9A02D536D2D001DAEB9 /* common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = common.h; sourceTree = "<group>"; };
+		B018E9A12D536D2D001DAEB9 /* exponential.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = exponential.h; sourceTree = "<group>"; };
+		B018E9A22D536D2D001DAEB9 /* geometric.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = geometric.h; sourceTree = "<group>"; };
+		B018E9A32D536D2D001DAEB9 /* integer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = integer.h; sourceTree = "<group>"; };
+		B018E9A42D536D2D001DAEB9 /* matrix.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = matrix.h; sourceTree = "<group>"; };
+		B018E9A52D536D2D001DAEB9 /* neon.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = neon.h; sourceTree = "<group>"; };
+		B018E9A62D536D2D001DAEB9 /* packing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = packing.h; sourceTree = "<group>"; };
+		B018E9A72D536D2D001DAEB9 /* platform.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = platform.h; sourceTree = "<group>"; };
+		B018E9A82D536D2D001DAEB9 /* trigonometric.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = trigonometric.h; sourceTree = "<group>"; };
+		B018E9A92D536D2D001DAEB9 /* vector_relational.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vector_relational.h; sourceTree = "<group>"; };
+		B018E9AB2D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018E9AC2D536D2D001DAEB9 /* common.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = common.hpp; sourceTree = "<group>"; };
+		B018E9AD2D536D2D001DAEB9 /* exponential.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = exponential.hpp; sourceTree = "<group>"; };
+		B018E9AE2D536D2D001DAEB9 /* ext.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = ext.hpp; sourceTree = "<group>"; };
+		B018E9AF2D536D2D001DAEB9 /* fwd.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = fwd.hpp; sourceTree = "<group>"; };
+		B018E9B02D536D2D001DAEB9 /* geometric.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = geometric.hpp; sourceTree = "<group>"; };
+		B018E9B12D536D2D001DAEB9 /* glm.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = glm.hpp; sourceTree = "<group>"; };
+		B018E9B22D536D2D001DAEB9 /* integer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = integer.hpp; sourceTree = "<group>"; };
+		B018E9B32D536D2D001DAEB9 /* mat2x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat2x2.hpp; sourceTree = "<group>"; };
+		B018E9B42D536D2D001DAEB9 /* mat2x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat2x3.hpp; sourceTree = "<group>"; };
+		B018E9B52D536D2D001DAEB9 /* mat2x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat2x4.hpp; sourceTree = "<group>"; };
+		B018E9B62D536D2D001DAEB9 /* mat3x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat3x2.hpp; sourceTree = "<group>"; };
+		B018E9B72D536D2D001DAEB9 /* mat3x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat3x3.hpp; sourceTree = "<group>"; };
+		B018E9B82D536D2D001DAEB9 /* mat3x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat3x4.hpp; sourceTree = "<group>"; };
+		B018E9B92D536D2D001DAEB9 /* mat4x2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat4x2.hpp; sourceTree = "<group>"; };
+		B018E9BA2D536D2D001DAEB9 /* mat4x3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat4x3.hpp; sourceTree = "<group>"; };
+		B018E9BB2D536D2D001DAEB9 /* mat4x4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = mat4x4.hpp; sourceTree = "<group>"; };
+		B018E9BC2D536D2D001DAEB9 /* matrix.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = matrix.hpp; sourceTree = "<group>"; };
+		B018E9BD2D536D2D001DAEB9 /* packing.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = packing.hpp; sourceTree = "<group>"; };
+		B018E9BE2D536D2D001DAEB9 /* trigonometric.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = trigonometric.hpp; sourceTree = "<group>"; };
+		B018E9BF2D536D2D001DAEB9 /* vec2.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vec2.hpp; sourceTree = "<group>"; };
+		B018E9C02D536D2D001DAEB9 /* vec3.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vec3.hpp; sourceTree = "<group>"; };
+		B018E9C12D536D2D001DAEB9 /* vec4.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vec4.hpp; sourceTree = "<group>"; };
+		B018E9C22D536D2D001DAEB9 /* vector_relational.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = vector_relational.hpp; sourceTree = "<group>"; };
+		B018E9C42D536D2D001DAEB9 /* bug_ms_vec_static.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = bug_ms_vec_static.cpp; sourceTree = "<group>"; };
+		B018E9C52D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018E9C72D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018E9C82D536D2D001DAEB9 /* test_find_glm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = test_find_glm.cpp; sourceTree = "<group>"; };
+		B018E9CA2D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018E9CB2D536D2D001DAEB9 /* core_cpp_constexpr.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_cpp_constexpr.cpp; sourceTree = "<group>"; };
+		B018E9CC2D536D2D001DAEB9 /* core_cpp_defaulted_ctor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_cpp_defaulted_ctor.cpp; sourceTree = "<group>"; };
+		B018E9CD2D536D2D001DAEB9 /* core_force_aligned_gentypes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_aligned_gentypes.cpp; sourceTree = "<group>"; };
+		B018E9CE2D536D2D001DAEB9 /* core_force_arch_unknown.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_arch_unknown.cpp; sourceTree = "<group>"; };
+		B018E9CF2D536D2D001DAEB9 /* core_force_compiler_unknown.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_compiler_unknown.cpp; sourceTree = "<group>"; };
+		B018E9D02D536D2D001DAEB9 /* core_force_ctor_init.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_ctor_init.cpp; sourceTree = "<group>"; };
+		B018E9D12D536D2D001DAEB9 /* core_force_cxx_unknown.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_cxx_unknown.cpp; sourceTree = "<group>"; };
+		B018E9D22D536D2D001DAEB9 /* core_force_cxx03.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_cxx03.cpp; sourceTree = "<group>"; };
+		B018E9D32D536D2D001DAEB9 /* core_force_cxx98.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_cxx98.cpp; sourceTree = "<group>"; };
+		B018E9D42D536D2D001DAEB9 /* core_force_depth_zero_to_one.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_depth_zero_to_one.cpp; sourceTree = "<group>"; };
+		B018E9D52D536D2D001DAEB9 /* core_force_explicit_ctor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_explicit_ctor.cpp; sourceTree = "<group>"; };
+		B018E9D62D536D2D001DAEB9 /* core_force_inline.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_inline.cpp; sourceTree = "<group>"; };
+		B018E9D72D536D2D001DAEB9 /* core_force_left_handed.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_left_handed.cpp; sourceTree = "<group>"; };
+		B018E9D82D536D2D001DAEB9 /* core_force_platform_unknown.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_platform_unknown.cpp; sourceTree = "<group>"; };
+		B018E9D92D536D2D001DAEB9 /* core_force_pure.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_pure.cpp; sourceTree = "<group>"; };
+		B018E9DA2D536D2D001DAEB9 /* core_force_quat_wxyz.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_quat_wxyz.cpp; sourceTree = "<group>"; };
+		B018E9DB2D536D2D001DAEB9 /* core_force_size_t_length.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_size_t_length.cpp; sourceTree = "<group>"; };
+		B018E9DC2D536D2D001DAEB9 /* core_force_unrestricted_gentype.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_unrestricted_gentype.cpp; sourceTree = "<group>"; };
+		B018E9DD2D536D2D001DAEB9 /* core_force_xyzw_only.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_force_xyzw_only.cpp; sourceTree = "<group>"; };
+		B018E9DE2D536D2D001DAEB9 /* core_func_common.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_common.cpp; sourceTree = "<group>"; };
+		B018E9DF2D536D2D001DAEB9 /* core_func_exponential.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_exponential.cpp; sourceTree = "<group>"; };
+		B018E9E02D536D2D001DAEB9 /* core_func_geometric.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_geometric.cpp; sourceTree = "<group>"; };
+		B018E9E12D536D2D001DAEB9 /* core_func_integer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_integer.cpp; sourceTree = "<group>"; };
+		B018E9E22D536D2D001DAEB9 /* core_func_integer_bit_count.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_integer_bit_count.cpp; sourceTree = "<group>"; };
+		B018E9E32D536D2D001DAEB9 /* core_func_integer_find_lsb.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_integer_find_lsb.cpp; sourceTree = "<group>"; };
+		B018E9E42D536D2D001DAEB9 /* core_func_integer_find_msb.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_integer_find_msb.cpp; sourceTree = "<group>"; };
+		B018E9E52D536D2D001DAEB9 /* core_func_matrix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_matrix.cpp; sourceTree = "<group>"; };
+		B018E9E62D536D2D001DAEB9 /* core_func_noise.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_noise.cpp; sourceTree = "<group>"; };
+		B018E9E72D536D2D001DAEB9 /* core_func_packing.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_packing.cpp; sourceTree = "<group>"; };
+		B018E9E82D536D2D001DAEB9 /* core_func_swizzle.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_swizzle.cpp; sourceTree = "<group>"; };
+		B018E9E92D536D2D001DAEB9 /* core_func_trigonometric.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_trigonometric.cpp; sourceTree = "<group>"; };
+		B018E9EA2D536D2D001DAEB9 /* core_func_vector_relational.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_func_vector_relational.cpp; sourceTree = "<group>"; };
+		B018E9EB2D536D2D001DAEB9 /* core_setup_force_cxx98.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_setup_force_cxx98.cpp; sourceTree = "<group>"; };
+		B018E9EC2D536D2D001DAEB9 /* core_setup_force_size_t_length.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_setup_force_size_t_length.cpp; sourceTree = "<group>"; };
+		B018E9ED2D536D2D001DAEB9 /* core_setup_message.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_setup_message.cpp; sourceTree = "<group>"; };
+		B018E9EE2D536D2D001DAEB9 /* core_setup_platform_unknown.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_setup_platform_unknown.cpp; sourceTree = "<group>"; };
+		B018E9EF2D536D2D001DAEB9 /* core_setup_precision.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_setup_precision.cpp; sourceTree = "<group>"; };
+		B018E9F02D536D2D001DAEB9 /* core_type_aligned.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_aligned.cpp; sourceTree = "<group>"; };
+		B018E9F12D536D2D001DAEB9 /* core_type_cast.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_cast.cpp; sourceTree = "<group>"; };
+		B018E9F22D536D2D001DAEB9 /* core_type_ctor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_ctor.cpp; sourceTree = "<group>"; };
+		B018E9F32D536D2D001DAEB9 /* core_type_int.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_int.cpp; sourceTree = "<group>"; };
+		B018E9F42D536D2D001DAEB9 /* core_type_length.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_length.cpp; sourceTree = "<group>"; };
+		B018E9F52D536D2D001DAEB9 /* core_type_mat2x2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat2x2.cpp; sourceTree = "<group>"; };
+		B018E9F62D536D2D001DAEB9 /* core_type_mat2x3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat2x3.cpp; sourceTree = "<group>"; };
+		B018E9F72D536D2D001DAEB9 /* core_type_mat2x4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat2x4.cpp; sourceTree = "<group>"; };
+		B018E9F82D536D2D001DAEB9 /* core_type_mat3x2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat3x2.cpp; sourceTree = "<group>"; };
+		B018E9F92D536D2D001DAEB9 /* core_type_mat3x3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat3x3.cpp; sourceTree = "<group>"; };
+		B018E9FA2D536D2D001DAEB9 /* core_type_mat3x4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat3x4.cpp; sourceTree = "<group>"; };
+		B018E9FB2D536D2D001DAEB9 /* core_type_mat4x2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat4x2.cpp; sourceTree = "<group>"; };
+		B018E9FC2D536D2D001DAEB9 /* core_type_mat4x3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat4x3.cpp; sourceTree = "<group>"; };
+		B018E9FD2D536D2D001DAEB9 /* core_type_mat4x4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_mat4x4.cpp; sourceTree = "<group>"; };
+		B018E9FE2D536D2D001DAEB9 /* core_type_vec1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_vec1.cpp; sourceTree = "<group>"; };
+		B018E9FF2D536D2D001DAEB9 /* core_type_vec2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_vec2.cpp; sourceTree = "<group>"; };
+		B018EA002D536D2D001DAEB9 /* core_type_vec3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_vec3.cpp; sourceTree = "<group>"; };
+		B018EA012D536D2D001DAEB9 /* core_type_vec4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = core_type_vec4.cpp; sourceTree = "<group>"; };
+		B018EA032D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018EA042D536D2D001DAEB9 /* ext_matrix_clip_space.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_clip_space.cpp; sourceTree = "<group>"; };
+		B018EA052D536D2D001DAEB9 /* ext_matrix_common.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_common.cpp; sourceTree = "<group>"; };
+		B018EA062D536D2D001DAEB9 /* ext_matrix_int2x2_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int2x2_sized.cpp; sourceTree = "<group>"; };
+		B018EA072D536D2D001DAEB9 /* ext_matrix_int2x3_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int2x3_sized.cpp; sourceTree = "<group>"; };
+		B018EA082D536D2D001DAEB9 /* ext_matrix_int2x4_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int2x4_sized.cpp; sourceTree = "<group>"; };
+		B018EA092D536D2D001DAEB9 /* ext_matrix_int3x2_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int3x2_sized.cpp; sourceTree = "<group>"; };
+		B018EA0A2D536D2D001DAEB9 /* ext_matrix_int3x3_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int3x3_sized.cpp; sourceTree = "<group>"; };
+		B018EA0B2D536D2D001DAEB9 /* ext_matrix_int3x4_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int3x4_sized.cpp; sourceTree = "<group>"; };
+		B018EA0C2D536D2D001DAEB9 /* ext_matrix_int4x2_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int4x2_sized.cpp; sourceTree = "<group>"; };
+		B018EA0D2D536D2D001DAEB9 /* ext_matrix_int4x3_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int4x3_sized.cpp; sourceTree = "<group>"; };
+		B018EA0E2D536D2D001DAEB9 /* ext_matrix_int4x4_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_int4x4_sized.cpp; sourceTree = "<group>"; };
+		B018EA0F2D536D2D001DAEB9 /* ext_matrix_projection.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_projection.cpp; sourceTree = "<group>"; };
+		B018EA102D536D2D001DAEB9 /* ext_matrix_relational.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_relational.cpp; sourceTree = "<group>"; };
+		B018EA112D536D2D001DAEB9 /* ext_matrix_transform.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_transform.cpp; sourceTree = "<group>"; };
+		B018EA122D536D2D001DAEB9 /* ext_matrix_uint2x2_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint2x2_sized.cpp; sourceTree = "<group>"; };
+		B018EA132D536D2D001DAEB9 /* ext_matrix_uint2x3_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint2x3_sized.cpp; sourceTree = "<group>"; };
+		B018EA142D536D2D001DAEB9 /* ext_matrix_uint2x4_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint2x4_sized.cpp; sourceTree = "<group>"; };
+		B018EA152D536D2D001DAEB9 /* ext_matrix_uint3x2_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint3x2_sized.cpp; sourceTree = "<group>"; };
+		B018EA162D536D2D001DAEB9 /* ext_matrix_uint3x3_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint3x3_sized.cpp; sourceTree = "<group>"; };
+		B018EA172D536D2D001DAEB9 /* ext_matrix_uint3x4_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint3x4_sized.cpp; sourceTree = "<group>"; };
+		B018EA182D536D2D001DAEB9 /* ext_matrix_uint4x2_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint4x2_sized.cpp; sourceTree = "<group>"; };
+		B018EA192D536D2D001DAEB9 /* ext_matrix_uint4x3_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint4x3_sized.cpp; sourceTree = "<group>"; };
+		B018EA1A2D536D2D001DAEB9 /* ext_matrix_uint4x4_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_matrix_uint4x4_sized.cpp; sourceTree = "<group>"; };
+		B018EA1B2D536D2D001DAEB9 /* ext_quaternion_common.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_quaternion_common.cpp; sourceTree = "<group>"; };
+		B018EA1C2D536D2D001DAEB9 /* ext_quaternion_exponential.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_quaternion_exponential.cpp; sourceTree = "<group>"; };
+		B018EA1D2D536D2D001DAEB9 /* ext_quaternion_geometric.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_quaternion_geometric.cpp; sourceTree = "<group>"; };
+		B018EA1E2D536D2D001DAEB9 /* ext_quaternion_relational.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_quaternion_relational.cpp; sourceTree = "<group>"; };
+		B018EA1F2D536D2D001DAEB9 /* ext_quaternion_transform.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_quaternion_transform.cpp; sourceTree = "<group>"; };
+		B018EA202D536D2D001DAEB9 /* ext_quaternion_trigonometric.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_quaternion_trigonometric.cpp; sourceTree = "<group>"; };
+		B018EA212D536D2D001DAEB9 /* ext_quaternion_type.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_quaternion_type.cpp; sourceTree = "<group>"; };
+		B018EA222D536D2D001DAEB9 /* ext_scalar_common.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_scalar_common.cpp; sourceTree = "<group>"; };
+		B018EA232D536D2D001DAEB9 /* ext_scalar_constants.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_scalar_constants.cpp; sourceTree = "<group>"; };
+		B018EA242D536D2D001DAEB9 /* ext_scalar_int_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_scalar_int_sized.cpp; sourceTree = "<group>"; };
+		B018EA252D536D2D001DAEB9 /* ext_scalar_integer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_scalar_integer.cpp; sourceTree = "<group>"; };
+		B018EA262D536D2D001DAEB9 /* ext_scalar_packing.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_scalar_packing.cpp; sourceTree = "<group>"; };
+		B018EA272D536D2D001DAEB9 /* ext_scalar_relational.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_scalar_relational.cpp; sourceTree = "<group>"; };
+		B018EA282D536D2D001DAEB9 /* ext_scalar_uint_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_scalar_uint_sized.cpp; sourceTree = "<group>"; };
+		B018EA292D536D2D001DAEB9 /* ext_scalar_ulp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_scalar_ulp.cpp; sourceTree = "<group>"; };
+		B018EA2A2D536D2D001DAEB9 /* ext_vec1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vec1.cpp; sourceTree = "<group>"; };
+		B018EA2B2D536D2D001DAEB9 /* ext_vector_bool1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_bool1.cpp; sourceTree = "<group>"; };
+		B018EA2C2D536D2D001DAEB9 /* ext_vector_common.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_common.cpp; sourceTree = "<group>"; };
+		B018EA2D2D536D2D001DAEB9 /* ext_vector_iec559.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_iec559.cpp; sourceTree = "<group>"; };
+		B018EA2E2D536D2D001DAEB9 /* ext_vector_int1_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_int1_sized.cpp; sourceTree = "<group>"; };
+		B018EA2F2D536D2D001DAEB9 /* ext_vector_int2_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_int2_sized.cpp; sourceTree = "<group>"; };
+		B018EA302D536D2D001DAEB9 /* ext_vector_int3_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_int3_sized.cpp; sourceTree = "<group>"; };
+		B018EA312D536D2D001DAEB9 /* ext_vector_int4_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_int4_sized.cpp; sourceTree = "<group>"; };
+		B018EA322D536D2D001DAEB9 /* ext_vector_integer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_integer.cpp; sourceTree = "<group>"; };
+		B018EA332D536D2D001DAEB9 /* ext_vector_integer_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_integer_sized.cpp; sourceTree = "<group>"; };
+		B018EA342D536D2D001DAEB9 /* ext_vector_packing.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_packing.cpp; sourceTree = "<group>"; };
+		B018EA352D536D2D001DAEB9 /* ext_vector_relational.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_relational.cpp; sourceTree = "<group>"; };
+		B018EA362D536D2D001DAEB9 /* ext_vector_uint1_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_uint1_sized.cpp; sourceTree = "<group>"; };
+		B018EA372D536D2D001DAEB9 /* ext_vector_uint2_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_uint2_sized.cpp; sourceTree = "<group>"; };
+		B018EA382D536D2D001DAEB9 /* ext_vector_uint3_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_uint3_sized.cpp; sourceTree = "<group>"; };
+		B018EA392D536D2D001DAEB9 /* ext_vector_uint4_sized.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_uint4_sized.cpp; sourceTree = "<group>"; };
+		B018EA3A2D536D2D001DAEB9 /* ext_vector_ulp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ext_vector_ulp.cpp; sourceTree = "<group>"; };
+		B018EA3C2D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018EA3D2D536D2D001DAEB9 /* gtc_bitfield.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_bitfield.cpp; sourceTree = "<group>"; };
+		B018EA3E2D536D2D001DAEB9 /* gtc_color_space.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_color_space.cpp; sourceTree = "<group>"; };
+		B018EA3F2D536D2D001DAEB9 /* gtc_constants.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_constants.cpp; sourceTree = "<group>"; };
+		B018EA402D536D2D001DAEB9 /* gtc_epsilon.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_epsilon.cpp; sourceTree = "<group>"; };
+		B018EA412D536D2D001DAEB9 /* gtc_integer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_integer.cpp; sourceTree = "<group>"; };
+		B018EA422D536D2D001DAEB9 /* gtc_matrix_access.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_matrix_access.cpp; sourceTree = "<group>"; };
+		B018EA432D536D2D001DAEB9 /* gtc_matrix_integer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_matrix_integer.cpp; sourceTree = "<group>"; };
+		B018EA442D536D2D001DAEB9 /* gtc_matrix_inverse.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_matrix_inverse.cpp; sourceTree = "<group>"; };
+		B018EA452D536D2D001DAEB9 /* gtc_matrix_transform.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_matrix_transform.cpp; sourceTree = "<group>"; };
+		B018EA462D536D2D001DAEB9 /* gtc_noise.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_noise.cpp; sourceTree = "<group>"; };
+		B018EA472D536D2D001DAEB9 /* gtc_packing.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_packing.cpp; sourceTree = "<group>"; };
+		B018EA482D536D2D001DAEB9 /* gtc_quaternion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_quaternion.cpp; sourceTree = "<group>"; };
+		B018EA492D536D2D001DAEB9 /* gtc_random.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_random.cpp; sourceTree = "<group>"; };
+		B018EA4A2D536D2D001DAEB9 /* gtc_reciprocal.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_reciprocal.cpp; sourceTree = "<group>"; };
+		B018EA4B2D536D2D001DAEB9 /* gtc_round.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_round.cpp; sourceTree = "<group>"; };
+		B018EA4C2D536D2D001DAEB9 /* gtc_type_aligned.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_type_aligned.cpp; sourceTree = "<group>"; };
+		B018EA4D2D536D2D001DAEB9 /* gtc_type_precision.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_type_precision.cpp; sourceTree = "<group>"; };
+		B018EA4E2D536D2D001DAEB9 /* gtc_type_ptr.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_type_ptr.cpp; sourceTree = "<group>"; };
+		B018EA4F2D536D2D001DAEB9 /* gtc_ulp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_ulp.cpp; sourceTree = "<group>"; };
+		B018EA502D536D2D001DAEB9 /* gtc_user_defined_types.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_user_defined_types.cpp; sourceTree = "<group>"; };
+		B018EA512D536D2D001DAEB9 /* gtc_vec1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtc_vec1.cpp; sourceTree = "<group>"; };
+		B018EA532D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018EA542D536D2D001DAEB9 /* gtx.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx.cpp; sourceTree = "<group>"; };
+		B018EA552D536D2D001DAEB9 /* gtx_associated_min_max.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_associated_min_max.cpp; sourceTree = "<group>"; };
+		B018EA562D536D2D001DAEB9 /* gtx_closest_point.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_closest_point.cpp; sourceTree = "<group>"; };
+		B018EA572D536D2D001DAEB9 /* gtx_color_encoding.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_color_encoding.cpp; sourceTree = "<group>"; };
+		B018EA582D536D2D001DAEB9 /* gtx_color_space.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_color_space.cpp; sourceTree = "<group>"; };
+		B018EA592D536D2D001DAEB9 /* gtx_color_space_YCoCg.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_color_space_YCoCg.cpp; sourceTree = "<group>"; };
+		B018EA5A2D536D2D001DAEB9 /* gtx_common.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_common.cpp; sourceTree = "<group>"; };
+		B018EA5B2D536D2D001DAEB9 /* gtx_compatibility.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_compatibility.cpp; sourceTree = "<group>"; };
+		B018EA5C2D536D2D001DAEB9 /* gtx_component_wise.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_component_wise.cpp; sourceTree = "<group>"; };
+		B018EA5D2D536D2D001DAEB9 /* gtx_dual_quaternion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_dual_quaternion.cpp; sourceTree = "<group>"; };
+		B018EA5E2D536D2D001DAEB9 /* gtx_easing.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_easing.cpp; sourceTree = "<group>"; };
+		B018EA5F2D536D2D001DAEB9 /* gtx_euler_angle.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_euler_angle.cpp; sourceTree = "<group>"; };
+		B018EA602D536D2D001DAEB9 /* gtx_extend.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_extend.cpp; sourceTree = "<group>"; };
+		B018EA612D536D2D001DAEB9 /* gtx_extended_min_max.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_extended_min_max.cpp; sourceTree = "<group>"; };
+		B018EA622D536D2D001DAEB9 /* gtx_extented_min_max.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_extented_min_max.cpp; sourceTree = "<group>"; };
+		B018EA632D536D2D001DAEB9 /* gtx_exterior_product.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_exterior_product.cpp; sourceTree = "<group>"; };
+		B018EA642D536D2D001DAEB9 /* gtx_fast_exponential.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_fast_exponential.cpp; sourceTree = "<group>"; };
+		B018EA652D536D2D001DAEB9 /* gtx_fast_square_root.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_fast_square_root.cpp; sourceTree = "<group>"; };
+		B018EA662D536D2D001DAEB9 /* gtx_fast_trigonometry.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_fast_trigonometry.cpp; sourceTree = "<group>"; };
+		B018EA672D536D2D001DAEB9 /* gtx_functions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_functions.cpp; sourceTree = "<group>"; };
+		B018EA682D536D2D001DAEB9 /* gtx_gradient_paint.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_gradient_paint.cpp; sourceTree = "<group>"; };
+		B018EA692D536D2D001DAEB9 /* gtx_handed_coordinate_space.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_handed_coordinate_space.cpp; sourceTree = "<group>"; };
+		B018EA6A2D536D2D001DAEB9 /* gtx_int_10_10_10_2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_int_10_10_10_2.cpp; sourceTree = "<group>"; };
+		B018EA6B2D536D2D001DAEB9 /* gtx_integer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_integer.cpp; sourceTree = "<group>"; };
+		B018EA6C2D536D2D001DAEB9 /* gtx_intersect.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_intersect.cpp; sourceTree = "<group>"; };
+		B018EA6D2D536D2D001DAEB9 /* gtx_io.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_io.cpp; sourceTree = "<group>"; };
+		B018EA6E2D536D2D001DAEB9 /* gtx_load.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_load.cpp; sourceTree = "<group>"; };
+		B018EA6F2D536D2D001DAEB9 /* gtx_log_base.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_log_base.cpp; sourceTree = "<group>"; };
+		B018EA702D536D2D001DAEB9 /* gtx_matrix_cross_product.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_matrix_cross_product.cpp; sourceTree = "<group>"; };
+		B018EA712D536D2D001DAEB9 /* gtx_matrix_decompose.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_matrix_decompose.cpp; sourceTree = "<group>"; };
+		B018EA722D536D2D001DAEB9 /* gtx_matrix_factorisation.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_matrix_factorisation.cpp; sourceTree = "<group>"; };
+		B018EA732D536D2D001DAEB9 /* gtx_matrix_interpolation.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_matrix_interpolation.cpp; sourceTree = "<group>"; };
+		B018EA742D536D2D001DAEB9 /* gtx_matrix_major_storage.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_matrix_major_storage.cpp; sourceTree = "<group>"; };
+		B018EA752D536D2D001DAEB9 /* gtx_matrix_operation.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_matrix_operation.cpp; sourceTree = "<group>"; };
+		B018EA762D536D2D001DAEB9 /* gtx_matrix_query.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_matrix_query.cpp; sourceTree = "<group>"; };
+		B018EA772D536D2D001DAEB9 /* gtx_matrix_transform_2d.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_matrix_transform_2d.cpp; sourceTree = "<group>"; };
+		B018EA782D536D2D001DAEB9 /* gtx_mixed_product.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_mixed_product.cpp; sourceTree = "<group>"; };
+		B018EA792D536D2D001DAEB9 /* gtx_norm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_norm.cpp; sourceTree = "<group>"; };
+		B018EA7A2D536D2D001DAEB9 /* gtx_normal.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_normal.cpp; sourceTree = "<group>"; };
+		B018EA7B2D536D2D001DAEB9 /* gtx_normalize_dot.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_normalize_dot.cpp; sourceTree = "<group>"; };
+		B018EA7C2D536D2D001DAEB9 /* gtx_number_precision.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_number_precision.cpp; sourceTree = "<group>"; };
+		B018EA7D2D536D2D001DAEB9 /* gtx_optimum_pow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_optimum_pow.cpp; sourceTree = "<group>"; };
+		B018EA7E2D536D2D001DAEB9 /* gtx_orthonormalize.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_orthonormalize.cpp; sourceTree = "<group>"; };
+		B018EA7F2D536D2D001DAEB9 /* gtx_perpendicular.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_perpendicular.cpp; sourceTree = "<group>"; };
+		B018EA802D536D2D001DAEB9 /* gtx_polar_coordinates.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_polar_coordinates.cpp; sourceTree = "<group>"; };
+		B018EA812D536D2D001DAEB9 /* gtx_projection.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_projection.cpp; sourceTree = "<group>"; };
+		B018EA822D536D2D001DAEB9 /* gtx_quaternion.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_quaternion.cpp; sourceTree = "<group>"; };
+		B018EA832D536D2D001DAEB9 /* gtx_random.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_random.cpp; sourceTree = "<group>"; };
+		B018EA842D536D2D001DAEB9 /* gtx_range.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_range.cpp; sourceTree = "<group>"; };
+		B018EA852D536D2D001DAEB9 /* gtx_rotate_normalized_axis.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_rotate_normalized_axis.cpp; sourceTree = "<group>"; };
+		B018EA862D536D2D001DAEB9 /* gtx_rotate_vector.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_rotate_vector.cpp; sourceTree = "<group>"; };
+		B018EA872D536D2D001DAEB9 /* gtx_scalar_multiplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_scalar_multiplication.cpp; sourceTree = "<group>"; };
+		B018EA882D536D2D001DAEB9 /* gtx_scalar_relational.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_scalar_relational.cpp; sourceTree = "<group>"; };
+		B018EA892D536D2D001DAEB9 /* gtx_simd_mat4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_simd_mat4.cpp; sourceTree = "<group>"; };
+		B018EA8A2D536D2D001DAEB9 /* gtx_simd_vec4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_simd_vec4.cpp; sourceTree = "<group>"; };
+		B018EA8B2D536D2D001DAEB9 /* gtx_spline.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_spline.cpp; sourceTree = "<group>"; };
+		B018EA8C2D536D2D001DAEB9 /* gtx_string_cast.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_string_cast.cpp; sourceTree = "<group>"; };
+		B018EA8D2D536D2D001DAEB9 /* gtx_texture.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_texture.cpp; sourceTree = "<group>"; };
+		B018EA8E2D536D2D001DAEB9 /* gtx_type_aligned.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_type_aligned.cpp; sourceTree = "<group>"; };
+		B018EA8F2D536D2D001DAEB9 /* gtx_type_trait.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_type_trait.cpp; sourceTree = "<group>"; };
+		B018EA902D536D2D001DAEB9 /* gtx_vec_swizzle.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_vec_swizzle.cpp; sourceTree = "<group>"; };
+		B018EA912D536D2D001DAEB9 /* gtx_vector_angle.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_vector_angle.cpp; sourceTree = "<group>"; };
+		B018EA922D536D2D001DAEB9 /* gtx_vector_query.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_vector_query.cpp; sourceTree = "<group>"; };
+		B018EA932D536D2D001DAEB9 /* gtx_wrap.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = gtx_wrap.cpp; sourceTree = "<group>"; };
+		B018EA952D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018EA962D536D2D001DAEB9 /* perf_matrix_div.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = perf_matrix_div.cpp; sourceTree = "<group>"; };
+		B018EA972D536D2D001DAEB9 /* perf_matrix_inverse.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = perf_matrix_inverse.cpp; sourceTree = "<group>"; };
+		B018EA982D536D2D001DAEB9 /* perf_matrix_mul.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = perf_matrix_mul.cpp; sourceTree = "<group>"; };
+		B018EA992D536D2D001DAEB9 /* perf_matrix_mul_vector.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = perf_matrix_mul_vector.cpp; sourceTree = "<group>"; };
+		B018EA9A2D536D2D001DAEB9 /* perf_matrix_transpose.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = perf_matrix_transpose.cpp; sourceTree = "<group>"; };
+		B018EA9B2D536D2D001DAEB9 /* perf_vector_mul_matrix.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = perf_vector_mul_matrix.cpp; sourceTree = "<group>"; };
+		B018EA9D2D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018EA9E2D536D2D001DAEB9 /* glm.cppcheck */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = glm.cppcheck; sourceTree = "<group>"; };
+		B018EAA02D536D2D001DAEB9 /* autoexp.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = autoexp.txt; sourceTree = "<group>"; };
+		B018EAA12D536D2D001DAEB9 /* autoexp.vc2010.dat */ = {isa = PBXFileReference; lastKnownFileType = text; path = autoexp.vc2010.dat; sourceTree = "<group>"; };
+		B018EAA22D536D2D001DAEB9 /* glm.natvis */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = glm.natvis; sourceTree = "<group>"; };
+		B018EAA32D536D2D001DAEB9 /* usertype.dat */ = {isa = PBXFileReference; lastKnownFileType = text; path = usertype.dat; sourceTree = "<group>"; };
+		B018EAA52D536D2D001DAEB9 /* .appveyor.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .appveyor.yml; sourceTree = "<group>"; };
+		B018EAA62D536D2D001DAEB9 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		B018EAA72D536D2D001DAEB9 /* .travis.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .travis.yml; sourceTree = "<group>"; };
+		B018EAA82D536D2D001DAEB9 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		B018EAA92D536D2D001DAEB9 /* copying.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = copying.txt; sourceTree = "<group>"; };
+		B018EAAA2D536D2D001DAEB9 /* manual.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = manual.md; sourceTree = "<group>"; };
+		B018EAAB2D536D2D001DAEB9 /* readme.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = readme.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B018E79C2D5368E9001DAEB9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B018E7962D5368E9001DAEB9 = {
+			isa = PBXGroup;
+			children = (
+				B018EAAC2D536D2D001DAEB9 /* glm */,
+				B018E7AB2D536C07001DAEB9 /* Engine.h */,
+				B018E7AC2D536C07001DAEB9 /* MapHeader.h */,
+				B018E7AA2D536BE7001DAEB9 /* main.cpp */,
+				B018E7A92D536BCC001DAEB9 /* Engine.cpp */,
+				B018E7A02D5368E9001DAEB9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B018E7A02D5368E9001DAEB9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B018E79F2D5368E9001DAEB9 /* game_engine */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B018E7AF2D536D2D001DAEB9 /* glm */ = {
+			isa = PBXGroup;
+			children = (
+				B018E7AD2D536D2D001DAEB9 /* glmConfig.cmake */,
+				B018E7AE2D536D2D001DAEB9 /* glmConfig-version.cmake */,
+			);
+			path = glm;
+			sourceTree = "<group>";
+		};
+		B018E7B02D536D2D001DAEB9 /* cmake */ = {
+			isa = PBXGroup;
+			children = (
+				B018E7AF2D536D2D001DAEB9 /* glm */,
+			);
+			path = cmake;
+			sourceTree = "<group>";
+		};
+		B018E8102D536D2D001DAEB9 /* search */ = {
+			isa = PBXGroup;
+			children = (
+				B018E7B12D536D2D001DAEB9 /* all_0.js */,
+				B018E7B22D536D2D001DAEB9 /* all_1.js */,
+				B018E7B32D536D2D001DAEB9 /* all_2.js */,
+				B018E7B42D536D2D001DAEB9 /* all_3.js */,
+				B018E7B52D536D2D001DAEB9 /* all_4.js */,
+				B018E7B62D536D2D001DAEB9 /* all_5.js */,
+				B018E7B72D536D2D001DAEB9 /* all_6.js */,
+				B018E7B82D536D2D001DAEB9 /* all_7.js */,
+				B018E7B92D536D2D001DAEB9 /* all_8.js */,
+				B018E7BA2D536D2D001DAEB9 /* all_9.js */,
+				B018E7BB2D536D2D001DAEB9 /* all_10.js */,
+				B018E7BC2D536D2D001DAEB9 /* all_11.js */,
+				B018E7BD2D536D2D001DAEB9 /* all_12.js */,
+				B018E7BE2D536D2D001DAEB9 /* all_13.js */,
+				B018E7BF2D536D2D001DAEB9 /* all_14.js */,
+				B018E7C02D536D2D001DAEB9 /* all_15.js */,
+				B018E7C12D536D2D001DAEB9 /* all_16.js */,
+				B018E7C22D536D2D001DAEB9 /* all_a.js */,
+				B018E7C32D536D2D001DAEB9 /* all_b.js */,
+				B018E7C42D536D2D001DAEB9 /* all_c.js */,
+				B018E7C52D536D2D001DAEB9 /* all_d.js */,
+				B018E7C62D536D2D001DAEB9 /* all_e.js */,
+				B018E7C72D536D2D001DAEB9 /* all_f.js */,
+				B018E7C82D536D2D001DAEB9 /* files_0.js */,
+				B018E7C92D536D2D001DAEB9 /* files_1.js */,
+				B018E7CA2D536D2D001DAEB9 /* files_2.js */,
+				B018E7CB2D536D2D001DAEB9 /* files_3.js */,
+				B018E7CC2D536D2D001DAEB9 /* files_4.js */,
+				B018E7CD2D536D2D001DAEB9 /* files_5.js */,
+				B018E7CE2D536D2D001DAEB9 /* files_6.js */,
+				B018E7CF2D536D2D001DAEB9 /* files_7.js */,
+				B018E7D02D536D2D001DAEB9 /* files_8.js */,
+				B018E7D12D536D2D001DAEB9 /* files_9.js */,
+				B018E7D22D536D2D001DAEB9 /* files_10.js */,
+				B018E7D32D536D2D001DAEB9 /* files_11.js */,
+				B018E7D42D536D2D001DAEB9 /* files_12.js */,
+				B018E7D52D536D2D001DAEB9 /* files_13.js */,
+				B018E7D62D536D2D001DAEB9 /* files_14.js */,
+				B018E7D72D536D2D001DAEB9 /* files_a.js */,
+				B018E7D82D536D2D001DAEB9 /* files_b.js */,
+				B018E7D92D536D2D001DAEB9 /* files_c.js */,
+				B018E7DA2D536D2D001DAEB9 /* files_d.js */,
+				B018E7DB2D536D2D001DAEB9 /* files_e.js */,
+				B018E7DC2D536D2D001DAEB9 /* files_f.js */,
+				B018E7DD2D536D2D001DAEB9 /* functions_0.js */,
+				B018E7DE2D536D2D001DAEB9 /* functions_1.js */,
+				B018E7DF2D536D2D001DAEB9 /* functions_2.js */,
+				B018E7E02D536D2D001DAEB9 /* functions_3.js */,
+				B018E7E12D536D2D001DAEB9 /* functions_4.js */,
+				B018E7E22D536D2D001DAEB9 /* functions_5.js */,
+				B018E7E32D536D2D001DAEB9 /* functions_6.js */,
+				B018E7E42D536D2D001DAEB9 /* functions_7.js */,
+				B018E7E52D536D2D001DAEB9 /* functions_8.js */,
+				B018E7E62D536D2D001DAEB9 /* functions_9.js */,
+				B018E7E72D536D2D001DAEB9 /* functions_10.js */,
+				B018E7E82D536D2D001DAEB9 /* functions_11.js */,
+				B018E7E92D536D2D001DAEB9 /* functions_12.js */,
+				B018E7EA2D536D2D001DAEB9 /* functions_13.js */,
+				B018E7EB2D536D2D001DAEB9 /* functions_14.js */,
+				B018E7EC2D536D2D001DAEB9 /* functions_15.js */,
+				B018E7ED2D536D2D001DAEB9 /* functions_16.js */,
+				B018E7EE2D536D2D001DAEB9 /* functions_a.js */,
+				B018E7EF2D536D2D001DAEB9 /* functions_b.js */,
+				B018E7F02D536D2D001DAEB9 /* functions_c.js */,
+				B018E7F12D536D2D001DAEB9 /* functions_d.js */,
+				B018E7F22D536D2D001DAEB9 /* functions_e.js */,
+				B018E7F32D536D2D001DAEB9 /* functions_f.js */,
+				B018E7F42D536D2D001DAEB9 /* groups_0.js */,
+				B018E7F52D536D2D001DAEB9 /* groups_1.js */,
+				B018E7F62D536D2D001DAEB9 /* groups_2.js */,
+				B018E7F72D536D2D001DAEB9 /* groups_3.js */,
+				B018E7F82D536D2D001DAEB9 /* groups_4.js */,
+				B018E7F92D536D2D001DAEB9 /* groups_5.js */,
+				B018E7FA2D536D2D001DAEB9 /* groups_6.js */,
+				B018E7FB2D536D2D001DAEB9 /* groups_7.js */,
+				B018E7FC2D536D2D001DAEB9 /* groups_8.js */,
+				B018E7FD2D536D2D001DAEB9 /* groups_9.js */,
+				B018E7FE2D536D2D001DAEB9 /* pages_0.js */,
+				B018E7FF2D536D2D001DAEB9 /* search.css */,
+				B018E8002D536D2D001DAEB9 /* search.js */,
+				B018E8012D536D2D001DAEB9 /* searchdata.js */,
+				B018E8022D536D2D001DAEB9 /* typedefs_0.js */,
+				B018E8032D536D2D001DAEB9 /* typedefs_1.js */,
+				B018E8042D536D2D001DAEB9 /* typedefs_2.js */,
+				B018E8052D536D2D001DAEB9 /* typedefs_3.js */,
+				B018E8062D536D2D001DAEB9 /* typedefs_4.js */,
+				B018E8072D536D2D001DAEB9 /* typedefs_5.js */,
+				B018E8082D536D2D001DAEB9 /* typedefs_6.js */,
+				B018E8092D536D2D001DAEB9 /* typedefs_7.js */,
+				B018E80A2D536D2D001DAEB9 /* typedefs_8.js */,
+				B018E80B2D536D2D001DAEB9 /* typedefs_9.js */,
+				B018E80C2D536D2D001DAEB9 /* typedefs_a.js */,
+				B018E80D2D536D2D001DAEB9 /* typedefs_b.js */,
+				B018E80E2D536D2D001DAEB9 /* typedefs_c.js */,
+				B018E80F2D536D2D001DAEB9 /* typedefs_d.js */,
+			);
+			path = search;
+			sourceTree = "<group>";
+		};
+		B018E8152D536D2D001DAEB9 /* api */ = {
+			isa = PBXGroup;
+			children = (
+				B018E8102D536D2D001DAEB9 /* search */,
+				B018E8112D536D2D001DAEB9 /* doxygen.css */,
+				B018E8122D536D2D001DAEB9 /* dynsections.js */,
+				B018E8132D536D2D001DAEB9 /* jquery.js */,
+				B018E8142D536D2D001DAEB9 /* tabs.css */,
+			);
+			path = api;
+			sourceTree = "<group>";
+		};
+		B018E8172D536D2D001DAEB9 /* theme */ = {
+			isa = PBXGroup;
+			children = (
+				B018E8162D536D2D001DAEB9 /* doxygen.css */,
+			);
+			path = theme;
+			sourceTree = "<group>";
+		};
+		B018E8192D536D2D001DAEB9 /* doc */ = {
+			isa = PBXGroup;
+			children = (
+				B018E8152D536D2D001DAEB9 /* api */,
+				B018E8172D536D2D001DAEB9 /* theme */,
+				B018E8182D536D2D001DAEB9 /* man.doxy */,
+			);
+			path = doc;
+			sourceTree = "<group>";
+		};
+		B018E8572D536D2D001DAEB9 /* detail */ = {
+			isa = PBXGroup;
+			children = (
+				B018E81A2D536D2D001DAEB9 /* _features.hpp */,
+				B018E81B2D536D2D001DAEB9 /* _fixes.hpp */,
+				B018E81C2D536D2D001DAEB9 /* _noise.hpp */,
+				B018E81D2D536D2D001DAEB9 /* _swizzle.hpp */,
+				B018E81E2D536D2D001DAEB9 /* _swizzle_func.hpp */,
+				B018E81F2D536D2D001DAEB9 /* _vectorize.hpp */,
+				B018E8202D536D2D001DAEB9 /* compute_common.hpp */,
+				B018E8212D536D2D001DAEB9 /* compute_vector_relational.hpp */,
+				B018E8222D536D2D001DAEB9 /* func_common.inl */,
+				B018E8232D536D2D001DAEB9 /* func_common_simd.inl */,
+				B018E8242D536D2D001DAEB9 /* func_exponential.inl */,
+				B018E8252D536D2D001DAEB9 /* func_exponential_simd.inl */,
+				B018E8262D536D2D001DAEB9 /* func_geometric.inl */,
+				B018E8272D536D2D001DAEB9 /* func_geometric_simd.inl */,
+				B018E8282D536D2D001DAEB9 /* func_integer.inl */,
+				B018E8292D536D2D001DAEB9 /* func_integer_simd.inl */,
+				B018E82A2D536D2D001DAEB9 /* func_matrix.inl */,
+				B018E82B2D536D2D001DAEB9 /* func_matrix_simd.inl */,
+				B018E82C2D536D2D001DAEB9 /* func_packing.inl */,
+				B018E82D2D536D2D001DAEB9 /* func_packing_simd.inl */,
+				B018E82E2D536D2D001DAEB9 /* func_trigonometric.inl */,
+				B018E82F2D536D2D001DAEB9 /* func_trigonometric_simd.inl */,
+				B018E8302D536D2D001DAEB9 /* func_vector_relational.inl */,
+				B018E8312D536D2D001DAEB9 /* func_vector_relational_simd.inl */,
+				B018E8322D536D2D001DAEB9 /* glm.cpp */,
+				B018E8332D536D2D001DAEB9 /* qualifier.hpp */,
+				B018E8342D536D2D001DAEB9 /* setup.hpp */,
+				B018E8352D536D2D001DAEB9 /* type_float.hpp */,
+				B018E8362D536D2D001DAEB9 /* type_half.hpp */,
+				B018E8372D536D2D001DAEB9 /* type_half.inl */,
+				B018E8382D536D2D001DAEB9 /* type_mat2x2.hpp */,
+				B018E8392D536D2D001DAEB9 /* type_mat2x2.inl */,
+				B018E83A2D536D2D001DAEB9 /* type_mat2x3.hpp */,
+				B018E83B2D536D2D001DAEB9 /* type_mat2x3.inl */,
+				B018E83C2D536D2D001DAEB9 /* type_mat2x4.hpp */,
+				B018E83D2D536D2D001DAEB9 /* type_mat2x4.inl */,
+				B018E83E2D536D2D001DAEB9 /* type_mat3x2.hpp */,
+				B018E83F2D536D2D001DAEB9 /* type_mat3x2.inl */,
+				B018E8402D536D2D001DAEB9 /* type_mat3x3.hpp */,
+				B018E8412D536D2D001DAEB9 /* type_mat3x3.inl */,
+				B018E8422D536D2D001DAEB9 /* type_mat3x4.hpp */,
+				B018E8432D536D2D001DAEB9 /* type_mat3x4.inl */,
+				B018E8442D536D2D001DAEB9 /* type_mat4x2.hpp */,
+				B018E8452D536D2D001DAEB9 /* type_mat4x2.inl */,
+				B018E8462D536D2D001DAEB9 /* type_mat4x3.hpp */,
+				B018E8472D536D2D001DAEB9 /* type_mat4x3.inl */,
+				B018E8482D536D2D001DAEB9 /* type_mat4x4.hpp */,
+				B018E8492D536D2D001DAEB9 /* type_mat4x4.inl */,
+				B018E84A2D536D2D001DAEB9 /* type_mat4x4_simd.inl */,
+				B018E84B2D536D2D001DAEB9 /* type_quat.hpp */,
+				B018E84C2D536D2D001DAEB9 /* type_quat.inl */,
+				B018E84D2D536D2D001DAEB9 /* type_quat_simd.inl */,
+				B018E84E2D536D2D001DAEB9 /* type_vec1.hpp */,
+				B018E84F2D536D2D001DAEB9 /* type_vec1.inl */,
+				B018E8502D536D2D001DAEB9 /* type_vec2.hpp */,
+				B018E8512D536D2D001DAEB9 /* type_vec2.inl */,
+				B018E8522D536D2D001DAEB9 /* type_vec3.hpp */,
+				B018E8532D536D2D001DAEB9 /* type_vec3.inl */,
+				B018E8542D536D2D001DAEB9 /* type_vec4.hpp */,
+				B018E8552D536D2D001DAEB9 /* type_vec4.inl */,
+				B018E8562D536D2D001DAEB9 /* type_vec4_simd.inl */,
+			);
+			path = detail;
+			sourceTree = "<group>";
+		};
+		B018E8FB2D536D2D001DAEB9 /* ext */ = {
+			isa = PBXGroup;
+			children = (
+				B018E8582D536D2D001DAEB9 /* matrix_clip_space.hpp */,
+				B018E8592D536D2D001DAEB9 /* matrix_clip_space.inl */,
+				B018E85A2D536D2D001DAEB9 /* matrix_common.hpp */,
+				B018E85B2D536D2D001DAEB9 /* matrix_common.inl */,
+				B018E85C2D536D2D001DAEB9 /* matrix_double2x2.hpp */,
+				B018E85D2D536D2D001DAEB9 /* matrix_double2x2_precision.hpp */,
+				B018E85E2D536D2D001DAEB9 /* matrix_double2x3.hpp */,
+				B018E85F2D536D2D001DAEB9 /* matrix_double2x3_precision.hpp */,
+				B018E8602D536D2D001DAEB9 /* matrix_double2x4.hpp */,
+				B018E8612D536D2D001DAEB9 /* matrix_double2x4_precision.hpp */,
+				B018E8622D536D2D001DAEB9 /* matrix_double3x2.hpp */,
+				B018E8632D536D2D001DAEB9 /* matrix_double3x2_precision.hpp */,
+				B018E8642D536D2D001DAEB9 /* matrix_double3x3.hpp */,
+				B018E8652D536D2D001DAEB9 /* matrix_double3x3_precision.hpp */,
+				B018E8662D536D2D001DAEB9 /* matrix_double3x4.hpp */,
+				B018E8672D536D2D001DAEB9 /* matrix_double3x4_precision.hpp */,
+				B018E8682D536D2D001DAEB9 /* matrix_double4x2.hpp */,
+				B018E8692D536D2D001DAEB9 /* matrix_double4x2_precision.hpp */,
+				B018E86A2D536D2D001DAEB9 /* matrix_double4x3.hpp */,
+				B018E86B2D536D2D001DAEB9 /* matrix_double4x3_precision.hpp */,
+				B018E86C2D536D2D001DAEB9 /* matrix_double4x4.hpp */,
+				B018E86D2D536D2D001DAEB9 /* matrix_double4x4_precision.hpp */,
+				B018E86E2D536D2D001DAEB9 /* matrix_float2x2.hpp */,
+				B018E86F2D536D2D001DAEB9 /* matrix_float2x2_precision.hpp */,
+				B018E8702D536D2D001DAEB9 /* matrix_float2x3.hpp */,
+				B018E8712D536D2D001DAEB9 /* matrix_float2x3_precision.hpp */,
+				B018E8722D536D2D001DAEB9 /* matrix_float2x4.hpp */,
+				B018E8732D536D2D001DAEB9 /* matrix_float2x4_precision.hpp */,
+				B018E8742D536D2D001DAEB9 /* matrix_float3x2.hpp */,
+				B018E8752D536D2D001DAEB9 /* matrix_float3x2_precision.hpp */,
+				B018E8762D536D2D001DAEB9 /* matrix_float3x3.hpp */,
+				B018E8772D536D2D001DAEB9 /* matrix_float3x3_precision.hpp */,
+				B018E8782D536D2D001DAEB9 /* matrix_float3x4.hpp */,
+				B018E8792D536D2D001DAEB9 /* matrix_float3x4_precision.hpp */,
+				B018E87A2D536D2D001DAEB9 /* matrix_float4x2.hpp */,
+				B018E87B2D536D2D001DAEB9 /* matrix_float4x2_precision.hpp */,
+				B018E87C2D536D2D001DAEB9 /* matrix_float4x3.hpp */,
+				B018E87D2D536D2D001DAEB9 /* matrix_float4x3_precision.hpp */,
+				B018E87E2D536D2D001DAEB9 /* matrix_float4x4.hpp */,
+				B018E87F2D536D2D001DAEB9 /* matrix_float4x4_precision.hpp */,
+				B018E8802D536D2D001DAEB9 /* matrix_int2x2.hpp */,
+				B018E8812D536D2D001DAEB9 /* matrix_int2x2_sized.hpp */,
+				B018E8822D536D2D001DAEB9 /* matrix_int2x3.hpp */,
+				B018E8832D536D2D001DAEB9 /* matrix_int2x3_sized.hpp */,
+				B018E8842D536D2D001DAEB9 /* matrix_int2x4.hpp */,
+				B018E8852D536D2D001DAEB9 /* matrix_int2x4_sized.hpp */,
+				B018E8862D536D2D001DAEB9 /* matrix_int3x2.hpp */,
+				B018E8872D536D2D001DAEB9 /* matrix_int3x2_sized.hpp */,
+				B018E8882D536D2D001DAEB9 /* matrix_int3x3.hpp */,
+				B018E8892D536D2D001DAEB9 /* matrix_int3x3_sized.hpp */,
+				B018E88A2D536D2D001DAEB9 /* matrix_int3x4.hpp */,
+				B018E88B2D536D2D001DAEB9 /* matrix_int3x4_sized.hpp */,
+				B018E88C2D536D2D001DAEB9 /* matrix_int4x2.hpp */,
+				B018E88D2D536D2D001DAEB9 /* matrix_int4x2_sized.hpp */,
+				B018E88E2D536D2D001DAEB9 /* matrix_int4x3.hpp */,
+				B018E88F2D536D2D001DAEB9 /* matrix_int4x3_sized.hpp */,
+				B018E8902D536D2D001DAEB9 /* matrix_int4x4.hpp */,
+				B018E8912D536D2D001DAEB9 /* matrix_int4x4_sized.hpp */,
+				B018E8922D536D2D001DAEB9 /* matrix_projection.hpp */,
+				B018E8932D536D2D001DAEB9 /* matrix_projection.inl */,
+				B018E8942D536D2D001DAEB9 /* matrix_relational.hpp */,
+				B018E8952D536D2D001DAEB9 /* matrix_relational.inl */,
+				B018E8962D536D2D001DAEB9 /* matrix_transform.hpp */,
+				B018E8972D536D2D001DAEB9 /* matrix_transform.inl */,
+				B018E8982D536D2D001DAEB9 /* matrix_uint2x2.hpp */,
+				B018E8992D536D2D001DAEB9 /* matrix_uint2x2_sized.hpp */,
+				B018E89A2D536D2D001DAEB9 /* matrix_uint2x3.hpp */,
+				B018E89B2D536D2D001DAEB9 /* matrix_uint2x3_sized.hpp */,
+				B018E89C2D536D2D001DAEB9 /* matrix_uint2x4.hpp */,
+				B018E89D2D536D2D001DAEB9 /* matrix_uint2x4_sized.hpp */,
+				B018E89E2D536D2D001DAEB9 /* matrix_uint3x2.hpp */,
+				B018E89F2D536D2D001DAEB9 /* matrix_uint3x2_sized.hpp */,
+				B018E8A02D536D2D001DAEB9 /* matrix_uint3x3.hpp */,
+				B018E8A12D536D2D001DAEB9 /* matrix_uint3x3_sized.hpp */,
+				B018E8A22D536D2D001DAEB9 /* matrix_uint3x4.hpp */,
+				B018E8A32D536D2D001DAEB9 /* matrix_uint3x4_sized.hpp */,
+				B018E8A42D536D2D001DAEB9 /* matrix_uint4x2.hpp */,
+				B018E8A52D536D2D001DAEB9 /* matrix_uint4x2_sized.hpp */,
+				B018E8A62D536D2D001DAEB9 /* matrix_uint4x3.hpp */,
+				B018E8A72D536D2D001DAEB9 /* matrix_uint4x3_sized.hpp */,
+				B018E8A82D536D2D001DAEB9 /* matrix_uint4x4.hpp */,
+				B018E8A92D536D2D001DAEB9 /* matrix_uint4x4_sized.hpp */,
+				B018E8AA2D536D2D001DAEB9 /* quaternion_common.hpp */,
+				B018E8AB2D536D2D001DAEB9 /* quaternion_common.inl */,
+				B018E8AC2D536D2D001DAEB9 /* quaternion_common_simd.inl */,
+				B018E8AD2D536D2D001DAEB9 /* quaternion_double.hpp */,
+				B018E8AE2D536D2D001DAEB9 /* quaternion_double_precision.hpp */,
+				B018E8AF2D536D2D001DAEB9 /* quaternion_exponential.hpp */,
+				B018E8B02D536D2D001DAEB9 /* quaternion_exponential.inl */,
+				B018E8B12D536D2D001DAEB9 /* quaternion_float.hpp */,
+				B018E8B22D536D2D001DAEB9 /* quaternion_float_precision.hpp */,
+				B018E8B32D536D2D001DAEB9 /* quaternion_geometric.hpp */,
+				B018E8B42D536D2D001DAEB9 /* quaternion_geometric.inl */,
+				B018E8B52D536D2D001DAEB9 /* quaternion_relational.hpp */,
+				B018E8B62D536D2D001DAEB9 /* quaternion_relational.inl */,
+				B018E8B72D536D2D001DAEB9 /* quaternion_transform.hpp */,
+				B018E8B82D536D2D001DAEB9 /* quaternion_transform.inl */,
+				B018E8B92D536D2D001DAEB9 /* quaternion_trigonometric.hpp */,
+				B018E8BA2D536D2D001DAEB9 /* quaternion_trigonometric.inl */,
+				B018E8BB2D536D2D001DAEB9 /* scalar_common.hpp */,
+				B018E8BC2D536D2D001DAEB9 /* scalar_common.inl */,
+				B018E8BD2D536D2D001DAEB9 /* scalar_constants.hpp */,
+				B018E8BE2D536D2D001DAEB9 /* scalar_constants.inl */,
+				B018E8BF2D536D2D001DAEB9 /* scalar_int_sized.hpp */,
+				B018E8C02D536D2D001DAEB9 /* scalar_integer.hpp */,
+				B018E8C12D536D2D001DAEB9 /* scalar_integer.inl */,
+				B018E8C22D536D2D001DAEB9 /* scalar_packing.hpp */,
+				B018E8C32D536D2D001DAEB9 /* scalar_packing.inl */,
+				B018E8C42D536D2D001DAEB9 /* scalar_relational.hpp */,
+				B018E8C52D536D2D001DAEB9 /* scalar_relational.inl */,
+				B018E8C62D536D2D001DAEB9 /* scalar_uint_sized.hpp */,
+				B018E8C72D536D2D001DAEB9 /* scalar_ulp.hpp */,
+				B018E8C82D536D2D001DAEB9 /* scalar_ulp.inl */,
+				B018E8C92D536D2D001DAEB9 /* vector_bool1.hpp */,
+				B018E8CA2D536D2D001DAEB9 /* vector_bool1_precision.hpp */,
+				B018E8CB2D536D2D001DAEB9 /* vector_bool2.hpp */,
+				B018E8CC2D536D2D001DAEB9 /* vector_bool2_precision.hpp */,
+				B018E8CD2D536D2D001DAEB9 /* vector_bool3.hpp */,
+				B018E8CE2D536D2D001DAEB9 /* vector_bool3_precision.hpp */,
+				B018E8CF2D536D2D001DAEB9 /* vector_bool4.hpp */,
+				B018E8D02D536D2D001DAEB9 /* vector_bool4_precision.hpp */,
+				B018E8D12D536D2D001DAEB9 /* vector_common.hpp */,
+				B018E8D22D536D2D001DAEB9 /* vector_common.inl */,
+				B018E8D32D536D2D001DAEB9 /* vector_double1.hpp */,
+				B018E8D42D536D2D001DAEB9 /* vector_double1_precision.hpp */,
+				B018E8D52D536D2D001DAEB9 /* vector_double2.hpp */,
+				B018E8D62D536D2D001DAEB9 /* vector_double2_precision.hpp */,
+				B018E8D72D536D2D001DAEB9 /* vector_double3.hpp */,
+				B018E8D82D536D2D001DAEB9 /* vector_double3_precision.hpp */,
+				B018E8D92D536D2D001DAEB9 /* vector_double4.hpp */,
+				B018E8DA2D536D2D001DAEB9 /* vector_double4_precision.hpp */,
+				B018E8DB2D536D2D001DAEB9 /* vector_float1.hpp */,
+				B018E8DC2D536D2D001DAEB9 /* vector_float1_precision.hpp */,
+				B018E8DD2D536D2D001DAEB9 /* vector_float2.hpp */,
+				B018E8DE2D536D2D001DAEB9 /* vector_float2_precision.hpp */,
+				B018E8DF2D536D2D001DAEB9 /* vector_float3.hpp */,
+				B018E8E02D536D2D001DAEB9 /* vector_float3_precision.hpp */,
+				B018E8E12D536D2D001DAEB9 /* vector_float4.hpp */,
+				B018E8E22D536D2D001DAEB9 /* vector_float4_precision.hpp */,
+				B018E8E32D536D2D001DAEB9 /* vector_int1.hpp */,
+				B018E8E42D536D2D001DAEB9 /* vector_int1_sized.hpp */,
+				B018E8E52D536D2D001DAEB9 /* vector_int2.hpp */,
+				B018E8E62D536D2D001DAEB9 /* vector_int2_sized.hpp */,
+				B018E8E72D536D2D001DAEB9 /* vector_int3.hpp */,
+				B018E8E82D536D2D001DAEB9 /* vector_int3_sized.hpp */,
+				B018E8E92D536D2D001DAEB9 /* vector_int4.hpp */,
+				B018E8EA2D536D2D001DAEB9 /* vector_int4_sized.hpp */,
+				B018E8EB2D536D2D001DAEB9 /* vector_integer.hpp */,
+				B018E8EC2D536D2D001DAEB9 /* vector_integer.inl */,
+				B018E8ED2D536D2D001DAEB9 /* vector_packing.hpp */,
+				B018E8EE2D536D2D001DAEB9 /* vector_packing.inl */,
+				B018E8EF2D536D2D001DAEB9 /* vector_relational.hpp */,
+				B018E8F02D536D2D001DAEB9 /* vector_relational.inl */,
+				B018E8F12D536D2D001DAEB9 /* vector_uint1.hpp */,
+				B018E8F22D536D2D001DAEB9 /* vector_uint1_sized.hpp */,
+				B018E8F32D536D2D001DAEB9 /* vector_uint2.hpp */,
+				B018E8F42D536D2D001DAEB9 /* vector_uint2_sized.hpp */,
+				B018E8F52D536D2D001DAEB9 /* vector_uint3.hpp */,
+				B018E8F62D536D2D001DAEB9 /* vector_uint3_sized.hpp */,
+				B018E8F72D536D2D001DAEB9 /* vector_uint4.hpp */,
+				B018E8F82D536D2D001DAEB9 /* vector_uint4_sized.hpp */,
+				B018E8F92D536D2D001DAEB9 /* vector_ulp.hpp */,
+				B018E8FA2D536D2D001DAEB9 /* vector_ulp.inl */,
+			);
+			path = ext;
+			sourceTree = "<group>";
+		};
+		B018E9222D536D2D001DAEB9 /* gtc */ = {
+			isa = PBXGroup;
+			children = (
+				B018E8FC2D536D2D001DAEB9 /* bitfield.hpp */,
+				B018E8FD2D536D2D001DAEB9 /* bitfield.inl */,
+				B018E8FE2D536D2D001DAEB9 /* color_space.hpp */,
+				B018E8FF2D536D2D001DAEB9 /* color_space.inl */,
+				B018E9002D536D2D001DAEB9 /* constants.hpp */,
+				B018E9012D536D2D001DAEB9 /* constants.inl */,
+				B018E9022D536D2D001DAEB9 /* epsilon.hpp */,
+				B018E9032D536D2D001DAEB9 /* epsilon.inl */,
+				B018E9042D536D2D001DAEB9 /* integer.hpp */,
+				B018E9052D536D2D001DAEB9 /* integer.inl */,
+				B018E9062D536D2D001DAEB9 /* matrix_access.hpp */,
+				B018E9072D536D2D001DAEB9 /* matrix_access.inl */,
+				B018E9082D536D2D001DAEB9 /* matrix_integer.hpp */,
+				B018E9092D536D2D001DAEB9 /* matrix_inverse.hpp */,
+				B018E90A2D536D2D001DAEB9 /* matrix_inverse.inl */,
+				B018E90B2D536D2D001DAEB9 /* matrix_transform.hpp */,
+				B018E90C2D536D2D001DAEB9 /* matrix_transform.inl */,
+				B018E90D2D536D2D001DAEB9 /* noise.hpp */,
+				B018E90E2D536D2D001DAEB9 /* noise.inl */,
+				B018E90F2D536D2D001DAEB9 /* packing.hpp */,
+				B018E9102D536D2D001DAEB9 /* packing.inl */,
+				B018E9112D536D2D001DAEB9 /* quaternion.hpp */,
+				B018E9122D536D2D001DAEB9 /* quaternion.inl */,
+				B018E9132D536D2D001DAEB9 /* quaternion_simd.inl */,
+				B018E9142D536D2D001DAEB9 /* random.hpp */,
+				B018E9152D536D2D001DAEB9 /* random.inl */,
+				B018E9162D536D2D001DAEB9 /* reciprocal.hpp */,
+				B018E9172D536D2D001DAEB9 /* reciprocal.inl */,
+				B018E9182D536D2D001DAEB9 /* round.hpp */,
+				B018E9192D536D2D001DAEB9 /* round.inl */,
+				B018E91A2D536D2D001DAEB9 /* type_aligned.hpp */,
+				B018E91B2D536D2D001DAEB9 /* type_precision.hpp */,
+				B018E91C2D536D2D001DAEB9 /* type_precision.inl */,
+				B018E91D2D536D2D001DAEB9 /* type_ptr.hpp */,
+				B018E91E2D536D2D001DAEB9 /* type_ptr.inl */,
+				B018E91F2D536D2D001DAEB9 /* ulp.hpp */,
+				B018E9202D536D2D001DAEB9 /* ulp.inl */,
+				B018E9212D536D2D001DAEB9 /* vec1.hpp */,
+			);
+			path = gtc;
+			sourceTree = "<group>";
+		};
+		B018E99F2D536D2D001DAEB9 /* gtx */ = {
+			isa = PBXGroup;
+			children = (
+				B018E9232D536D2D001DAEB9 /* associated_min_max.hpp */,
+				B018E9242D536D2D001DAEB9 /* associated_min_max.inl */,
+				B018E9252D536D2D001DAEB9 /* bit.hpp */,
+				B018E9262D536D2D001DAEB9 /* bit.inl */,
+				B018E9272D536D2D001DAEB9 /* closest_point.hpp */,
+				B018E9282D536D2D001DAEB9 /* closest_point.inl */,
+				B018E9292D536D2D001DAEB9 /* color_encoding.hpp */,
+				B018E92A2D536D2D001DAEB9 /* color_encoding.inl */,
+				B018E92B2D536D2D001DAEB9 /* color_space.hpp */,
+				B018E92C2D536D2D001DAEB9 /* color_space.inl */,
+				B018E92D2D536D2D001DAEB9 /* color_space_YCoCg.hpp */,
+				B018E92E2D536D2D001DAEB9 /* color_space_YCoCg.inl */,
+				B018E92F2D536D2D001DAEB9 /* common.hpp */,
+				B018E9302D536D2D001DAEB9 /* common.inl */,
+				B018E9312D536D2D001DAEB9 /* compatibility.hpp */,
+				B018E9322D536D2D001DAEB9 /* compatibility.inl */,
+				B018E9332D536D2D001DAEB9 /* component_wise.hpp */,
+				B018E9342D536D2D001DAEB9 /* component_wise.inl */,
+				B018E9352D536D2D001DAEB9 /* dual_quaternion.hpp */,
+				B018E9362D536D2D001DAEB9 /* dual_quaternion.inl */,
+				B018E9372D536D2D001DAEB9 /* easing.hpp */,
+				B018E9382D536D2D001DAEB9 /* easing.inl */,
+				B018E9392D536D2D001DAEB9 /* euler_angles.hpp */,
+				B018E93A2D536D2D001DAEB9 /* euler_angles.inl */,
+				B018E93B2D536D2D001DAEB9 /* extend.hpp */,
+				B018E93C2D536D2D001DAEB9 /* extend.inl */,
+				B018E93D2D536D2D001DAEB9 /* extended_min_max.hpp */,
+				B018E93E2D536D2D001DAEB9 /* extended_min_max.inl */,
+				B018E93F2D536D2D001DAEB9 /* exterior_product.hpp */,
+				B018E9402D536D2D001DAEB9 /* exterior_product.inl */,
+				B018E9412D536D2D001DAEB9 /* fast_exponential.hpp */,
+				B018E9422D536D2D001DAEB9 /* fast_exponential.inl */,
+				B018E9432D536D2D001DAEB9 /* fast_square_root.hpp */,
+				B018E9442D536D2D001DAEB9 /* fast_square_root.inl */,
+				B018E9452D536D2D001DAEB9 /* fast_trigonometry.hpp */,
+				B018E9462D536D2D001DAEB9 /* fast_trigonometry.inl */,
+				B018E9472D536D2D001DAEB9 /* float_notmalize.inl */,
+				B018E9482D536D2D001DAEB9 /* functions.hpp */,
+				B018E9492D536D2D001DAEB9 /* functions.inl */,
+				B018E94A2D536D2D001DAEB9 /* gradient_paint.hpp */,
+				B018E94B2D536D2D001DAEB9 /* gradient_paint.inl */,
+				B018E94C2D536D2D001DAEB9 /* handed_coordinate_space.hpp */,
+				B018E94D2D536D2D001DAEB9 /* handed_coordinate_space.inl */,
+				B018E94E2D536D2D001DAEB9 /* hash.hpp */,
+				B018E94F2D536D2D001DAEB9 /* hash.inl */,
+				B018E9502D536D2D001DAEB9 /* integer.hpp */,
+				B018E9512D536D2D001DAEB9 /* integer.inl */,
+				B018E9522D536D2D001DAEB9 /* intersect.hpp */,
+				B018E9532D536D2D001DAEB9 /* intersect.inl */,
+				B018E9542D536D2D001DAEB9 /* io.hpp */,
+				B018E9552D536D2D001DAEB9 /* io.inl */,
+				B018E9562D536D2D001DAEB9 /* log_base.hpp */,
+				B018E9572D536D2D001DAEB9 /* log_base.inl */,
+				B018E9582D536D2D001DAEB9 /* matrix_cross_product.hpp */,
+				B018E9592D536D2D001DAEB9 /* matrix_cross_product.inl */,
+				B018E95A2D536D2D001DAEB9 /* matrix_decompose.hpp */,
+				B018E95B2D536D2D001DAEB9 /* matrix_decompose.inl */,
+				B018E95C2D536D2D001DAEB9 /* matrix_factorisation.hpp */,
+				B018E95D2D536D2D001DAEB9 /* matrix_factorisation.inl */,
+				B018E95E2D536D2D001DAEB9 /* matrix_interpolation.hpp */,
+				B018E95F2D536D2D001DAEB9 /* matrix_interpolation.inl */,
+				B018E9602D536D2D001DAEB9 /* matrix_major_storage.hpp */,
+				B018E9612D536D2D001DAEB9 /* matrix_major_storage.inl */,
+				B018E9622D536D2D001DAEB9 /* matrix_operation.hpp */,
+				B018E9632D536D2D001DAEB9 /* matrix_operation.inl */,
+				B018E9642D536D2D001DAEB9 /* matrix_query.hpp */,
+				B018E9652D536D2D001DAEB9 /* matrix_query.inl */,
+				B018E9662D536D2D001DAEB9 /* matrix_transform_2d.hpp */,
+				B018E9672D536D2D001DAEB9 /* matrix_transform_2d.inl */,
+				B018E9682D536D2D001DAEB9 /* mixed_product.hpp */,
+				B018E9692D536D2D001DAEB9 /* mixed_product.inl */,
+				B018E96A2D536D2D001DAEB9 /* norm.hpp */,
+				B018E96B2D536D2D001DAEB9 /* norm.inl */,
+				B018E96C2D536D2D001DAEB9 /* normal.hpp */,
+				B018E96D2D536D2D001DAEB9 /* normal.inl */,
+				B018E96E2D536D2D001DAEB9 /* normalize_dot.hpp */,
+				B018E96F2D536D2D001DAEB9 /* normalize_dot.inl */,
+				B018E9702D536D2D001DAEB9 /* number_precision.hpp */,
+				B018E9712D536D2D001DAEB9 /* number_precision.inl */,
+				B018E9722D536D2D001DAEB9 /* optimum_pow.hpp */,
+				B018E9732D536D2D001DAEB9 /* optimum_pow.inl */,
+				B018E9742D536D2D001DAEB9 /* orthonormalize.hpp */,
+				B018E9752D536D2D001DAEB9 /* orthonormalize.inl */,
+				B018E9762D536D2D001DAEB9 /* perpendicular.hpp */,
+				B018E9772D536D2D001DAEB9 /* perpendicular.inl */,
+				B018E9782D536D2D001DAEB9 /* polar_coordinates.hpp */,
+				B018E9792D536D2D001DAEB9 /* polar_coordinates.inl */,
+				B018E97A2D536D2D001DAEB9 /* projection.hpp */,
+				B018E97B2D536D2D001DAEB9 /* projection.inl */,
+				B018E97C2D536D2D001DAEB9 /* quaternion.hpp */,
+				B018E97D2D536D2D001DAEB9 /* quaternion.inl */,
+				B018E97E2D536D2D001DAEB9 /* range.hpp */,
+				B018E97F2D536D2D001DAEB9 /* raw_data.hpp */,
+				B018E9802D536D2D001DAEB9 /* raw_data.inl */,
+				B018E9812D536D2D001DAEB9 /* rotate_normalized_axis.hpp */,
+				B018E9822D536D2D001DAEB9 /* rotate_normalized_axis.inl */,
+				B018E9832D536D2D001DAEB9 /* rotate_vector.hpp */,
+				B018E9842D536D2D001DAEB9 /* rotate_vector.inl */,
+				B018E9852D536D2D001DAEB9 /* scalar_multiplication.hpp */,
+				B018E9862D536D2D001DAEB9 /* scalar_relational.hpp */,
+				B018E9872D536D2D001DAEB9 /* scalar_relational.inl */,
+				B018E9882D536D2D001DAEB9 /* spline.hpp */,
+				B018E9892D536D2D001DAEB9 /* spline.inl */,
+				B018E98A2D536D2D001DAEB9 /* std_based_type.hpp */,
+				B018E98B2D536D2D001DAEB9 /* std_based_type.inl */,
+				B018E98C2D536D2D001DAEB9 /* string_cast.hpp */,
+				B018E98D2D536D2D001DAEB9 /* string_cast.inl */,
+				B018E98E2D536D2D001DAEB9 /* texture.hpp */,
+				B018E98F2D536D2D001DAEB9 /* texture.inl */,
+				B018E9902D536D2D001DAEB9 /* transform.hpp */,
+				B018E9912D536D2D001DAEB9 /* transform.inl */,
+				B018E9922D536D2D001DAEB9 /* transform2.hpp */,
+				B018E9932D536D2D001DAEB9 /* transform2.inl */,
+				B018E9942D536D2D001DAEB9 /* type_aligned.hpp */,
+				B018E9952D536D2D001DAEB9 /* type_aligned.inl */,
+				B018E9962D536D2D001DAEB9 /* type_trait.hpp */,
+				B018E9972D536D2D001DAEB9 /* type_trait.inl */,
+				B018E9982D536D2D001DAEB9 /* vec_swizzle.hpp */,
+				B018E9992D536D2D001DAEB9 /* vector_angle.hpp */,
+				B018E99A2D536D2D001DAEB9 /* vector_angle.inl */,
+				B018E99B2D536D2D001DAEB9 /* vector_query.hpp */,
+				B018E99C2D536D2D001DAEB9 /* vector_query.inl */,
+				B018E99D2D536D2D001DAEB9 /* wrap.hpp */,
+				B018E99E2D536D2D001DAEB9 /* wrap.inl */,
+			);
+			path = gtx;
+			sourceTree = "<group>";
+		};
+		B018E9AA2D536D2D001DAEB9 /* simd */ = {
+			isa = PBXGroup;
+			children = (
+				B018E9A02D536D2D001DAEB9 /* common.h */,
+				B018E9A12D536D2D001DAEB9 /* exponential.h */,
+				B018E9A22D536D2D001DAEB9 /* geometric.h */,
+				B018E9A32D536D2D001DAEB9 /* integer.h */,
+				B018E9A42D536D2D001DAEB9 /* matrix.h */,
+				B018E9A52D536D2D001DAEB9 /* neon.h */,
+				B018E9A62D536D2D001DAEB9 /* packing.h */,
+				B018E9A72D536D2D001DAEB9 /* platform.h */,
+				B018E9A82D536D2D001DAEB9 /* trigonometric.h */,
+				B018E9A92D536D2D001DAEB9 /* vector_relational.h */,
+			);
+			path = simd;
+			sourceTree = "<group>";
+		};
+		B018E9C32D536D2D001DAEB9 /* glm */ = {
+			isa = PBXGroup;
+			children = (
+				B018E8572D536D2D001DAEB9 /* detail */,
+				B018E8FB2D536D2D001DAEB9 /* ext */,
+				B018E9222D536D2D001DAEB9 /* gtc */,
+				B018E99F2D536D2D001DAEB9 /* gtx */,
+				B018E9AA2D536D2D001DAEB9 /* simd */,
+				B018E9AB2D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018E9AC2D536D2D001DAEB9 /* common.hpp */,
+				B018E9AD2D536D2D001DAEB9 /* exponential.hpp */,
+				B018E9AE2D536D2D001DAEB9 /* ext.hpp */,
+				B018E9AF2D536D2D001DAEB9 /* fwd.hpp */,
+				B018E9B02D536D2D001DAEB9 /* geometric.hpp */,
+				B018E9B12D536D2D001DAEB9 /* glm.hpp */,
+				B018E9B22D536D2D001DAEB9 /* integer.hpp */,
+				B018E9B32D536D2D001DAEB9 /* mat2x2.hpp */,
+				B018E9B42D536D2D001DAEB9 /* mat2x3.hpp */,
+				B018E9B52D536D2D001DAEB9 /* mat2x4.hpp */,
+				B018E9B62D536D2D001DAEB9 /* mat3x2.hpp */,
+				B018E9B72D536D2D001DAEB9 /* mat3x3.hpp */,
+				B018E9B82D536D2D001DAEB9 /* mat3x4.hpp */,
+				B018E9B92D536D2D001DAEB9 /* mat4x2.hpp */,
+				B018E9BA2D536D2D001DAEB9 /* mat4x3.hpp */,
+				B018E9BB2D536D2D001DAEB9 /* mat4x4.hpp */,
+				B018E9BC2D536D2D001DAEB9 /* matrix.hpp */,
+				B018E9BD2D536D2D001DAEB9 /* packing.hpp */,
+				B018E9BE2D536D2D001DAEB9 /* trigonometric.hpp */,
+				B018E9BF2D536D2D001DAEB9 /* vec2.hpp */,
+				B018E9C02D536D2D001DAEB9 /* vec3.hpp */,
+				B018E9C12D536D2D001DAEB9 /* vec4.hpp */,
+				B018E9C22D536D2D001DAEB9 /* vector_relational.hpp */,
+			);
+			path = glm;
+			sourceTree = "<group>";
+		};
+		B018E9C62D536D2D001DAEB9 /* bug */ = {
+			isa = PBXGroup;
+			children = (
+				B018E9C42D536D2D001DAEB9 /* bug_ms_vec_static.cpp */,
+				B018E9C52D536D2D001DAEB9 /* CMakeLists.txt */,
+			);
+			path = bug;
+			sourceTree = "<group>";
+		};
+		B018E9C92D536D2D001DAEB9 /* cmake */ = {
+			isa = PBXGroup;
+			children = (
+				B018E9C72D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018E9C82D536D2D001DAEB9 /* test_find_glm.cpp */,
+			);
+			path = cmake;
+			sourceTree = "<group>";
+		};
+		B018EA022D536D2D001DAEB9 /* core */ = {
+			isa = PBXGroup;
+			children = (
+				B018E9CA2D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018E9CB2D536D2D001DAEB9 /* core_cpp_constexpr.cpp */,
+				B018E9CC2D536D2D001DAEB9 /* core_cpp_defaulted_ctor.cpp */,
+				B018E9CD2D536D2D001DAEB9 /* core_force_aligned_gentypes.cpp */,
+				B018E9CE2D536D2D001DAEB9 /* core_force_arch_unknown.cpp */,
+				B018E9CF2D536D2D001DAEB9 /* core_force_compiler_unknown.cpp */,
+				B018E9D02D536D2D001DAEB9 /* core_force_ctor_init.cpp */,
+				B018E9D12D536D2D001DAEB9 /* core_force_cxx_unknown.cpp */,
+				B018E9D22D536D2D001DAEB9 /* core_force_cxx03.cpp */,
+				B018E9D32D536D2D001DAEB9 /* core_force_cxx98.cpp */,
+				B018E9D42D536D2D001DAEB9 /* core_force_depth_zero_to_one.cpp */,
+				B018E9D52D536D2D001DAEB9 /* core_force_explicit_ctor.cpp */,
+				B018E9D62D536D2D001DAEB9 /* core_force_inline.cpp */,
+				B018E9D72D536D2D001DAEB9 /* core_force_left_handed.cpp */,
+				B018E9D82D536D2D001DAEB9 /* core_force_platform_unknown.cpp */,
+				B018E9D92D536D2D001DAEB9 /* core_force_pure.cpp */,
+				B018E9DA2D536D2D001DAEB9 /* core_force_quat_wxyz.cpp */,
+				B018E9DB2D536D2D001DAEB9 /* core_force_size_t_length.cpp */,
+				B018E9DC2D536D2D001DAEB9 /* core_force_unrestricted_gentype.cpp */,
+				B018E9DD2D536D2D001DAEB9 /* core_force_xyzw_only.cpp */,
+				B018E9DE2D536D2D001DAEB9 /* core_func_common.cpp */,
+				B018E9DF2D536D2D001DAEB9 /* core_func_exponential.cpp */,
+				B018E9E02D536D2D001DAEB9 /* core_func_geometric.cpp */,
+				B018E9E12D536D2D001DAEB9 /* core_func_integer.cpp */,
+				B018E9E22D536D2D001DAEB9 /* core_func_integer_bit_count.cpp */,
+				B018E9E32D536D2D001DAEB9 /* core_func_integer_find_lsb.cpp */,
+				B018E9E42D536D2D001DAEB9 /* core_func_integer_find_msb.cpp */,
+				B018E9E52D536D2D001DAEB9 /* core_func_matrix.cpp */,
+				B018E9E62D536D2D001DAEB9 /* core_func_noise.cpp */,
+				B018E9E72D536D2D001DAEB9 /* core_func_packing.cpp */,
+				B018E9E82D536D2D001DAEB9 /* core_func_swizzle.cpp */,
+				B018E9E92D536D2D001DAEB9 /* core_func_trigonometric.cpp */,
+				B018E9EA2D536D2D001DAEB9 /* core_func_vector_relational.cpp */,
+				B018E9EB2D536D2D001DAEB9 /* core_setup_force_cxx98.cpp */,
+				B018E9EC2D536D2D001DAEB9 /* core_setup_force_size_t_length.cpp */,
+				B018E9ED2D536D2D001DAEB9 /* core_setup_message.cpp */,
+				B018E9EE2D536D2D001DAEB9 /* core_setup_platform_unknown.cpp */,
+				B018E9EF2D536D2D001DAEB9 /* core_setup_precision.cpp */,
+				B018E9F02D536D2D001DAEB9 /* core_type_aligned.cpp */,
+				B018E9F12D536D2D001DAEB9 /* core_type_cast.cpp */,
+				B018E9F22D536D2D001DAEB9 /* core_type_ctor.cpp */,
+				B018E9F32D536D2D001DAEB9 /* core_type_int.cpp */,
+				B018E9F42D536D2D001DAEB9 /* core_type_length.cpp */,
+				B018E9F52D536D2D001DAEB9 /* core_type_mat2x2.cpp */,
+				B018E9F62D536D2D001DAEB9 /* core_type_mat2x3.cpp */,
+				B018E9F72D536D2D001DAEB9 /* core_type_mat2x4.cpp */,
+				B018E9F82D536D2D001DAEB9 /* core_type_mat3x2.cpp */,
+				B018E9F92D536D2D001DAEB9 /* core_type_mat3x3.cpp */,
+				B018E9FA2D536D2D001DAEB9 /* core_type_mat3x4.cpp */,
+				B018E9FB2D536D2D001DAEB9 /* core_type_mat4x2.cpp */,
+				B018E9FC2D536D2D001DAEB9 /* core_type_mat4x3.cpp */,
+				B018E9FD2D536D2D001DAEB9 /* core_type_mat4x4.cpp */,
+				B018E9FE2D536D2D001DAEB9 /* core_type_vec1.cpp */,
+				B018E9FF2D536D2D001DAEB9 /* core_type_vec2.cpp */,
+				B018EA002D536D2D001DAEB9 /* core_type_vec3.cpp */,
+				B018EA012D536D2D001DAEB9 /* core_type_vec4.cpp */,
+			);
+			path = core;
+			sourceTree = "<group>";
+		};
+		B018EA3B2D536D2D001DAEB9 /* ext */ = {
+			isa = PBXGroup;
+			children = (
+				B018EA032D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018EA042D536D2D001DAEB9 /* ext_matrix_clip_space.cpp */,
+				B018EA052D536D2D001DAEB9 /* ext_matrix_common.cpp */,
+				B018EA062D536D2D001DAEB9 /* ext_matrix_int2x2_sized.cpp */,
+				B018EA072D536D2D001DAEB9 /* ext_matrix_int2x3_sized.cpp */,
+				B018EA082D536D2D001DAEB9 /* ext_matrix_int2x4_sized.cpp */,
+				B018EA092D536D2D001DAEB9 /* ext_matrix_int3x2_sized.cpp */,
+				B018EA0A2D536D2D001DAEB9 /* ext_matrix_int3x3_sized.cpp */,
+				B018EA0B2D536D2D001DAEB9 /* ext_matrix_int3x4_sized.cpp */,
+				B018EA0C2D536D2D001DAEB9 /* ext_matrix_int4x2_sized.cpp */,
+				B018EA0D2D536D2D001DAEB9 /* ext_matrix_int4x3_sized.cpp */,
+				B018EA0E2D536D2D001DAEB9 /* ext_matrix_int4x4_sized.cpp */,
+				B018EA0F2D536D2D001DAEB9 /* ext_matrix_projection.cpp */,
+				B018EA102D536D2D001DAEB9 /* ext_matrix_relational.cpp */,
+				B018EA112D536D2D001DAEB9 /* ext_matrix_transform.cpp */,
+				B018EA122D536D2D001DAEB9 /* ext_matrix_uint2x2_sized.cpp */,
+				B018EA132D536D2D001DAEB9 /* ext_matrix_uint2x3_sized.cpp */,
+				B018EA142D536D2D001DAEB9 /* ext_matrix_uint2x4_sized.cpp */,
+				B018EA152D536D2D001DAEB9 /* ext_matrix_uint3x2_sized.cpp */,
+				B018EA162D536D2D001DAEB9 /* ext_matrix_uint3x3_sized.cpp */,
+				B018EA172D536D2D001DAEB9 /* ext_matrix_uint3x4_sized.cpp */,
+				B018EA182D536D2D001DAEB9 /* ext_matrix_uint4x2_sized.cpp */,
+				B018EA192D536D2D001DAEB9 /* ext_matrix_uint4x3_sized.cpp */,
+				B018EA1A2D536D2D001DAEB9 /* ext_matrix_uint4x4_sized.cpp */,
+				B018EA1B2D536D2D001DAEB9 /* ext_quaternion_common.cpp */,
+				B018EA1C2D536D2D001DAEB9 /* ext_quaternion_exponential.cpp */,
+				B018EA1D2D536D2D001DAEB9 /* ext_quaternion_geometric.cpp */,
+				B018EA1E2D536D2D001DAEB9 /* ext_quaternion_relational.cpp */,
+				B018EA1F2D536D2D001DAEB9 /* ext_quaternion_transform.cpp */,
+				B018EA202D536D2D001DAEB9 /* ext_quaternion_trigonometric.cpp */,
+				B018EA212D536D2D001DAEB9 /* ext_quaternion_type.cpp */,
+				B018EA222D536D2D001DAEB9 /* ext_scalar_common.cpp */,
+				B018EA232D536D2D001DAEB9 /* ext_scalar_constants.cpp */,
+				B018EA242D536D2D001DAEB9 /* ext_scalar_int_sized.cpp */,
+				B018EA252D536D2D001DAEB9 /* ext_scalar_integer.cpp */,
+				B018EA262D536D2D001DAEB9 /* ext_scalar_packing.cpp */,
+				B018EA272D536D2D001DAEB9 /* ext_scalar_relational.cpp */,
+				B018EA282D536D2D001DAEB9 /* ext_scalar_uint_sized.cpp */,
+				B018EA292D536D2D001DAEB9 /* ext_scalar_ulp.cpp */,
+				B018EA2A2D536D2D001DAEB9 /* ext_vec1.cpp */,
+				B018EA2B2D536D2D001DAEB9 /* ext_vector_bool1.cpp */,
+				B018EA2C2D536D2D001DAEB9 /* ext_vector_common.cpp */,
+				B018EA2D2D536D2D001DAEB9 /* ext_vector_iec559.cpp */,
+				B018EA2E2D536D2D001DAEB9 /* ext_vector_int1_sized.cpp */,
+				B018EA2F2D536D2D001DAEB9 /* ext_vector_int2_sized.cpp */,
+				B018EA302D536D2D001DAEB9 /* ext_vector_int3_sized.cpp */,
+				B018EA312D536D2D001DAEB9 /* ext_vector_int4_sized.cpp */,
+				B018EA322D536D2D001DAEB9 /* ext_vector_integer.cpp */,
+				B018EA332D536D2D001DAEB9 /* ext_vector_integer_sized.cpp */,
+				B018EA342D536D2D001DAEB9 /* ext_vector_packing.cpp */,
+				B018EA352D536D2D001DAEB9 /* ext_vector_relational.cpp */,
+				B018EA362D536D2D001DAEB9 /* ext_vector_uint1_sized.cpp */,
+				B018EA372D536D2D001DAEB9 /* ext_vector_uint2_sized.cpp */,
+				B018EA382D536D2D001DAEB9 /* ext_vector_uint3_sized.cpp */,
+				B018EA392D536D2D001DAEB9 /* ext_vector_uint4_sized.cpp */,
+				B018EA3A2D536D2D001DAEB9 /* ext_vector_ulp.cpp */,
+			);
+			path = ext;
+			sourceTree = "<group>";
+		};
+		B018EA522D536D2D001DAEB9 /* gtc */ = {
+			isa = PBXGroup;
+			children = (
+				B018EA3C2D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018EA3D2D536D2D001DAEB9 /* gtc_bitfield.cpp */,
+				B018EA3E2D536D2D001DAEB9 /* gtc_color_space.cpp */,
+				B018EA3F2D536D2D001DAEB9 /* gtc_constants.cpp */,
+				B018EA402D536D2D001DAEB9 /* gtc_epsilon.cpp */,
+				B018EA412D536D2D001DAEB9 /* gtc_integer.cpp */,
+				B018EA422D536D2D001DAEB9 /* gtc_matrix_access.cpp */,
+				B018EA432D536D2D001DAEB9 /* gtc_matrix_integer.cpp */,
+				B018EA442D536D2D001DAEB9 /* gtc_matrix_inverse.cpp */,
+				B018EA452D536D2D001DAEB9 /* gtc_matrix_transform.cpp */,
+				B018EA462D536D2D001DAEB9 /* gtc_noise.cpp */,
+				B018EA472D536D2D001DAEB9 /* gtc_packing.cpp */,
+				B018EA482D536D2D001DAEB9 /* gtc_quaternion.cpp */,
+				B018EA492D536D2D001DAEB9 /* gtc_random.cpp */,
+				B018EA4A2D536D2D001DAEB9 /* gtc_reciprocal.cpp */,
+				B018EA4B2D536D2D001DAEB9 /* gtc_round.cpp */,
+				B018EA4C2D536D2D001DAEB9 /* gtc_type_aligned.cpp */,
+				B018EA4D2D536D2D001DAEB9 /* gtc_type_precision.cpp */,
+				B018EA4E2D536D2D001DAEB9 /* gtc_type_ptr.cpp */,
+				B018EA4F2D536D2D001DAEB9 /* gtc_ulp.cpp */,
+				B018EA502D536D2D001DAEB9 /* gtc_user_defined_types.cpp */,
+				B018EA512D536D2D001DAEB9 /* gtc_vec1.cpp */,
+			);
+			path = gtc;
+			sourceTree = "<group>";
+		};
+		B018EA942D536D2D001DAEB9 /* gtx */ = {
+			isa = PBXGroup;
+			children = (
+				B018EA532D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018EA542D536D2D001DAEB9 /* gtx.cpp */,
+				B018EA552D536D2D001DAEB9 /* gtx_associated_min_max.cpp */,
+				B018EA562D536D2D001DAEB9 /* gtx_closest_point.cpp */,
+				B018EA572D536D2D001DAEB9 /* gtx_color_encoding.cpp */,
+				B018EA582D536D2D001DAEB9 /* gtx_color_space.cpp */,
+				B018EA592D536D2D001DAEB9 /* gtx_color_space_YCoCg.cpp */,
+				B018EA5A2D536D2D001DAEB9 /* gtx_common.cpp */,
+				B018EA5B2D536D2D001DAEB9 /* gtx_compatibility.cpp */,
+				B018EA5C2D536D2D001DAEB9 /* gtx_component_wise.cpp */,
+				B018EA5D2D536D2D001DAEB9 /* gtx_dual_quaternion.cpp */,
+				B018EA5E2D536D2D001DAEB9 /* gtx_easing.cpp */,
+				B018EA5F2D536D2D001DAEB9 /* gtx_euler_angle.cpp */,
+				B018EA602D536D2D001DAEB9 /* gtx_extend.cpp */,
+				B018EA612D536D2D001DAEB9 /* gtx_extended_min_max.cpp */,
+				B018EA622D536D2D001DAEB9 /* gtx_extented_min_max.cpp */,
+				B018EA632D536D2D001DAEB9 /* gtx_exterior_product.cpp */,
+				B018EA642D536D2D001DAEB9 /* gtx_fast_exponential.cpp */,
+				B018EA652D536D2D001DAEB9 /* gtx_fast_square_root.cpp */,
+				B018EA662D536D2D001DAEB9 /* gtx_fast_trigonometry.cpp */,
+				B018EA672D536D2D001DAEB9 /* gtx_functions.cpp */,
+				B018EA682D536D2D001DAEB9 /* gtx_gradient_paint.cpp */,
+				B018EA692D536D2D001DAEB9 /* gtx_handed_coordinate_space.cpp */,
+				B018EA6A2D536D2D001DAEB9 /* gtx_int_10_10_10_2.cpp */,
+				B018EA6B2D536D2D001DAEB9 /* gtx_integer.cpp */,
+				B018EA6C2D536D2D001DAEB9 /* gtx_intersect.cpp */,
+				B018EA6D2D536D2D001DAEB9 /* gtx_io.cpp */,
+				B018EA6E2D536D2D001DAEB9 /* gtx_load.cpp */,
+				B018EA6F2D536D2D001DAEB9 /* gtx_log_base.cpp */,
+				B018EA702D536D2D001DAEB9 /* gtx_matrix_cross_product.cpp */,
+				B018EA712D536D2D001DAEB9 /* gtx_matrix_decompose.cpp */,
+				B018EA722D536D2D001DAEB9 /* gtx_matrix_factorisation.cpp */,
+				B018EA732D536D2D001DAEB9 /* gtx_matrix_interpolation.cpp */,
+				B018EA742D536D2D001DAEB9 /* gtx_matrix_major_storage.cpp */,
+				B018EA752D536D2D001DAEB9 /* gtx_matrix_operation.cpp */,
+				B018EA762D536D2D001DAEB9 /* gtx_matrix_query.cpp */,
+				B018EA772D536D2D001DAEB9 /* gtx_matrix_transform_2d.cpp */,
+				B018EA782D536D2D001DAEB9 /* gtx_mixed_product.cpp */,
+				B018EA792D536D2D001DAEB9 /* gtx_norm.cpp */,
+				B018EA7A2D536D2D001DAEB9 /* gtx_normal.cpp */,
+				B018EA7B2D536D2D001DAEB9 /* gtx_normalize_dot.cpp */,
+				B018EA7C2D536D2D001DAEB9 /* gtx_number_precision.cpp */,
+				B018EA7D2D536D2D001DAEB9 /* gtx_optimum_pow.cpp */,
+				B018EA7E2D536D2D001DAEB9 /* gtx_orthonormalize.cpp */,
+				B018EA7F2D536D2D001DAEB9 /* gtx_perpendicular.cpp */,
+				B018EA802D536D2D001DAEB9 /* gtx_polar_coordinates.cpp */,
+				B018EA812D536D2D001DAEB9 /* gtx_projection.cpp */,
+				B018EA822D536D2D001DAEB9 /* gtx_quaternion.cpp */,
+				B018EA832D536D2D001DAEB9 /* gtx_random.cpp */,
+				B018EA842D536D2D001DAEB9 /* gtx_range.cpp */,
+				B018EA852D536D2D001DAEB9 /* gtx_rotate_normalized_axis.cpp */,
+				B018EA862D536D2D001DAEB9 /* gtx_rotate_vector.cpp */,
+				B018EA872D536D2D001DAEB9 /* gtx_scalar_multiplication.cpp */,
+				B018EA882D536D2D001DAEB9 /* gtx_scalar_relational.cpp */,
+				B018EA892D536D2D001DAEB9 /* gtx_simd_mat4.cpp */,
+				B018EA8A2D536D2D001DAEB9 /* gtx_simd_vec4.cpp */,
+				B018EA8B2D536D2D001DAEB9 /* gtx_spline.cpp */,
+				B018EA8C2D536D2D001DAEB9 /* gtx_string_cast.cpp */,
+				B018EA8D2D536D2D001DAEB9 /* gtx_texture.cpp */,
+				B018EA8E2D536D2D001DAEB9 /* gtx_type_aligned.cpp */,
+				B018EA8F2D536D2D001DAEB9 /* gtx_type_trait.cpp */,
+				B018EA902D536D2D001DAEB9 /* gtx_vec_swizzle.cpp */,
+				B018EA912D536D2D001DAEB9 /* gtx_vector_angle.cpp */,
+				B018EA922D536D2D001DAEB9 /* gtx_vector_query.cpp */,
+				B018EA932D536D2D001DAEB9 /* gtx_wrap.cpp */,
+			);
+			path = gtx;
+			sourceTree = "<group>";
+		};
+		B018EA9C2D536D2D001DAEB9 /* perf */ = {
+			isa = PBXGroup;
+			children = (
+				B018EA952D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018EA962D536D2D001DAEB9 /* perf_matrix_div.cpp */,
+				B018EA972D536D2D001DAEB9 /* perf_matrix_inverse.cpp */,
+				B018EA982D536D2D001DAEB9 /* perf_matrix_mul.cpp */,
+				B018EA992D536D2D001DAEB9 /* perf_matrix_mul_vector.cpp */,
+				B018EA9A2D536D2D001DAEB9 /* perf_matrix_transpose.cpp */,
+				B018EA9B2D536D2D001DAEB9 /* perf_vector_mul_matrix.cpp */,
+			);
+			path = perf;
+			sourceTree = "<group>";
+		};
+		B018EA9F2D536D2D001DAEB9 /* test */ = {
+			isa = PBXGroup;
+			children = (
+				B018E9C62D536D2D001DAEB9 /* bug */,
+				B018E9C92D536D2D001DAEB9 /* cmake */,
+				B018EA022D536D2D001DAEB9 /* core */,
+				B018EA3B2D536D2D001DAEB9 /* ext */,
+				B018EA522D536D2D001DAEB9 /* gtc */,
+				B018EA942D536D2D001DAEB9 /* gtx */,
+				B018EA9C2D536D2D001DAEB9 /* perf */,
+				B018EA9D2D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018EA9E2D536D2D001DAEB9 /* glm.cppcheck */,
+			);
+			path = test;
+			sourceTree = "<group>";
+		};
+		B018EAA42D536D2D001DAEB9 /* util */ = {
+			isa = PBXGroup;
+			children = (
+				B018EAA02D536D2D001DAEB9 /* autoexp.txt */,
+				B018EAA12D536D2D001DAEB9 /* autoexp.vc2010.dat */,
+				B018EAA22D536D2D001DAEB9 /* glm.natvis */,
+				B018EAA32D536D2D001DAEB9 /* usertype.dat */,
+			);
+			path = util;
+			sourceTree = "<group>";
+		};
+		B018EAAC2D536D2D001DAEB9 /* glm */ = {
+			isa = PBXGroup;
+			children = (
+				B018E7B02D536D2D001DAEB9 /* cmake */,
+				B018E8192D536D2D001DAEB9 /* doc */,
+				B018E9C32D536D2D001DAEB9 /* glm */,
+				B018EA9F2D536D2D001DAEB9 /* test */,
+				B018EAA42D536D2D001DAEB9 /* util */,
+				B018EAA52D536D2D001DAEB9 /* .appveyor.yml */,
+				B018EAA62D536D2D001DAEB9 /* .gitignore */,
+				B018EAA72D536D2D001DAEB9 /* .travis.yml */,
+				B018EAA82D536D2D001DAEB9 /* CMakeLists.txt */,
+				B018EAA92D536D2D001DAEB9 /* copying.txt */,
+				B018EAAA2D536D2D001DAEB9 /* manual.md */,
+				B018EAAB2D536D2D001DAEB9 /* readme.md */,
+			);
+			path = glm;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B018E79E2D5368E9001DAEB9 /* game_engine */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B018E7A62D5368E9001DAEB9 /* Build configuration list for PBXNativeTarget "game_engine" */;
+			buildPhases = (
+				B018E79B2D5368E9001DAEB9 /* Sources */,
+				B018E79C2D5368E9001DAEB9 /* Frameworks */,
+				B018E79D2D5368E9001DAEB9 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = game_engine;
+			packageProductDependencies = (
+			);
+			productName = game_engine;
+			productReference = B018E79F2D5368E9001DAEB9 /* game_engine */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B018E7972D5368E9001DAEB9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					B018E79E2D5368E9001DAEB9 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+				};
+			};
+			buildConfigurationList = B018E79A2D5368E9001DAEB9 /* Build configuration list for PBXProject "game_engine" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B018E7962D5368E9001DAEB9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B018E7A02D5368E9001DAEB9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B018E79E2D5368E9001DAEB9 /* game_engine */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B018E79B2D5368E9001DAEB9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B018EAAD2D5370D0001DAEB9 /* main.cpp in Sources */,
+				B018EAAE2D5370D0001DAEB9 /* Engine.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B018E7A42D5368E9001DAEB9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B018E7A52D5368E9001DAEB9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B018E7A72D5368E9001DAEB9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9CTL5LS3T7;
+				ENABLE_HARDENED_RUNTIME = YES;
+				HEADER_SEARCH_PATHS = "\"$(PROJECT_DIR)/glm/glm\"";
+				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		B018E7A82D5368E9001DAEB9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9CTL5LS3T7;
+				ENABLE_HARDENED_RUNTIME = YES;
+				HEADER_SEARCH_PATHS = "\"$(PROJECT_DIR)/glm/glm\"";
+				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B018E79A2D5368E9001DAEB9 /* Build configuration list for PBXProject "game_engine" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B018E7A42D5368E9001DAEB9 /* Debug */,
+				B018E7A52D5368E9001DAEB9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B018E7A62D5368E9001DAEB9 /* Build configuration list for PBXNativeTarget "game_engine" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B018E7A72D5368E9001DAEB9 /* Debug */,
+				B018E7A82D5368E9001DAEB9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B018E7972D5368E9001DAEB9 /* Project object */;
+}

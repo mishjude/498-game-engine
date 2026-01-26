@@ -1,5 +1,5 @@
 CXX = clang++
-CXXFLAGS = -O2 -Wall -g
+CXXFLAGS = -O3 -Wall -g
 INCLUDE_DIRS = -I./$(ProjectDir)/glm/glm
 LIBRARY_DIRS =
 LIBRARIES =
