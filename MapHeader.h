@@ -34,13 +34,13 @@ Despite their exceptional performance and rankings (seriously, you should consid
 \n\
 Having stormed the University of Michigan campus twice before - and having been repelled twice before (check out the Crisis Wolverine games)--the Spartans were eager to make their third try a lucky one...\n\
 \n\
-The struggle began one Sunday at 3am. With most students and faculty sleeping, the Spartans struck, taking over the Duderstadt Center with Spartan speed - their goal ? To destroy the 498 autograder and ruin the new game engine course.\n\
+The struggle began one Sunday night at 3am. With most students and faculty sleeping, the Spartans struck, taking over the Duderstadt Center with Spartan speed - their goal? To destroy the EECS 404 autograder and ruin the new game engine course!\n\
 \n\
-Fortunately, you (p) were working on homework late into the night in the VisStudio.When the spartans (s) burst through the lab door, you quickly grabbed the autograder (a raspberry pie 4) from the front desk and hid beneath a table as the lights went out. Despite your late - night fatigue, you begin feeling your way past the walls (b) and through the halls. Can you escape, or will Michigan gamedev's newest course crash and burn?\n\
+Fortunately, you (p) were working on homework late into the night in the VisStudio. When the spartans (s) burst through the lab door, you quickly grabbed the autograder (a raspberry pie 4) from the front desk and hid beneath a table as the lights went out. Despite your late-night fatigue, you begin feeling your way past the walls (b) and through the halls. Can you escape, or will the Michigan gamedev program crash and burn?\n\
 \n\
 G A M E - S T A R T";
 
-const std::string game_over_bad_message = "Exhausted by the chase, the darkness begins to swirl around you.\n\
+const std::string game_over_bad_message = "Exhausted by the chase, darkness begins to swirl around you.\n\
 \n\
 Suddenly the floor greets you, followed by pure silence. You've fallen asleep. It is 3am after all, and your physiology has made an executive decision.\n\
 \n\
@@ -52,7 +52,7 @@ Upon arriving home, you find an email from the Professor sitting ominously in yo
 \n\
 I want to apologize- I messed up and left my only raspberry pi in the VisStudio last night. You know- the one with the autograder on it. Unfortunately, I made an even greater error in forgetting to use proper version control, so I'm afraid the autograder software is toast. I know this is all devastating to you, but I'll have to give extensions to everyone, and make the homework much easier.\"\n\
 \n\
-What a bitter-sweet win for the spartans. While you end up enjoying your extension, you aren't able to learn as much given the tight class schedule and cut course content. You feel a bit cheated, and live in the most mild state terror, contemplating how the spartans could disrupt your other courses, EECS 494, EECS 440, and EECS 298.\n\
+What a bitter-sweet win for the spartans. While you end up enjoying your extension, you aren't able to learn as much given the tight class schedule and cut course content. You feel a bit cheated, and live in the most mild state of terror, contemplating how the spartans could disrupt your other courses, EECS 494, EECS 440, and EECS 298.\n\
 \n\
 Y O U L O S E\n\
 G A M E O V E R";

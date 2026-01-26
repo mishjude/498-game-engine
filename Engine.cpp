@@ -21,9 +21,6 @@ void Engine::GameLoop()
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
 
-	/*actual_curr_map = std::vector<std::vector<char>>(engine_check.actual_cam_height, std::vector<char>(engine_check.actual_cam_width, ' '));
-	*/
-
 	//checking if reserve fixes buffer overrun
 
 	// Reserve space for the outer vector (height) and the inner vectors (width)
