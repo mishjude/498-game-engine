@@ -1,11 +1,7 @@
 #pragma once
-#include <vector>
-#include <unordered_map>
-
 #include "glm.hpp"
-#include "rapidjson/document.h"
-#include "EngineUtils.h"
-#include "SceneDB.h"
+#include <vector>
+#include <string>
 
 class Engine
 {
@@ -15,7 +11,6 @@ public:
 	void Update();
 	void Render();
 	bool Is_Valid_Move(const glm::ivec2& new_position);
-
 private:
 	bool running = true;
 	bool invalid = false;
@@ -25,14 +20,8 @@ private:
 	int player_score = 0;
 	const int cam_width = 13;
 	const int cam_height = 9;
-	//char current_map[9][13] = {};
-	std::vector<std::vector<char>> actual_curr_map;
+	char current_map[9][13] = {};
 	char contact = ' ';
 	std::string contact_msg = "";
 	std::vector<std::string> alr_score_up;
-	EngineUtils engine_check;
-	SceneDB scene_check;
-
-	//relative actor position
-	/*std::unordered_map<uint64_t, std::vector<Modded_Actor*>> relative_actor_pos;*/
 };
