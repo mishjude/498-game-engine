@@ -11,8 +11,6 @@ void Engine::GameLoop()
 	//initial rendering
 	engine_check.checkResourcesDir();
 	engine_check.checkGameConfigFile();
-	engine_check.loadGameConfig();
-	engine_check.loadRenderConfig();
 	scene_check.loadInitialScene();
 	scene_check.loadActorsFromScene(scene_check.file_path);
 
@@ -20,9 +18,6 @@ void Engine::GameLoop()
 	if (engine_check.actual_game_start_message != "") {
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
-
-	/*actual_curr_map = std::vector<std::vector<char>>(engine_check.actual_cam_height, std::vector<char>(engine_check.actual_cam_width, ' '));
-	*/
 
 	//checking if reserve fixes buffer overrun
 

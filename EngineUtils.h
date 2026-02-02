@@ -21,8 +21,8 @@ public:
 	std::string actual_game_start_message = "";
 	std::string actual_game_over_bad_message = "";
 	std::string actual_game_over_good_message = "";
-	int actual_cam_width = 13;
-	int actual_cam_height = 9;
+	int actual_cam_width = 0;
+	int actual_cam_height = 0;
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 	{
@@ -55,6 +55,10 @@ public:
 			std::cout << "error: resources/game.config missing";
 			exit(0);
 		}
+		else {
+			loadGameConfig();
+			loadRenderConfig();
+		}
 	}
 
 	void loadGameConfig() {
@@ -79,9 +83,15 @@ public:
 		if (renderDoc.HasMember("x_resolution")) {
 			actual_cam_width = renderDoc["x_resolution"].GetInt();
 		}
+		else {
+			actual_cam_width = 13;
+		}
 
 		if (renderDoc.HasMember("y_resolution")) {
 			actual_cam_height = renderDoc["y_resolution"].GetInt();
+		}
+		else {
+			actual_cam_height = 9;
 		}
 
 	}
