@@ -57,9 +57,11 @@ void Engine::GameLoop()
 			if (actor->actor_name != "player") { //making sure other actors are updated first
 				int actor_x = actor->position.x - cam_pos.x;
 				int actor_y = actor->position.y - cam_pos.y;
-				//if it's empty, render them in
-				if (actual_curr_map[actor_y][actor_x] == ' ') {
-					actual_curr_map[actor_y][actor_x] = actor->view;
+
+				if (InCameraBounds(actor_y, actor_x)) {
+					if (actual_curr_map[actor_y][actor_x] == ' ') {
+						actual_curr_map[actor_y][actor_x] = actor->view;
+					}
 				}
 			}
 		}
@@ -284,10 +286,11 @@ void Engine::Render()
 			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor->actor_name != "player") { //making sure other actors are updated first
 				//if it's empty, render them in
-				if (actual_curr_map[actor_y][actor_x] == ' ') {
-					actual_curr_map[actor_y][actor_x] = actor->view;
+				if (InCameraBounds(actor_y, actor_x)) {
+					if (actual_curr_map[actor_y][actor_x] == ' ') {
+						actual_curr_map[actor_y][actor_x] = actor->view;
+					}
 				}
-
 				//maybe check here if they're adjacent to the player ?
 				//top left corner 
 				if (actor_x == player_x - 1 && actor_y == player_y - 1) {
@@ -327,17 +330,18 @@ void Engine::Render()
 	}
 
 	//render player last 
-	if (player_x >= 0 && player_x < engine_check.actual_cam_width && player_y >= 0 && player_y < engine_check.actual_cam_height) {
+	if (InCameraBounds(player_y, player_x)) {
 		actual_curr_map[player_y][player_x] = 'p';
 	}
 
 	//print map
-	for (int k = 0; k < engine_check.actual_cam_height; k++) {
-		for (int l = 0; l < engine_check.actual_cam_width; l++) {
+	for (int k = 0; k < actual_curr_map.size(); k++) {
+		for (int l = 0; l < actual_curr_map[k].size(); l++) {
 			std::cout << actual_curr_map[k][l];
 		}
-		std::cout << std::endl;
+		std::cout << '\n';
 	}
+
 
 	//checking for substrings
 	std::string score = "[score up]";
