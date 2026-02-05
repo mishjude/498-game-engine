@@ -121,18 +121,22 @@ void Engine::Update()
 					//reset prev position
 					int actor_x = actor->position.x - cam_pos.x;
 					int actor_y = actor->position.y - cam_pos.y;
-					if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
-						actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
-						actual_curr_map[actor_y][actor_x] = ' ';
+
+					if (InCameraBounds(actor_y, actor_x)) {
+						if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
+							actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+							actual_curr_map[actor_y][actor_x] = ' ';
+						}
 					}
 					actor->position = new_position;
 					actor_x = actor->position.x - cam_pos.x;
 					actor_y = actor->position.y - cam_pos.y;
-					if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
-						actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
-						actual_curr_map[actor_y][actor_x] = actor->view;
+					if (InCameraBounds(actor_y, actor_x)) {
+						if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
+							actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+							actual_curr_map[actor_y][actor_x] = actor->view;
+						}
 					}
-
 					if (actor->position == player_position) {
 						contact = actor->view;
 					}
@@ -164,14 +168,16 @@ void Engine::Update()
 		//current map is the same -> use current map instead to account for actors
 
 		//adjust to check if an actor is a blocking actor or not 
-		if (actual_curr_map[wall_y][wall_x] == ' ') {
-			new_player_position += glm::ivec2(0, -1);
-		}
-		else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-			contact = actual_curr_map[wall_y][wall_x];
-			new_player_position += glm::ivec2(0, -1);
-		}
 
+		if (InCameraBounds(wall_y, wall_x)) {
+			if (actual_curr_map[wall_y][wall_x] == ' ') {
+				new_player_position += glm::ivec2(0, -1);
+			}
+			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
+				contact = actual_curr_map[wall_y][wall_x];
+				new_player_position += glm::ivec2(0, -1);
+			}
+		}
 	}
 	else if (user_input == "e") {
 		//width
@@ -179,13 +185,15 @@ void Engine::Update()
 		//height
 		int wall_y = engine_check.actual_cam_height / 2;
 
-		if (actual_curr_map[wall_y][wall_x] == ' ') {
-			new_player_position += glm::ivec2(1, 0);
-		}
-		else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-			contact = actual_curr_map[wall_y][wall_x];
-			new_player_position += glm::ivec2(1, 0);
-		}
+		if (InCameraBounds(wall_y, wall_x)) {
+			if (actual_curr_map[wall_y][wall_x] == ' ') {
+				new_player_position += glm::ivec2(1, 0);
+			}
+			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
+				contact = actual_curr_map[wall_y][wall_x];
+				new_player_position += glm::ivec2(1, 0);
+			}
+		}	
 	}
 	else if (user_input == "s") {
 		//width
@@ -193,29 +201,32 @@ void Engine::Update()
 		//height
 		int wall_y = engine_check.actual_cam_height / 2 + 1;
 
-		if (actual_curr_map[wall_y][wall_x] == ' ') {
-			new_player_position += glm::ivec2(0, 1);
-		}
-		else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-			contact = actual_curr_map[wall_y][wall_x];
-			new_player_position += glm::ivec2(0, 1);
-		}
+		if (InCameraBounds(wall_y, wall_x)) {
+			if (actual_curr_map[wall_y][wall_x] == ' ') {
+				new_player_position += glm::ivec2(0, 1);
+			}
+			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
+				contact = actual_curr_map[wall_y][wall_x];
+				new_player_position += glm::ivec2(0, 1);
+			}
+		}	
 	}
 	else if (user_input == "w") {
 		//width
 		int wall_x = engine_check.actual_cam_width / 2 - 1;
 		//height
 		int wall_y = engine_check.actual_cam_height / 2;
-		if (actual_curr_map[wall_y][wall_x] == ' ') {
-			new_player_position += glm::ivec2(-1, 0);
-		}
-		else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-			contact = actual_curr_map[wall_y][wall_x];
-			new_player_position += glm::ivec2(-1, 0);
+
+		if (InCameraBounds(wall_y, wall_x)) {
+			if (actual_curr_map[wall_y][wall_x] == ' ') {
+				new_player_position += glm::ivec2(-1, 0);
+			}
+			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
+				contact = actual_curr_map[wall_y][wall_x];
+				new_player_position += glm::ivec2(-1, 0);
+			}
 		}
 	}
-
-
 
 	if (Is_Valid_Move(new_player_position)) {
 		player_position = new_player_position;
@@ -242,6 +253,11 @@ bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
 	return true;
 }
 
+bool Engine::InCameraBounds(int y, int x) const {
+	return y >= 0 && y < actual_curr_map.size() &&
+		x >= 0 && x < actual_curr_map[y].size();
+}
+
 void Engine::Render()
 {
 	//centered on player
@@ -249,7 +265,7 @@ void Engine::Render()
 
 	//reset map?
 	for (int i = 0; i < actual_curr_map.size(); i++) {
-		for (int j = 0; j < actual_curr_map[0].size(); j++) {
+		for (int j = 0; j < actual_curr_map[i].size(); j++) {
 			actual_curr_map[i][j] = ' ';
 		}
 	}
@@ -332,7 +348,7 @@ void Engine::Render()
 	//if prompting next steps or not
 	bool cont = true;
 	bool won = false;
-	bool lost = true;
+	bool lost = false;
 
 	//checking for nearby dialogue (in the order they appear)
 	for (int i = 0; i < adjacent_actors.size(); i++) {

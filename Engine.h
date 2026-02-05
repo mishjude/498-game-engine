@@ -15,6 +15,7 @@ public:
 	void Update();
 	void Render();
 	bool Is_Valid_Move(const glm::ivec2& new_position);
+	bool InCameraBounds(int y, int x) const;
 
 private:
 	bool running = true;
