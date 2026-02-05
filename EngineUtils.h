@@ -32,6 +32,12 @@ public:
 #else
 		file_pointer = fopen(path.c_str(), "rb");
 #endif
+		if (!file_pointer) {
+			std::cerr << "error: could not open file [" << path << "]\n";
+			out_document.SetObject(); // safe empty document
+			return;
+		}
+		
 		char buffer[65536];
 		rapidjson::FileReadStream stream(file_pointer, buffer, sizeof(buffer));
 		out_document.ParseStream(stream);
