@@ -26,13 +26,14 @@ struct Modded_Actor {
     std::string contact_dialogue = "";
 };
 
-class SceneDB : EngineUtils {
+class SceneDB {
     
 	public:
         std::vector<Modded_Actor> actual_actors;
         std::vector<Modded_Actor*> sorted_actors_by_id;
         glm::ivec2 modded_player_position;
         std::string file_path;
+
 
 		bool fileExists(const std::string& filename) {
 			struct stat buffer;
@@ -117,8 +118,6 @@ class SceneDB : EngineUtils {
 
             return actors;
         }
-
-
 
 };
 

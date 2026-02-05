@@ -56,13 +56,13 @@ void Engine::GameLoop()
 			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor->actor_name != "player") { //making sure other actors are updated first
 				int actor_x = actor->position.x - cam_pos.x;
-				int actor_y = actor->position.y - cam_pos.y;
+int actor_y = actor->position.y - cam_pos.y;
 
-				if (InCameraBounds(actor_y, actor_x)) {
-					if (actual_curr_map[actor_y][actor_x] == ' ') {
-						actual_curr_map[actor_y][actor_x] = actor->view;
-					}
-				}
+if (InCameraBounds(actor_y, actor_x)) {
+    if (actual_curr_map[actor_y][actor_x] == ' ') {
+        actual_curr_map[actor_y][actor_x] = actor->view;
+    }
+}
 			}
 		}
 	}
@@ -239,10 +239,10 @@ void Engine::Update()
 bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
 {
 	//if within bounds/is a wall
-	if (new_position.x < 0 || new_position.x >= HARDCODED_MAP_WIDTH || new_position.y < 0 || new_position.y >= HARDCODED_MAP_HEIGHT) {
+	if (new_position.x < 0 || new_position.x >= engine_check.actual_cam_width || new_position.y < 0 || new_position.y >= engine_check.actual_cam_height) {
 		return false;
 	}
-	else if (hardcoded_map[new_position.y][new_position.x] == 'b') {
+	else if (actual_curr_map[new_position.y][new_position.x] == 'b') {
 		return false;
 	}
 
