@@ -312,34 +312,47 @@ void Engine::Render()
 				}*/
 				//maybe check here if they're adjacent to the player ?
 				//top left corner 
-				if (actor_x == player_x - 1 && actor_y == player_y - 1) {
+				//if (actor_x == player_x - 1 && actor_y == player_y - 1) {
+				//	interactions.push_back({ actor, InteractionType::Nearby });
+				//	//adjacent_actors.push_back(actor);
+				//}
+				//else if (actor_x == player_x && actor_y == player_y - 1) { //up
+				//	interactions.push_back({ actor, InteractionType::Nearby });
+				//	//adjacent_actors.push_back(actor);
+				//}
+				//else if (actor_x == player_x + 1 && actor_y == player_y - 1) { //top right corner
+				//	interactions.push_back({ actor, InteractionType::Nearby });
+				//	//adjacent_actors.push_back(actor);
+				//}
+				//else if (actor_x == player_x - 1 && actor_y == player_y) { //left
+				//	interactions.push_back({ actor, InteractionType::Nearby });
+				//	//adjacent_actors.push_back(actor);
+				//}
+				//else if (actor_x == player_x + 1 && actor_y == player_y) { //right
+				//	interactions.push_back({ actor, InteractionType::Nearby });
+				//	//adjacent_actors.push_back(actor);
+				//}
+				//else if (actor_x == player_x - 1 && actor_y == player_y + 1) { //bottom left corner
+				//	interactions.push_back({ actor, InteractionType::Nearby });
+				//	//adjacent_actors.push_back(actor);
+				//}
+				//else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
+				//	interactions.push_back({ actor, InteractionType::Nearby });
+				//	//adjacent_actors.push_back(actor);
+				//}
+				glm::ivec2 delta = actor->position - player_position;
+
+				if (delta == glm::ivec2(-1, 0) ||   // west
+					delta == glm::ivec2(1, 0) ||   // east
+					delta == glm::ivec2(0, -1) ||   // north
+					delta == glm::ivec2(0, 1) ||   // south
+					delta == glm::ivec2(-1, -1) ||
+					delta == glm::ivec2(1, -1) ||
+					delta == glm::ivec2(-1, 1) ||
+					delta == glm::ivec2(1, 1)) {
 					interactions.push_back({ actor, InteractionType::Nearby });
-					//adjacent_actors.push_back(actor);
 				}
-				else if (actor_x == player_x && actor_y == player_y - 1) { //up
-					interactions.push_back({ actor, InteractionType::Nearby });
-					//adjacent_actors.push_back(actor);
-				}
-				else if (actor_x == player_x + 1 && actor_y == player_y - 1) { //top right corner
-					interactions.push_back({ actor, InteractionType::Nearby });
-					//adjacent_actors.push_back(actor);
-				}
-				else if (actor_x == player_x - 1 && actor_y == player_y) { //left
-					interactions.push_back({ actor, InteractionType::Nearby });
-					//adjacent_actors.push_back(actor);
-				}
-				else if (actor_x == player_x + 1 && actor_y == player_y) { //right
-					interactions.push_back({ actor, InteractionType::Nearby });
-					//adjacent_actors.push_back(actor);
-				}
-				else if (actor_x == player_x - 1 && actor_y == player_y + 1) { //bottom left corner
-					interactions.push_back({ actor, InteractionType::Nearby });
-					//adjacent_actors.push_back(actor);
-				}
-				else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
-					interactions.push_back({ actor, InteractionType::Nearby });
-					//adjacent_actors.push_back(actor);
-				}
+
 
 				if (actor->view == contact) {
 
