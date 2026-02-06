@@ -34,8 +34,6 @@ private:
 	SceneDB scene_check;
 	std::vector<const Modded_Actor*> contact_actors;
 
-
-
 	enum class InteractionType {
 		Nearby,
 		Contact

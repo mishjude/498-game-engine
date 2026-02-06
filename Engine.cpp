@@ -275,46 +275,9 @@ void Engine::Render()
 		if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
 			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor->id != scene_check.player_id) { //making sure other actors are updated first
-				//if it's empty, render them in
-				/*if (actual_curr_map[actor_y][actor_x] == ' ') {
-					actual_curr_map[actor_y][actor_x] = actor->view;
-				}*/
+
 				actual_curr_map[actor_y][actor_x] = actor->view;
-				/*if (InCameraBounds(actor_y, actor_x)) {
-					if (actual_curr_map[actor_y][actor_x] == ' ') {
-						actual_curr_map[actor_y][actor_x] = actor->view;
-					}
-				}*/
-				//maybe check here if they're adjacent to the player ?
-				//top left corner 
-				//if (actor_x == player_x - 1 && actor_y == player_y - 1) {
-				//	interactions.push_back({ actor, InteractionType::Nearby });
-				//	//adjacent_actors.push_back(actor);
-				//}
-				//else if (actor_x == player_x && actor_y == player_y - 1) { //up
-				//	interactions.push_back({ actor, InteractionType::Nearby });
-				//	//adjacent_actors.push_back(actor);
-				//}
-				//else if (actor_x == player_x + 1 && actor_y == player_y - 1) { //top right corner
-				//	interactions.push_back({ actor, InteractionType::Nearby });
-				//	//adjacent_actors.push_back(actor);
-				//}
-				//else if (actor_x == player_x - 1 && actor_y == player_y) { //left
-				//	interactions.push_back({ actor, InteractionType::Nearby });
-				//	//adjacent_actors.push_back(actor);
-				//}
-				//else if (actor_x == player_x + 1 && actor_y == player_y) { //right
-				//	interactions.push_back({ actor, InteractionType::Nearby });
-				//	//adjacent_actors.push_back(actor);
-				//}
-				//else if (actor_x == player_x - 1 && actor_y == player_y + 1) { //bottom left corner
-				//	interactions.push_back({ actor, InteractionType::Nearby });
-				//	//adjacent_actors.push_back(actor);
-				//}
-				//else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
-				//	interactions.push_back({ actor, InteractionType::Nearby });
-				//	//adjacent_actors.push_back(actor);
-				//}
+			
 				glm::ivec2 delta = actor->position - player_position;
 
 				if (delta == glm::ivec2(-1, 0) ||   // west
@@ -336,14 +299,17 @@ void Engine::Render()
 					interactions.push_back({ actor, InteractionType::Contact });
 				}
 
+			} else if (actor->id == scene_check.player_id) {
+				//player will be rendered last
+				actual_curr_map[player_y][player_x] = 'p';
 			}
 		}
 	}
 
-	//render player last 
-	if (InCameraBounds(player_y, player_x)) {
-		actual_curr_map[player_y][player_x] = 'p';
-	}
+	////render player last 
+	//if (InCameraBounds(player_y, player_x)) {
+	//	actual_curr_map[player_y][player_x] = 'p';
+	//}
 
 	//print map
 	for (int k = 0; k < actual_curr_map.size(); k++) {
