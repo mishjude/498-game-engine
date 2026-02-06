@@ -423,7 +423,6 @@ void Engine::Render()
 		}
 	}
 	
-
 	//reset so it doesnt print every time
 	contact_msg = "";
 	contact = ' ';
