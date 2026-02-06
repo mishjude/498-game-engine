@@ -271,13 +271,17 @@ void Engine::Render()
 	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
 		int actor_x = actor->position.x - cam_pos.x;
 		int actor_y = actor->position.y - cam_pos.y;
+		if (actor->id == scene_check.player_id) {
+			//player will be rendered last
+			actual_curr_map[player_y][player_x] = 'p';
+		}
 		//if actor is in bounds
 		if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
 			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor->id != scene_check.player_id) { //making sure other actors are updated first
 
 				actual_curr_map[actor_y][actor_x] = actor->view;
-			
+
 				glm::ivec2 delta = actor->position - player_position;
 
 				if (delta == glm::ivec2(-1, 0) ||   // west
@@ -298,12 +302,9 @@ void Engine::Render()
 
 					interactions.push_back({ actor, InteractionType::Contact });
 				}
-
-			} else if (actor->id == scene_check.player_id) {
-				//player will be rendered last
-				actual_curr_map[player_y][player_x] = 'p';
 			}
 		}
+		
 	}
 
 	////render player last 
