@@ -213,17 +213,18 @@ void Engine::Update()
 		player_position = new_player_position;
 	}
 	
-	contact_actor = nullptr;
+	contact_actors.clear();
 
 	for (const Modded_Actor& actor : scene_check.actual_actors) {
 		if (actor.id == scene_check.player_id)
 			continue;
 
 		if (actor.position == player_position) {
-			contact_actor = &actor;
-			break;
+			contact_actors.push_back(&actor);
 		}
 	}
+
+
 
 }
 
@@ -327,7 +328,10 @@ void Engine::Render()
 				}
 
 
-				if (actor == contact_actor) {
+				if (std::find(contact_actors.begin(),
+					contact_actors.end(),
+					actor) != contact_actors.end()) {
+
 					interactions.push_back({ actor, InteractionType::Contact });
 				}
 
@@ -425,6 +429,7 @@ void Engine::Render()
 	//reset so it doesnt print every time
 	contact_msg = "";
 	contact = ' ';
+	contact_actors.clear();
 
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 
