@@ -372,7 +372,7 @@ void Engine::Render()
 		if (interaction.type == InteractionType::Nearby && !actor->nearby_dialogue.empty()) {
 			std::cout << actor->nearby_dialogue << '\n';
 
-			if (actor->nearby_dialogue.find(score) != std::string::npos || actor->contact_dialogue.find(score) != std::string::npos) {
+			if (actor->nearby_dialogue.find(score) != std::string::npos ) {
 				bool found = false;
 				for (int j = 0; j < alr_score_up.size(); j++) {
 					if (actor == alr_score_up[j]) {// if it's in there, don't increase score
@@ -385,7 +385,7 @@ void Engine::Render()
 					alr_score_up.push_back(actor);
 				}
 			}
-			else if (actor->nearby_dialogue.find(health) != std::string::npos || actor->contact_dialogue.find(health) != std::string::npos) {
+			if (actor->nearby_dialogue.find(health) != std::string::npos ) {
 				player_health--;
 			}
 		}
@@ -402,6 +402,23 @@ void Engine::Render()
 				cont = false;
 				lost = true;
 			}
+			if (actor->contact_dialogue.find(score) != std::string::npos) {
+				bool found = false;
+				for (int j = 0; j < alr_score_up.size(); j++) {
+					if (actor == alr_score_up[j]) {// if it's in there, don't increase score
+						found = true;
+					}
+				}
+
+				if (!found) {
+					player_score++;
+					alr_score_up.push_back(actor);
+				}
+			}
+			if (actor->contact_dialogue.find(health) != std::string::npos) {
+				player_health--;
+			}
+			
 		}
 	}
 	
