@@ -26,7 +26,6 @@ private:
 	int player_score = 0;
 	const int cam_width = 13;
 	const int cam_height = 9;
-	//char current_map[9][13] = {};
 	std::vector<std::vector<char>> actual_curr_map;
 	char contact = ' ';
 	std::string contact_msg = "";

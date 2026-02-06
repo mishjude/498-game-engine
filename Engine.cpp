@@ -56,13 +56,13 @@ void Engine::GameLoop()
 			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor->actor_name != "player") { //making sure other actors are updated first
 				int actor_x = actor->position.x - cam_pos.x;
-int actor_y = actor->position.y - cam_pos.y;
+				int actor_y = actor->position.y - cam_pos.y;
 
-if (InCameraBounds(actor_y, actor_x)) {
-    if (actual_curr_map[actor_y][actor_x] == ' ') {
-        actual_curr_map[actor_y][actor_x] = actor->view;
-    }
-}
+				if (InCameraBounds(actor_y, actor_x)) {
+					if (actual_curr_map[actor_y][actor_x] == ' ') {
+						actual_curr_map[actor_y][actor_x] = actor->view;
+					}
+				}
 			}
 		}
 	}
@@ -236,24 +236,35 @@ void Engine::Update()
 
 }
 
+//bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
+//{
+//	//if within bounds/is a wall
+//	if (new_position.x < 0 || new_position.x >= engine_check.actual_cam_width || new_position.y < 0 || new_position.y >= engine_check.actual_cam_height) {
+//		return false;
+//	}
+//	else if (actual_curr_map[new_position.y][new_position.x] == 'b') {
+//		return false;
+//	}
+//
+//	//if blocked by blocking actor
+//	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+//		if (actor->position == new_position && actor->blocking) { // if it's not a blocking actor, then can be written over
+//			return false;
+//		}
+//	}
+//	return true;
+//}
+
 bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
 {
-	//if within bounds/is a wall
-	if (new_position.x < 0 || new_position.x >= engine_check.actual_cam_width || new_position.y < 0 || new_position.y >= engine_check.actual_cam_height) {
-		return false;
-	}
-	else if (actual_curr_map[new_position.y][new_position.x] == 'b') {
-		return false;
-	}
-
-	//if blocked by blocking actor
 	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-		if (actor->position == new_position && actor->blocking) { // if it's not a blocking actor, then can be written over
+		if (actor->position == new_position && actor->blocking) {
 			return false;
 		}
 	}
 	return true;
 }
+
 
 bool Engine::InCameraBounds(int y, int x) const {
 	return y >= 0 && y < actual_curr_map.size() &&
