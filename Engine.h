@@ -33,6 +33,11 @@ private:
 	EngineUtils engine_check;
 	SceneDB scene_check;
 
+	enum class InteractionType {
+		Nearby,
+		Contact
+	};
+
 	//relative actor position
 	/*std::unordered_map<uint64_t, std::vector<Modded_Actor*>> relative_actor_pos;*/
 };

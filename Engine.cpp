@@ -264,7 +264,12 @@ void Engine::Render()
 		}
 	}
 
-	std::vector<const Modded_Actor*> adjacent_actors;
+	struct ActorInteraction {
+		const Modded_Actor* actor;
+		InteractionType type;
+	};
+
+	std::vector<ActorInteraction> interactions;
 	int player_x = player_position.x - cam_pos.x;
 	int player_y = player_position.y - cam_pos.y;
 
@@ -286,31 +291,39 @@ void Engine::Render()
 				//maybe check here if they're adjacent to the player ?
 				//top left corner 
 				if (actor_x == player_x - 1 && actor_y == player_y - 1) {
-					adjacent_actors.push_back(actor);
+					interactions.push_back({ actor, InteractionType::Nearby });
+					//adjacent_actors.push_back(actor);
 				}
 				else if (actor_x == player_x && actor_y == player_y - 1) { //up
-					adjacent_actors.push_back(actor);
+					interactions.push_back({ actor, InteractionType::Nearby });
+					//adjacent_actors.push_back(actor);
 				}
 				else if (actor_x == player_x + 1 && actor_y == player_y - 1) { //top right corner
-					adjacent_actors.push_back(actor);
+					interactions.push_back({ actor, InteractionType::Nearby });
+					//adjacent_actors.push_back(actor);
 				}
 				else if (actor_x == player_x - 1 && actor_y == player_y) { //left
-					adjacent_actors.push_back(actor);
+					interactions.push_back({ actor, InteractionType::Nearby });
+					//adjacent_actors.push_back(actor);
 				}
 				else if (actor_x == player_x + 1 && actor_y == player_y) { //right
-					adjacent_actors.push_back(actor);
+					interactions.push_back({ actor, InteractionType::Nearby });
+					//adjacent_actors.push_back(actor);
 				}
 				else if (actor_x == player_x - 1 && actor_y == player_y + 1) { //bottom left corner
-					adjacent_actors.push_back(actor);
+					interactions.push_back({ actor, InteractionType::Nearby });
+					//adjacent_actors.push_back(actor);
 				}
 				else if (actor_x == player_x + 1 && actor_y == player_y + 1) { //bottom right
-					adjacent_actors.push_back(actor);
+					interactions.push_back({ actor, InteractionType::Nearby });
+					//adjacent_actors.push_back(actor);
 				}
 
 				if (actor->view == contact) {
 
 					if (actor_x == player_x && actor_y == player_y) {
-						adjacent_actors.push_back(actor);
+						interactions.push_back({ actor, InteractionType::Contact });
+						//adjacent_actors.push_back(actor);
 					}
 
 				}
@@ -344,14 +357,17 @@ void Engine::Render()
 	bool lost = false;
 
 	//checking for nearby dialogue (in the order they appear)
-	std::sort(adjacent_actors.begin(), adjacent_actors.end(),
-		[](const Modded_Actor* a, const Modded_Actor* b) {
-			return a->id < b->id;
+	std::sort(interactions.begin(), interactions.end(),
+		[](const ActorInteraction& a, const ActorInteraction& b) {
+			return a.actor->id < b.actor->id;
 		});
 
-	for (const Modded_Actor* actor : adjacent_actors) {
-		if (!actor->nearby_dialogue.empty()) {
+
+	for (const ActorInteraction& interaction : interactions) {
+		const Modded_Actor* actor = interaction.actor;
+		if (interaction.type == InteractionType::Nearby && !actor->nearby_dialogue.empty()) {
 			std::cout << actor->nearby_dialogue << '\n';
+
 			if (actor->nearby_dialogue.find(score) != std::string::npos) {
 				bool found = false;
 				for (int j = 0; j < alr_score_up.size(); j++) {
@@ -368,11 +384,17 @@ void Engine::Render()
 			else if (actor->nearby_dialogue.find(health) != std::string::npos) {
 				player_health--;
 			}
-			else if (actor->nearby_dialogue.find(win) != std::string::npos) {
+		}
+		else if (interaction.type == InteractionType::Contact &&
+			!actor->contact_dialogue.empty()) {
+
+			std::cout << actor->contact_dialogue << '\n';
+
+			if (actor->contact_dialogue.find(win) != std::string::npos) {
 				cont = false;
 				won = true;
 			}
-			else if (actor->nearby_dialogue.find(lose) != std::string::npos) {
+			else if (actor->contact_dialogue.find(lose) != std::string::npos) {
 				cont = false;
 				lost = true;
 			}
