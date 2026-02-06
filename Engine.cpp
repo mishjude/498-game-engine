@@ -118,43 +118,7 @@ void Engine::Update()
 {
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
 
-	////NPC movement
-	//for (Modded_Actor& actor : scene_check.actual_actors) {
-	//	if (actor.id != scene_check.player_id) {
-	//		glm::ivec2 new_position = actor.position + actor.velocity;
-	//		if (new_position != actor.position) { //if its a non-moving actor no need to check 
-	//			if (Is_Valid_Move(new_position)) {
-	//				//reset prev position
-	//				int actor_x = actor.position.x - cam_pos.x;
-	//				int actor_y = actor.position.y - cam_pos.y;
-
-	//				if (InCameraBounds(actor_y, actor_x)) {
-	//					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
-	//						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
-	//						actual_curr_map[actor_y][actor_x] = ' ';
-	//					}
-	//				}
-	//				actor.position = new_position;
-	//				actor_x = actor.position.x - cam_pos.x;
-	//				actor_y = actor.position.y - cam_pos.y;
-	//				if (InCameraBounds(actor_y, actor_x)) {
-	//					if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
-	//						actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
-	//						actual_curr_map[actor_y][actor_x] = actor.view;
-	//					}
-	//				}
-	//				if (actor.position == player_position) {
-	//					contact = actor.view;
-	//				}
-	//			}
-	//			else {
-	//				//reverse velocity
-	//				actor.velocity = -actor.velocity;
-	//			}
-	//		}
-
-	//	}
-	//}
+	////NPC movement	
 	for (Modded_Actor& actor : scene_check.actual_actors) {
 		if (actor.id == scene_check.player_id)
 			continue;
@@ -195,7 +159,6 @@ void Engine::Update()
 				new_player_position += glm::ivec2(0, -1);
 			}
 			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-				contact = actual_curr_map[wall_y][wall_x];
 				new_player_position += glm::ivec2(0, -1);
 			}
 		}
@@ -211,7 +174,6 @@ void Engine::Update()
 				new_player_position += glm::ivec2(1, 0);
 			}
 			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-				contact = actual_curr_map[wall_y][wall_x];
 				new_player_position += glm::ivec2(1, 0);
 			}
 		}	
@@ -227,7 +189,6 @@ void Engine::Update()
 				new_player_position += glm::ivec2(0, 1);
 			}
 			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-				contact = actual_curr_map[wall_y][wall_x];
 				new_player_position += glm::ivec2(0, 1);
 			}
 		}	
@@ -243,7 +204,6 @@ void Engine::Update()
 				new_player_position += glm::ivec2(-1, 0);
 			}
 			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-				contact = actual_curr_map[wall_y][wall_x];
 				new_player_position += glm::ivec2(-1, 0);
 			}
 		}
@@ -251,6 +211,18 @@ void Engine::Update()
 
 	if (Is_Valid_Move(new_player_position)) {
 		player_position = new_player_position;
+	}
+	
+	contact_actor = nullptr;
+
+	for (const Modded_Actor& actor : scene_check.actual_actors) {
+		if (actor.id == scene_check.player_id)
+			continue;
+
+		if (actor.position == player_position) {
+			contact_actor = &actor;
+			break;
+		}
 	}
 
 }
@@ -302,9 +274,10 @@ void Engine::Render()
 			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor->id != scene_check.player_id) { //making sure other actors are updated first
 				//if it's empty, render them in
-				if (actual_curr_map[actor_y][actor_x] == ' ') {
+				/*if (actual_curr_map[actor_y][actor_x] == ' ') {
 					actual_curr_map[actor_y][actor_x] = actor->view;
-				}
+				}*/
+				actual_curr_map[actor_y][actor_x] = actor->view;
 				/*if (InCameraBounds(actor_y, actor_x)) {
 					if (actual_curr_map[actor_y][actor_x] == ' ') {
 						actual_curr_map[actor_y][actor_x] = actor->view;
@@ -354,14 +327,10 @@ void Engine::Render()
 				}
 
 
-				if (actor->view == contact) {
-
-					if (actor_x == player_x && actor_y == player_y) {
-						interactions.push_back({ actor, InteractionType::Contact });
-						//adjacent_actors.push_back(actor);
-					}
-
+				if (actor == contact_actor) {
+					interactions.push_back({ actor, InteractionType::Contact });
 				}
+
 			}
 		}
 	}
