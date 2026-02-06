@@ -29,7 +29,7 @@ private:
 	std::vector<std::vector<char>> actual_curr_map;
 	char contact = ' ';
 	std::string contact_msg = "";
-	std::vector<std::string> alr_score_up;
+	std::vector<const Modded_Actor*> alr_score_up;
 	EngineUtils engine_check;
 	SceneDB scene_check;
 

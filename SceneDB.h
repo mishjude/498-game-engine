@@ -33,6 +33,8 @@ class SceneDB {
         std::vector<Modded_Actor*> sorted_actors_by_id;
         glm::ivec2 modded_player_position;
         std::string file_path;
+        int next_id = 0;
+        int player_id = 0;
 
 
 		bool fileExists(const std::string& filename) {
@@ -56,6 +58,9 @@ class SceneDB {
 			file_path = "resources/scenes/" + initial_scene + ".scene";
 			if (fileExists(file_path)) {
 				//"actual" actor vector, load them all in, use this instead of "hardcoded actors"
+				actual_actors.clear();
+                sorted_actors_by_id.clear(); 
+                next_id = 0; // reset for new scene
                 SceneDB::actual_actors = loadActorsFromScene(file_path);
 			}
 			else {
@@ -73,7 +78,7 @@ class SceneDB {
             if (sceneDoc.HasMember("actors") && sceneDoc["actors"].IsArray()) {
                 const rapidjson::Value& actorArray = sceneDoc["actors"];
 
-                static int next_id = 0;
+                next_id = 0;
 
                 for (rapidjson::SizeType i = 0; i < actorArray.Size(); ++i) {
                     const rapidjson::Value& actorData = actorArray[i];
@@ -92,6 +97,7 @@ class SceneDB {
                         actor.position = glm::ivec2(actorData["x"].GetInt(), actorData["y"].GetInt());
                         if (actor.actor_name == "player") {
                             modded_player_position = actor.position;
+                            player_id = actor.id;
                         }
                     }
 
