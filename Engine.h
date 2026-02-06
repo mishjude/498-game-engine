@@ -32,7 +32,8 @@ private:
 	std::vector<const Modded_Actor*> alr_score_up;
 	EngineUtils engine_check;
 	SceneDB scene_check;
-	const Modded_Actor* contact_actor = nullptr;
+	std::vector<const Modded_Actor*> contact_actors;
+
 
 
 	enum class InteractionType {
