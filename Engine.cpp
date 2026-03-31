@@ -155,12 +155,13 @@ void Engine::Update()
 		//adjust to check if an actor is a blocking actor or not 
 
 		if (InCameraBounds(wall_y, wall_x)) {
-			if (actual_curr_map[wall_y][wall_x] == ' ') {
+			new_player_position += glm::ivec2(0, -1);
+			/*if (actual_curr_map[wall_y][wall_x] == ' ') {
 				new_player_position += glm::ivec2(0, -1);
 			}
 			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
 				new_player_position += glm::ivec2(0, -1);
-			}
+			}*/
 		}
 	}
 	else if (user_input == "e") {
@@ -170,12 +171,13 @@ void Engine::Update()
 		int wall_y = engine_check.actual_cam_height / 2;
 
 		if (InCameraBounds(wall_y, wall_x)) {
-			if (actual_curr_map[wall_y][wall_x] == ' ') {
+			new_player_position += glm::ivec2(1, 0);
+			/*if (actual_curr_map[wall_y][wall_x] == ' ') {
 				new_player_position += glm::ivec2(1, 0);
 			}
 			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
 				new_player_position += glm::ivec2(1, 0);
-			}
+			}*/
 		}	
 	}
 	else if (user_input == "s") {
@@ -185,12 +187,13 @@ void Engine::Update()
 		int wall_y = engine_check.actual_cam_height / 2 + 1;
 
 		if (InCameraBounds(wall_y, wall_x)) {
-			if (actual_curr_map[wall_y][wall_x] == ' ') {
+			new_player_position += glm::ivec2(0, 1);
+			/*if (actual_curr_map[wall_y][wall_x] == ' ') {
 				new_player_position += glm::ivec2(0, 1);
 			}
 			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
 				new_player_position += glm::ivec2(0, 1);
-			}
+			}*/
 		}	
 	}
 	else if (user_input == "w") {
@@ -200,12 +203,13 @@ void Engine::Update()
 		int wall_y = engine_check.actual_cam_height / 2;
 
 		if (InCameraBounds(wall_y, wall_x)) {
-			if (actual_curr_map[wall_y][wall_x] == ' ') {
+			new_player_position += glm::ivec2(-1, 0);
+			/*if (actual_curr_map[wall_y][wall_x] == ' ') {
 				new_player_position += glm::ivec2(-1, 0);
 			}
 			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
 				new_player_position += glm::ivec2(-1, 0);
-			}
+			}*/
 		}
 	}
 

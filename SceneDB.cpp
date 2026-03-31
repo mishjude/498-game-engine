@@ -61,7 +61,6 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 }
                 else {
                     actor = *tmpl;
-
                 }
             }
 
