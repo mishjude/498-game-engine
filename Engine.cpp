@@ -398,6 +398,11 @@ void Engine::Render()
 
 	//load new scene here if given 
 	if (next_scene) {
+		std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
+		if (!scene_check.fileExists(scene_path)) {
+			std::cout << "error: scene " << scene_to_load << " is missing\n";
+			exit(0);
+		}
 		scene_check.loadScene(scene_to_load);
 		// Rebuild sorted actor list for rendering
 		scene_check.sorted_actors_by_id.clear();
