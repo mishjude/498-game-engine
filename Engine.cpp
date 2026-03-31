@@ -96,8 +96,6 @@ void Engine::GameLoop()
 		}
 
 		invalid = false;
-
-
 	}
 }
 
@@ -146,8 +144,6 @@ void Engine::Update()
 
 		//NOTE!! hardcoded map is coded to be [height][width], so y then x
 		//current map is the same -> use current map instead to account for actors
-
-		//adjust to check if an actor is a blocking actor or not 
 
 		if (InCameraBounds(wall_y, wall_x)) {
 			new_player_position += glm::ivec2(0, -1);
