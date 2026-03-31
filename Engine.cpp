@@ -391,8 +391,8 @@ void Engine::Render()
 			}
 
 			//checking if dialogue has proceed to in it 
-			if (actor->nearby_dialogue.find("proceed to ") != std::string::npos) {
-				scene_to_load = EngineUtils::obtain_word_after_phrase(actor->nearby_dialogue, "proceed to ");
+			if (actor->contact_dialogue.find("proceed to ") != std::string::npos) {
+				scene_to_load = EngineUtils::obtain_word_after_phrase(actor->contact_dialogue, "proceed to ");
 				next_scene = true;
 			}
 		}
@@ -409,7 +409,7 @@ void Engine::Render()
 	if (next_scene) {
 		std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
 		if (!scene_check.fileExists(scene_path)) {
-			std::cout << "error: scene " << scene_to_load << " is missing\n";
+			std::cout << "error: scene " << scene_to_load << " is missing";
 			exit(0);
 		}
 		scene_check.loadScene(scene_to_load);
