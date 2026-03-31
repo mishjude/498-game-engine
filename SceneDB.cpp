@@ -27,7 +27,7 @@ void SceneDB::loadInitialScene() {
         actual_actors.clear();
         sorted_actors_by_id.clear();
         next_id = 0; // reset for new scene
-        SceneDB::actual_actors = loadActorsFromScene(file_path);
+        actual_actors = loadActorsFromScene(file_path);
     }
     else {
         std::cout << "error: scene " << initial_scene << " is missing";
