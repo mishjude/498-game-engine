@@ -21,15 +21,21 @@ void Engine::GameLoop()
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
 
-	// Reserve space for the outer vector (height) and the inner vectors (width)
-	actual_curr_map.reserve(engine_check.actual_cam_height);
+	//// Reserve space for the outer vector (height) and the inner vectors (width)
+	//actual_curr_map.reserve(engine_check.actual_cam_height);
 
-	// Now fill the inner vectors with the required width and default value ' '
+	//// Now fill the inner vectors with the required width and default value ' '
+	//for (int i = 0; i < engine_check.actual_cam_height; ++i) {
+	//	actual_curr_map.push_back(std::vector<char>());
+	//	actual_curr_map[i].reserve(engine_check.actual_cam_width);
+
+	//	// Initialize each inner vector with ' ' (space character)
+	//	actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
+	//}
+
+	actual_curr_map.clear();
+	actual_curr_map.resize(engine_check.actual_cam_height);
 	for (int i = 0; i < engine_check.actual_cam_height; ++i) {
-		actual_curr_map.push_back(std::vector<char>());
-		actual_curr_map[i].reserve(engine_check.actual_cam_width);
-
-		// Initialize each inner vector with ' ' (space character)
 		actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
 	}
 
@@ -39,7 +45,7 @@ void Engine::GameLoop()
 	//centered on player
 	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
 
-
+	scene_check.sorted_actors_by_id.clear();
 	for (Modded_Actor& actor : scene_check.actual_actors) {
 		scene_check.sorted_actors_by_id.push_back(&actor);  // Store the address of each actor
 	}
@@ -47,22 +53,6 @@ void Engine::GameLoop()
 	std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(), [](const Modded_Actor* a, const Modded_Actor* b) {
 		return a->id < b->id;
 		});
-
-	////add in actors
-	////if player and actors want to go to same spot, the other actor gets to that spot 
-	//for (const Modded_Actor& actor : scene_check.actual_actors) {
-	//	//if actor is in bounds
-	//	if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
-	//		actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
-	//		if (actor.id != scene_check.player_id) { //making sure other actors are updated first
-	//			int actor_x = actor.position.x - cam_pos.x;
-	//			int actor_y = actor.position.y - cam_pos.y;
-
-	//			actual_curr_map[actor_y][actor_x] = actor.view;
-
-	//		}
-	//	}
-	//}
 
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
@@ -422,6 +412,13 @@ void Engine::Render()
 			[](const Modded_Actor* a, const Modded_Actor* b) { return a->id < b->id; });
 
 		player_position = scene_check.modded_player_position;
+
+		//clear curr map and resize to new scene dimensions (in case they changed)
+		actual_curr_map.clear();
+		actual_curr_map.resize(engine_check.actual_cam_height);
+		for (int i = 0; i < engine_check.actual_cam_height; ++i) {
+			actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
+		}
 		next_scene = false;
 		return;
 	}
