@@ -59,9 +59,7 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                     std::cout << "error: template " << template_name << " is missing";
                     exit(0);
                 }
-                else {
-                    actor = *tmpl;
-                }
+                actor = *tmpl;
             }
 
             if (actorData.HasMember("name") && actorData["name"].IsString()) {
@@ -97,8 +95,8 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 actor.contact_dialogue = actorData["contact_dialogue"].GetString();
             }
 
-
             actors.emplace_back(actor);
+            std::cout << "Loaded actor " << actor.actor_name << " with view " << actor.view << "\n";
         }
     }
 

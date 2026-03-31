@@ -156,12 +156,6 @@ void Engine::Update()
 
 		if (InCameraBounds(wall_y, wall_x)) {
 			new_player_position += glm::ivec2(0, -1);
-			/*if (actual_curr_map[wall_y][wall_x] == ' ') {
-				new_player_position += glm::ivec2(0, -1);
-			}
-			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-				new_player_position += glm::ivec2(0, -1);
-			}*/
 		}
 	}
 	else if (user_input == "e") {
@@ -172,12 +166,6 @@ void Engine::Update()
 
 		if (InCameraBounds(wall_y, wall_x)) {
 			new_player_position += glm::ivec2(1, 0);
-			/*if (actual_curr_map[wall_y][wall_x] == ' ') {
-				new_player_position += glm::ivec2(1, 0);
-			}
-			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-				new_player_position += glm::ivec2(1, 0);
-			}*/
 		}	
 	}
 	else if (user_input == "s") {
@@ -188,12 +176,6 @@ void Engine::Update()
 
 		if (InCameraBounds(wall_y, wall_x)) {
 			new_player_position += glm::ivec2(0, 1);
-			/*if (actual_curr_map[wall_y][wall_x] == ' ') {
-				new_player_position += glm::ivec2(0, 1);
-			}
-			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-				new_player_position += glm::ivec2(0, 1);
-			}*/
 		}	
 	}
 	else if (user_input == "w") {
@@ -204,12 +186,6 @@ void Engine::Update()
 
 		if (InCameraBounds(wall_y, wall_x)) {
 			new_player_position += glm::ivec2(-1, 0);
-			/*if (actual_curr_map[wall_y][wall_x] == ' ') {
-				new_player_position += glm::ivec2(-1, 0);
-			}
-			else if (actual_curr_map[wall_y][wall_x] == 'S' || actual_curr_map[wall_y][wall_x] == 'w' || actual_curr_map[wall_y][wall_x] == 'd') {
-				new_player_position += glm::ivec2(-1, 0);
-			}*/
 		}
 	}
 
