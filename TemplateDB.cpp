@@ -11,8 +11,7 @@ TemplateDB::TemplateDB(const std::string& dir)
 
 void TemplateDB::LoadTemplates() {
     if (!fs::exists(template_dir) || !fs::is_directory(template_dir)) {
-        std::cout << "error: resources/actor_templates/ missing";
-        exit(0);
+        return;
     }
 
     for (auto& entry : fs::directory_iterator(template_dir)) {
