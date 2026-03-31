@@ -11,13 +11,13 @@
 struct Actor
 {
 public:
-	std::string actor_name;
-	char view;
-	glm::ivec2 position;
-	glm::ivec2 velocity;
-	bool blocking;
-	std::string nearby_dialogue;
-	std::string contact_dialogue;
+	std::string actor_name = "";
+	char view = ' ';
+	glm::ivec2 position{ 0, 0 };
+	glm::ivec2 velocity{ 0, 0 };
+	bool blocking = false;
+	std::string nearby_dialogue = "";
+	std::string contact_dialogue = "";
 
 	Actor(std::string actor_name, char view, glm::ivec2 position, glm::ivec2 initial_velocity,
 		bool blocking, std::string nearby_dialogue, std::string contact_dialogue)

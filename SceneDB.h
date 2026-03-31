@@ -18,9 +18,9 @@ namespace fs = std::filesystem;
 class TemplateDB;
 
 struct Modded_Actor {
-    int id;
+    int id = 0;
     std::string actor_name = "";
-    char view = '?';
+    char view = ' ';
     glm::ivec2 position = glm::ivec2(0,0);
     glm::ivec2 velocity = glm::ivec2(0,0);
     bool blocking = false;
@@ -38,7 +38,7 @@ class SceneDB {
 	public:
         std::vector<Modded_Actor> actual_actors;
         std::vector<Modded_Actor*> sorted_actors_by_id;
-        glm::ivec2 modded_player_position;
+        glm::ivec2 modded_player_position = glm::ivec2(0, 0);
         std::string file_path;
         int next_id = 0;
         int player_id = 0;

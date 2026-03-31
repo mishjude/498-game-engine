@@ -126,7 +126,10 @@ void Engine::Input()
 
 void Engine::Update()
 {
-	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
+	glm::ivec2 cam_pos = glm::ivec2(
+		player_position.x - (engine_check.actual_cam_width - 1) / 2,
+		player_position.y - (engine_check.actual_cam_height - 1) / 2
+	);
 
 	////NPC movement	
 	for (Modded_Actor& actor : scene_check.actual_actors) {
@@ -237,7 +240,10 @@ bool Engine::InCameraBounds(int y, int x) const {
 void Engine::Render()
 {
 	//centered on player
-	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
+	glm::ivec2 cam_pos = glm::ivec2(
+		player_position.x - (engine_check.actual_cam_width - 1) / 2,
+		player_position.y - (engine_check.actual_cam_height - 1) / 2
+	);
 
 	//reset map?
 	for (int i = 0; i < actual_curr_map.size(); i++) {
