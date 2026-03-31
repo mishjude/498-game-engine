@@ -453,6 +453,8 @@ void Engine::Render()
 		}
 
 		next_scene = false;
+		//print health again???
+		std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 	}
 
 	//prompting next steps
