@@ -133,12 +133,15 @@
   <ItemGroup>
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="SceneDB.cpp" />
+    <ClCompile Include="TemplateDB.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine.h" />
     <ClInclude Include="EngineUtils.h" />
     <ClInclude Include="MapHeader.h" />
     <ClInclude Include="SceneDB.h" />
+    <ClInclude Include="TemplateDB.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Makefile" />

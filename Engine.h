@@ -6,10 +6,16 @@
 #include "rapidjson/document.h"
 #include "EngineUtils.h"
 #include "SceneDB.h"
+#include "TemplateDB.h"
 
 class Engine
 {
 public:
+	Engine()
+		: template_check("resources/actor_templates/"),
+		scene_check(&template_check)
+	{
+	}
 	void GameLoop();
 	void Input();
 	void Update();
@@ -31,7 +37,9 @@ private:
 	std::string contact_msg = "";
 	std::vector<const Modded_Actor*> alr_score_up;
 	EngineUtils engine_check;
+	TemplateDB template_check;
 	SceneDB scene_check;
+
 	std::vector<const Modded_Actor*> contact_actors;
 
 	enum class InteractionType {

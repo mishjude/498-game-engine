@@ -12,15 +12,14 @@ void Engine::GameLoop()
 	//initial rendering
 	engine_check.checkResourcesDir();
 	engine_check.checkGameConfigFile();
+	template_check.LoadTemplates();
 	scene_check.loadInitialScene();
-	scene_check.loadActorsFromScene(scene_check.file_path);
+	
 
 	//print the new start message if it exists
 	if (engine_check.actual_game_start_message != "") {
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
-
-	//checking if reserve fixes buffer overrun
 
 	// Reserve space for the outer vector (height) and the inner vectors (width)
 	actual_curr_map.reserve(engine_check.actual_cam_height);
@@ -306,11 +305,6 @@ void Engine::Render()
 		}
 		
 	}
-
-	////render player last 
-	//if (InCameraBounds(player_y, player_x)) {
-	//	actual_curr_map[player_y][player_x] = 'p';
-	//}
 
 	//print map
 	for (int k = 0; k < actual_curr_map.size(); k++) {
