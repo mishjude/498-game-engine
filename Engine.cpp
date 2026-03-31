@@ -409,6 +409,8 @@ void Engine::Render()
 			actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
 		}
 
+		alr_score_up.clear(); //clear score up actors so they can be scored up again in the new scene if needed
+
 		//load new scene and actors
 		std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
 		if (!scene_check.fileExists(scene_path)) {
