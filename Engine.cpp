@@ -403,6 +403,11 @@ void Engine::Render()
 		//clear all actors from the current scene 
 		scene_check.sorted_actors_by_id.clear();
 		scene_check.actual_actors.clear();
+		actual_curr_map.clear();
+		actual_curr_map.resize(engine_check.actual_cam_height);
+		for (int i = 0; i < engine_check.actual_cam_height; ++i) {
+			actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
+		}
 
 		//load new scene and actors
 		std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
