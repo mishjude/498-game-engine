@@ -414,6 +414,7 @@ void Engine::Render()
 
 		player_position = scene_check.modded_player_position;
 		next_scene = false;
+		return;
 	}
 
 	//prompting next steps
