@@ -43,7 +43,10 @@ void Engine::GameLoop()
 	player_position = scene_check.modded_player_position;
 
 	//centered on player
-	glm::ivec2 cam_pos = glm::ivec2(player_position.x - engine_check.actual_cam_width / 2, player_position.y - engine_check.actual_cam_height / 2);
+	glm::ivec2 cam_pos = glm::ivec2(
+		player_position.x - (engine_check.actual_cam_width - 1) / 2,
+		player_position.y - (engine_check.actual_cam_height - 1) / 2
+	);
 
 	scene_check.sorted_actors_by_id.clear();
 	for (Modded_Actor& actor : scene_check.actual_actors) {
@@ -397,14 +400,18 @@ void Engine::Render()
 
 	//load new scene here if given 
 	if (next_scene) {
+		//clear all actors from the current scene 
+		scene_check.sorted_actors_by_id.clear();
+		scene_check.actual_actors.clear();
+
+		//load new scene and actors
 		std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
 		if (!scene_check.fileExists(scene_path)) {
 			std::cout << "error: scene " << scene_to_load << " is missing";
 			exit(0);
 		}
 		scene_check.loadScene(scene_to_load);
-		// Rebuild sorted actor list for rendering
-		scene_check.sorted_actors_by_id.clear();
+		
 		for (Modded_Actor& actor : scene_check.actual_actors) {
 			scene_check.sorted_actors_by_id.push_back(&actor);
 		}
@@ -413,14 +420,39 @@ void Engine::Render()
 
 		player_position = scene_check.modded_player_position;
 
-		//clear curr map and resize to new scene dimensions (in case they changed)
-		actual_curr_map.clear();
-		actual_curr_map.resize(engine_check.actual_cam_height);
-		for (int i = 0; i < engine_check.actual_cam_height; ++i) {
-			actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
+		//recalculate based on new player position
+		cam_pos = glm::ivec2(
+			player_position.x - (engine_check.actual_cam_width - 1) / 2,
+			player_position.y - (engine_check.actual_cam_height - 1) / 2
+		);
+
+		//render new scene 
+		for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+			int actor_x = actor->position.x - cam_pos.x;
+			int actor_y = actor->position.y - cam_pos.y;
+			if (actor->id == scene_check.player_id) {
+				//player will be rendered last
+				actual_curr_map[player_y][player_x] = 'p';
+			}
+			//if actor is in bounds
+			if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
+				actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+				if (actor->id != scene_check.player_id) { //making sure other actors are updated first
+
+					actual_curr_map[actor_y][actor_x] = actor->view;
+				}
+			}
 		}
+
+		//print new scene
+		for (int k = 0; k < actual_curr_map.size(); k++) {
+			for (int l = 0; l < actual_curr_map[k].size(); l++) {
+				std::cout << actual_curr_map[k][l];
+			}
+			std::cout << '\n';
+		}
+
 		next_scene = false;
-		return;
 	}
 
 	//prompting next steps
