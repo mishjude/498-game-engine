@@ -399,6 +399,14 @@ void Engine::Render()
 	//load new scene here if given 
 	if (next_scene) {
 		scene_check.loadScene(scene_to_load);
+		// Rebuild sorted actor list for rendering
+		scene_check.sorted_actors_by_id.clear();
+		for (Modded_Actor& actor : scene_check.actual_actors) {
+			scene_check.sorted_actors_by_id.push_back(&actor);
+		}
+		std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(),
+			[](const Modded_Actor* a, const Modded_Actor* b) { return a->id < b->id; });
+
 		player_position = scene_check.modded_player_position;
 		next_scene = false;
 	}
