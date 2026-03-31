@@ -58,15 +58,8 @@ void Engine::GameLoop()
 				int actor_x = actor.position.x - cam_pos.x;
 				int actor_y = actor.position.y - cam_pos.y;
 
-				if (actual_curr_map[actor_y][actor_x] == ' ') {
-					actual_curr_map[actor_y][actor_x] = actor.view;
-				}
+				actual_curr_map[actor_y][actor_x] = actor.view;
 
-				/*if (InCameraBounds(actor_y, actor_x)) {
-					if (actual_curr_map[actor_y][actor_x] == ' ') {
-						actual_curr_map[actor_y][actor_x] = actor.view;
-					}
-				}*/
 			}
 		}
 	}

@@ -96,7 +96,6 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
             }
 
             actors.emplace_back(actor);
-            std::cout << "Loaded actor " << actor.actor_name << " with view " << actor.view << "\n";
         }
     }
 
