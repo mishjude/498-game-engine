@@ -36,6 +36,20 @@ void SceneDB::loadInitialScene() {
 
 }
 
+void SceneDB::loadScene(const std::string& scene_name) {
+    file_path = "resources/scenes/" + scene_name + ".scene";
+    if (fileExists(file_path)) {
+        actual_actors.clear();
+        sorted_actors_by_id.clear();
+        next_id = 0; // reset for new scene
+        actual_actors = loadActorsFromScene(file_path);
+    }
+    else {
+        std::cout << "error: scene " << scene_name << " is missing";
+        exit(0);
+    }
+}
+
 std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_path) {
     std::vector<Modded_Actor> actors;
     rapidjson::Document sceneDoc;

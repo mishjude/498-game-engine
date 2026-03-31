@@ -101,6 +101,28 @@ public:
 		}
 
 	}
+	static std::string obtain_word_after_phrase(const std::string& input, const std::string& phrase) {
+		size_t pos = input.find(phrase);
+		if (pos == std::string::npos) {
+			return ""; // Phrase not found
+		}
+		pos += phrase.length(); // Move past the phrase
+		// Skip any whitespace after the phrase
+		while (pos < input.length() && std::isspace(input[pos])) {
+			++pos;
+		}
+
+		if (pos == input.size()) {
+			return ""; // No word after the phrase
+		}
+
+		size_t endPos = pos; 
+		while (endPos < input.size() && !std::isspace(input[endPos])) {
+			++endPos;
+		}
+		
+		return input.substr(pos, endPos - pos);
+	}
 };
 
 #endif

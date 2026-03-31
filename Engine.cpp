@@ -312,6 +312,9 @@ void Engine::Render()
 	bool cont = true;
 	bool won = false;
 	bool lost = false;
+	bool next_scene = false;
+
+	std::string scene_to_load = "";
 
 	//checking for nearby dialogue (in the order they appear)
 	std::sort(interactions.begin(), interactions.end(),
@@ -319,7 +322,7 @@ void Engine::Render()
 			return a.actor->id < b.actor->id;
 		});
 
-
+	//printing actor dialogue
 	for (const ActorInteraction& interaction : interactions) {
 		const Modded_Actor* actor = interaction.actor;
 		if (interaction.type == InteractionType::Nearby && !actor->nearby_dialogue.empty()) {
@@ -340,6 +343,12 @@ void Engine::Render()
 			}
 			if (actor->nearby_dialogue.find(health) != std::string::npos ) {
 				player_health--;
+			}
+
+			//checking if dialogue has proceed to in it 
+			if (actor->nearby_dialogue.find("proceed to ") != std::string::npos) {
+				scene_to_load = EngineUtils::obtain_word_after_phrase(actor->nearby_dialogue, "proceed to ");
+				next_scene = true;
 			}
 		}
 		else if (interaction.type == InteractionType::Contact &&
@@ -371,7 +380,12 @@ void Engine::Render()
 			if (actor->contact_dialogue.find(health) != std::string::npos) {
 				player_health--;
 			}
-			
+
+			//checking if dialogue has proceed to in it 
+			if (actor->nearby_dialogue.find("proceed to ") != std::string::npos) {
+				scene_to_load = EngineUtils::obtain_word_after_phrase(actor->nearby_dialogue, "proceed to ");
+				next_scene = true;
+			}
 		}
 	}
 	
@@ -381,6 +395,13 @@ void Engine::Render()
 	contact_actors.clear();
 
 	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+
+	//load new scene here if given 
+	if (next_scene) {
+		scene_check.loadScene(scene_to_load);
+		player_position = scene_check.modded_player_position;
+		next_scene = false;
+	}
 
 	//prompting next steps
 	if (cont && player_health > 0) {

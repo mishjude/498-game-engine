@@ -45,6 +45,7 @@ class SceneDB {
 
         SceneDB(TemplateDB* tdb);
 		void loadInitialScene();
+		void loadScene(const std::string& scene_name);
 		std::vector<Modded_Actor> loadActorsFromScene(const std::string& scene_path);
 		bool fileExists(const std::string& filename);
 
