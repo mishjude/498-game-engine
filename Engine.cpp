@@ -48,18 +48,32 @@ void Engine::GameLoop()
 		return a->id < b->id;
 		});
 
+	////add in actors
+	////if player and actors want to go to same spot, the other actor gets to that spot 
+	//for (const Modded_Actor& actor : scene_check.actual_actors) {
+	//	//if actor is in bounds
+	//	if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
+	//		actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
+	//		if (actor.id != scene_check.player_id) { //making sure other actors are updated first
+	//			int actor_x = actor.position.x - cam_pos.x;
+	//			int actor_y = actor.position.y - cam_pos.y;
+
+	//			actual_curr_map[actor_y][actor_x] = actor.view;
+
+	//		}
+	//	}
+	//}
+
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
 	for (const Modded_Actor& actor : scene_check.actual_actors) {
+		int actor_x = actor.position.x - cam_pos.x;
+		int actor_y = actor.position.y - cam_pos.y;
 		//if actor is in bounds
 		if (actor.position.x >= cam_pos.x && actor.position.x < cam_pos.x + engine_check.actual_cam_width &&
 			actor.position.y >= cam_pos.y && actor.position.y < cam_pos.y + engine_check.actual_cam_height) {
 			if (actor.id != scene_check.player_id) { //making sure other actors are updated first
-				int actor_x = actor.position.x - cam_pos.x;
-				int actor_y = actor.position.y - cam_pos.y;
-
 				actual_curr_map[actor_y][actor_x] = actor.view;
-
 			}
 		}
 	}
