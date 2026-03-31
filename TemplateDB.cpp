@@ -26,11 +26,10 @@ void TemplateDB::LoadTemplates() {
             if (doc.HasMember("blocking")) actor->blocking = doc["blocking"].GetBool();
             if (doc.HasMember("nearby_dialogue")) actor->nearby_dialogue = doc["nearby_dialogue"].GetString();
             if (doc.HasMember("contact_dialogue")) actor->contact_dialogue = doc["contact_dialogue"].GetString();
-            if (doc.HasMember("position") && doc["position"].IsArray()) {
-                actor->position.x = doc["position"][0].GetInt();
-                actor->position.y = doc["position"][1].GetInt();
+            if (doc.HasMember("x") && doc["x"].IsInt() && doc.HasMember("y") && doc["y"].IsInt()) {
+                actor->position.x = doc["x"].GetInt();
+                actor->position.y = doc["y"].GetInt();
             }
-
             std::string name = entry.path().stem().string(); // filename without extension
             templates[name] = actor;
         }
