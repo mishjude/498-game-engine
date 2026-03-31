@@ -20,7 +20,7 @@ class TemplateDB;
 struct Modded_Actor {
     int id = 0;
     std::string actor_name = "";
-    char view = ' ';
+    char view = '?';
     glm::ivec2 position = glm::ivec2(0,0);
     glm::ivec2 velocity = glm::ivec2(0,0);
     bool blocking = false;

@@ -21,7 +21,7 @@ void TemplateDB::LoadTemplates() {
 
             auto actor = std::make_shared<Modded_Actor>();
 
-            if (doc.HasMember("id")) actor->id = doc["id"].GetInt();
+            if (doc.HasMember("name")) actor->actor_name = doc["name"].GetString();
             if (doc.HasMember("view")) actor->view = doc["view"].GetString()[0];
             if (doc.HasMember("blocking")) actor->blocking = doc["blocking"].GetBool();
             if (doc.HasMember("nearby_dialogue")) actor->nearby_dialogue = doc["nearby_dialogue"].GetString();
@@ -29,6 +29,14 @@ void TemplateDB::LoadTemplates() {
             if (doc.HasMember("x") && doc["x"].IsInt() && doc.HasMember("y") && doc["y"].IsInt()) {
                 actor->position.x = doc["x"].GetInt();
                 actor->position.y = doc["y"].GetInt();
+            }
+
+            if (doc.HasMember("vel_x") && doc["vel_x"].IsInt()) {
+                actor->velocity.x = doc["vel_x"].GetInt();
+            }
+
+            if (doc.HasMember("vel_y") && doc["vel_y"].IsInt()) {
+                actor->velocity.y = doc["vel_y"].GetInt();
             }
             std::string name = entry.path().stem().string(); // filename without extension
             templates[name] = actor;
