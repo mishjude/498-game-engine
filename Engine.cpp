@@ -21,6 +21,7 @@ void Engine::GameLoop()
 		std::cout << engine_check.actual_game_start_message << std::endl;
 	}
 
+
 	actual_curr_map.clear();
 	actual_curr_map.resize(engine_check.actual_cam_height);
 	for (int i = 0; i < engine_check.actual_cam_height; ++i) {
@@ -245,13 +246,12 @@ void Engine::Render()
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
 	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-		if (actor->id == scene_check.player_id) {
-			//player will be rendered last
-			//actual_curr_map[player_y][player_x] = 'p';
-			continue;
-		}
 		int actor_x = actor->position.x - cam_pos.x;
 		int actor_y = actor->position.y - cam_pos.y;
+		if (actor->id == scene_check.player_id) {
+			//player will be rendered last
+			actual_curr_map[player_y][player_x] = 'p';
+		}
 		//if actor is in bounds
 		if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
 			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
@@ -282,11 +282,6 @@ void Engine::Render()
 			}
 		}
 		
-	}
-	//player rendered last
-	if (player_x >= 0 && player_x < engine_check.actual_cam_width &&
-		player_y >= 0 && player_y < engine_check.actual_cam_height) {
-		actual_curr_map[player_y][player_x] = 'p';
 	}
 
 	//print map
