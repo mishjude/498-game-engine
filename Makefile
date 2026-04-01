@@ -1,6 +1,6 @@
 CXX = clang++
 CXXFLAGS = -O3 -Wall -g
-INCLUDE_DIRS = -I./$(ProjectDir)/glm/glm -I./rapidjson-1.1.0/include/rapidjson
+INCLUDE_DIRS = -I./$(ProjectDir)/glm/glm -I./rapidjson-1.1.0/include
 LIBRARY_DIRS =
 LIBRARIES =
 
