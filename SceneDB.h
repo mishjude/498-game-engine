@@ -7,6 +7,7 @@
 #include <iostream>
 #include <filesystem>
 #include <cstdlib>
+#include <vector>
 
 #include "rapidjson/filereadstream.h"
 #include "rapidjson/document.h"
