@@ -83,6 +83,13 @@ public:
 	}
 
 	void loadRenderConfig() {
+		std::string path = "resources/rendering.config";
+		if (!std::filesystem::exists(path)) {
+			actual_cam_width = 13;
+			actual_cam_height = 9;
+			return; //if it doesnt exist thats okay
+		}
+
 		rapidjson::Document renderDoc;
 		EngineUtils::ReadJsonFile("resources/rendering.config", renderDoc);
 
