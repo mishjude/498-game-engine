@@ -5,7 +5,7 @@ LIBRARY_DIRS =
 LIBRARIES =
 
 # Sources and object files
-SOURCES = main.cpp Engine.cpp  
+SOURCES = main.cpp Engine.cpp TemplateDB.cpp SceneDB.cpp
 OBJECTS = $(SOURCES:.cpp=.o)
 TARGET = game_engine_linux
 
