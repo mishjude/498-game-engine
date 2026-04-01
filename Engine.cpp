@@ -111,12 +111,6 @@ void Engine::Update()
 		player_position.y - (engine_check.actual_cam_height - 1) / 2
 	);
 
-	//store actors in a map for easy access during movement
-	/*std::unordered_map<int, std::unordered_map<int, Modded_Actor*>> position_to_actor;
-	for (Modded_Actor& actor : scene_check.actual_actors) {
-		position_to_actor[actor.position.y][actor.position.x] = &actor;
-	}*/
-
 	////NPC movement	
 	for (Modded_Actor& actor : scene_check.actual_actors) {
 		if (actor.id == scene_check.player_id)
@@ -201,13 +195,6 @@ void Engine::Update()
 		}
 	}
 
-	/*auto row_it = position_to_actor.find(player_position.y);
-	if (row_it != position_to_actor.end()) {
-		auto col_it = row_it->second.find(player_position.x);
-		if (col_it != row_it->second.end() && col_it->second->id != scene_check.player_id) {
-			contact_actors.push_back(col_it->second);
-		}
-	}*/
 }
 
 bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
@@ -241,11 +228,6 @@ void Engine::Render()
 		}
 	}
 
-	////store actors in a map for easy lookup
-	//std::unordered_map<int, std::unordered_map<int, Modded_Actor*>> position_to_actor;
-	//for (Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-	//	position_to_actor[actor->position.y][actor->position.x] = actor;
-	//}
 
 	struct ActorInteraction {
 		const Modded_Actor* actor;
@@ -297,44 +279,6 @@ void Engine::Render()
 		
 	}
 
-
-	//O(1) version????
-
-	/*for (int dy = -1; dy <= 1; ++dy) {
-		for (int dx = -1; dx <= 1; ++dx) {
-			if (dx == 0 && dy == 0) continue;
-			int nx = player_position.x + dx;
-			int ny = player_position.y + dy;
-
-			auto row_it = position_to_actor.find(ny);
-			if (row_it != position_to_actor.end()) {
-				auto col_it = row_it->second.find(nx);
-				if (col_it != row_it->second.end()) {
-					interactions.push_back({ col_it->second, InteractionType::Nearby });
-				}
-			}
-		}
-	}
-
-	for (const Modded_Actor *actor : contact_actors) {
-		interactions.push_back({ actor, InteractionType::Contact });
-	}
-
-	for (Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-		int ax = actor->position.x - cam_pos.x;
-		int ay = actor->position.y - cam_pos.y;
-
-		if (ax >= 0 && ax < engine_check.actual_cam_width &&
-			ay >= 0 && ay < engine_check.actual_cam_height) {
-			if (actor->id != scene_check.player_id)
-				actual_curr_map[ay][ax] = actor->view;
-		}
-	}
-
-	if (player_x >= 0 && player_x < engine_check.actual_cam_width &&
-		player_y >= 0 && player_y < engine_check.actual_cam_height) {
-		actual_curr_map[player_y][player_x] = 'p';
-	}*/
 
 	//print map
 	for (int k = 0; k < actual_curr_map.size(); k++) {
