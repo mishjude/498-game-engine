@@ -1,10 +1,12 @@
 #include "SceneDB.h"
 #include "TemplateDB.h"
+#include <sys/stat.h>
 
 SceneDB::SceneDB(TemplateDB* tdb) : templateDB(tdb) {}
 
 bool SceneDB::fileExists(const std::string& filename) {
-    return fs::exists(filename);
+    struct stat buffer;
+    return (stat(filename.c_str(), &buffer) == 0);
 }
 
 void SceneDB::loadInitialScene() {
