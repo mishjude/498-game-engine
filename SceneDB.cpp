@@ -4,8 +4,7 @@
 SceneDB::SceneDB(TemplateDB* tdb) : templateDB(tdb) {}
 
 bool SceneDB::fileExists(const std::string& filename) {
-    struct stat buffer;
-    return (stat(filename.c_str(), &buffer) == 0);
+    return fs::exists(filename);
 }
 
 void SceneDB::loadInitialScene() {
