@@ -22,11 +22,16 @@ void Engine::GameLoop()
 	}
 
 
-	actual_curr_map.clear();
+	/*actual_curr_map.clear();
 	actual_curr_map.resize(engine_check.actual_cam_height);
 	for (int i = 0; i < engine_check.actual_cam_height; ++i) {
 		actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
-	}
+	}*/
+
+	actual_curr_map.assign(
+		engine_check.actual_cam_height,
+		std::vector<char>(engine_check.actual_cam_width, ' ')
+	);
 
 
 	player_position = scene_check.modded_player_position;
@@ -45,6 +50,12 @@ void Engine::GameLoop()
 	std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(), [](const Modded_Actor* a, const Modded_Actor* b) {
 		return a->id < b->id;
 		});
+
+	//spatial lookup map
+	actors_by_position.clear();
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		actors_by_position[Pack(actor.position.x, actor.position.y)].push_back(&actor);
+	}
 
 	//add in actors
 	//if player and actors want to go to same spot, the other actor gets to that spot 
@@ -90,6 +101,11 @@ void Engine::GameLoop()
 		Input();
 
 		Update();
+
+		actors_by_position.clear();
+		for (Modded_Actor& actor : scene_check.actual_actors) {
+			actors_by_position[Pack(actor.position.x, actor.position.y)].push_back(&actor);
+		}
 
 		if (running) {
 			Render();
@@ -186,27 +202,50 @@ void Engine::Update()
 	
 	contact_actors.clear();
 
-	for (const Modded_Actor& actor : scene_check.actual_actors) {
+	/*for (const Modded_Actor& actor : scene_check.actual_actors) {
 		if (actor.id == scene_check.player_id)
 			continue;
 
 		if (actor.position == player_position) {
 			contact_actors.push_back(&actor);
 		}
+	}*/
+
+	uint64_t key = Pack(player_position.x, player_position.y);
+
+	auto it = actors_by_position.find(key);
+	if (it != actors_by_position.end()) {
+		for (const Modded_Actor* actor : it->second) {
+			if (actor->id != scene_check.player_id) {
+				contact_actors.push_back(actor);
+			}
+		}
 	}
 
 }
+
+//bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
+//{
+//	for (const Modded_Actor& actor : scene_check.actual_actors) {
+//		if (actor.position == new_position && actor.blocking) {
+//			return false;
+//		}
+//	}
+//	return true;
+//}
 
 bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
 {
-	for (const Modded_Actor& actor : scene_check.actual_actors) {
-		if (actor.position == new_position && actor.blocking) {
-			return false;
-		}
+	uint64_t key = Pack(new_position.x, new_position.y);
+
+	auto it = actors_by_position.find(key);
+	if (it == actors_by_position.end()) return true;
+
+	for (const Modded_Actor* actor : it->second) {
+		if (actor->blocking) return false;
 	}
 	return true;
 }
-
 
 bool Engine::InCameraBounds(int y, int x) const {
 	return y >= 0 && y < actual_curr_map.size() &&
@@ -222,10 +261,8 @@ void Engine::Render()
 	);
 
 	//reset map?
-	for (int i = 0; i < actual_curr_map.size(); i++) {
-		for (int j = 0; j < actual_curr_map[i].size(); j++) {
-			actual_curr_map[i][j] = ' ';
-		}
+	for (auto& row : actual_curr_map) {
+		std::fill(row.begin(), row.end(), ' ');
 	}
 
 
@@ -239,44 +276,92 @@ void Engine::Render()
 	int player_y = player_position.y - cam_pos.y;
 
 	//add in actors
-	//if player and actors want to go to same spot, the other actor gets to that spot 
+	////if player and actors want to go to same spot, the other actor gets to that spot 
+	//for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+	//	int actor_x = actor->position.x - cam_pos.x;
+	//	int actor_y = actor->position.y - cam_pos.y;
+	//	if (actor->id == scene_check.player_id) {
+	//		//player will be rendered last
+	//		actual_curr_map[player_y][player_x] = 'p';
+	//	}
+	//	//if actor is in bounds
+	//	if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
+	//		actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+	//		if (actor->id != scene_check.player_id) { //making sure other actors are updated first
+
+	//			actual_curr_map[actor_y][actor_x] = actor->view;
+
+	//			glm::ivec2 delta = actor->position - player_position;
+
+	//			if (delta == glm::ivec2(-1, 0) ||   // west
+	//				delta == glm::ivec2(1, 0) ||   // east
+	//				delta == glm::ivec2(0, -1) ||   // north
+	//				delta == glm::ivec2(0, 1) ||   // south
+	//				delta == glm::ivec2(-1, -1) ||
+	//				delta == glm::ivec2(1, -1) ||
+	//				delta == glm::ivec2(-1, 1) ||
+	//				delta == glm::ivec2(1, 1)) {
+	//				interactions.push_back({ actor, InteractionType::Nearby });
+	//			}
+
+
+	//			if (std::find(contact_actors.begin(),
+	//				contact_actors.end(),
+	//				actor) != contact_actors.end()) {
+
+	//				interactions.push_back({ actor, InteractionType::Contact });
+	//			}
+	//		}
+	//	}
+	//	
+	//}
+
 	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+		if (actor->id == scene_check.player_id) continue;
+
 		int actor_x = actor->position.x - cam_pos.x;
 		int actor_y = actor->position.y - cam_pos.y;
-		if (actor->id == scene_check.player_id) {
-			//player will be rendered last
-			actual_curr_map[player_y][player_x] = 'p';
+
+		if (actor_x >= 0 && actor_x < engine_check.actual_cam_width &&
+			actor_y >= 0 && actor_y < engine_check.actual_cam_height) {
+			actual_curr_map[actor_y][actor_x] = actor->view;
 		}
-		//if actor is in bounds
-		if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
-			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
-			if (actor->id != scene_check.player_id) { //making sure other actors are updated first
+	}
 
-				actual_curr_map[actor_y][actor_x] = actor->view;
+	// draw player last
+	if (player_x >= 0 && player_x < engine_check.actual_cam_width &&
+		player_y >= 0 && player_y < engine_check.actual_cam_height) {
+		actual_curr_map[player_y][player_x] = 'p';
+	}
 
-				glm::ivec2 delta = actor->position - player_position;
+	{
+		uint64_t key = Pack(player_position.x, player_position.y);
+		auto it = actors_by_position.find(key);
 
-				if (delta == glm::ivec2(-1, 0) ||   // west
-					delta == glm::ivec2(1, 0) ||   // east
-					delta == glm::ivec2(0, -1) ||   // north
-					delta == glm::ivec2(0, 1) ||   // south
-					delta == glm::ivec2(-1, -1) ||
-					delta == glm::ivec2(1, -1) ||
-					delta == glm::ivec2(-1, 1) ||
-					delta == glm::ivec2(1, 1)) {
-					interactions.push_back({ actor, InteractionType::Nearby });
-				}
-
-
-				if (std::find(contact_actors.begin(),
-					contact_actors.end(),
-					actor) != contact_actors.end()) {
-
+		if (it != actors_by_position.end()) {
+			for (const Modded_Actor* actor : it->second) {
+				if (actor->id != scene_check.player_id) {
 					interactions.push_back({ actor, InteractionType::Contact });
 				}
 			}
 		}
-		
+	}
+
+	static const glm::ivec2 offsets[] = {
+		{-1,0},{1,0},{0,-1},{0,1},
+		{-1,-1},{1,-1},{-1,1},{1,1}
+	};
+
+	for (const auto& offset : offsets) {
+		glm::ivec2 pos = player_position + offset;
+		uint64_t key = Pack(pos.x, pos.y);
+
+		auto it = actors_by_position.find(key);
+		if (it != actors_by_position.end()) {
+			for (const Modded_Actor* actor : it->second) {
+				interactions.push_back({ actor, InteractionType::Nearby });
+			}
+		}
 	}
 
 

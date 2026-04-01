@@ -45,4 +45,10 @@ private:
 		Contact
 	};
 
+	//improving performance 
+	inline uint64_t Pack(int x, int y) const {
+		return (static_cast<uint64_t>(x) << 32) | static_cast<uint32_t>(y);
+	}
+
+	std::unordered_map<uint64_t, std::vector<Modded_Actor*>> actors_by_position;
 };
