@@ -12,7 +12,7 @@ Renderer::~Renderer() {
 
 bool Renderer::Init(const EngineUtils& utils) {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-        std::cerr << "SDL_Init failed: " << SDL_GetError() << "\n";
+        std::cout << "SDL_Init failed: " << SDL_GetError() << "\n";
         return false;
     }
 
