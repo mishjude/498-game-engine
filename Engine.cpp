@@ -109,8 +109,6 @@ void Engine::Run() {
 				255);
 			SDL_RenderClear(renderer);
 			Helper::SDL_RenderPresent(renderer);
-
-			frame_done = true; // done after one frame
 		}
 	}
 
