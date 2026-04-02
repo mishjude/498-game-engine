@@ -38,7 +38,7 @@ public:
 		file_pointer = fopen(path.c_str(), "rb");
 #endif
 		if (!file_pointer) {
-			std::cerr << "error: could not open file [" << path << "]\n";
+			std::cout << "error: could not open file [" << path << "]\n";
 			out_document.SetObject(); // safe empty document
 			return;
 		}
