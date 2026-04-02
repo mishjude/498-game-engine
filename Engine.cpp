@@ -73,19 +73,20 @@ void Engine::ShowIntroScreen() {
 			}
 		}
 
-		SDL_SetRenderDrawColor(renderer, 
-			engine_check.clear_r,
-			engine_check.clear_g,
-			engine_check.clear_b, 
-			255
-		);
-		SDL_RenderClear(renderer);
+		if (waiting) {
+			SDL_SetRenderDrawColor(renderer,
+				engine_check.clear_r,
+				engine_check.clear_g,
+				engine_check.clear_b,
+				255);
+			SDL_RenderClear(renderer);
 
-		if (current_intro < intro_textures.size()) {
-			Helper::SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
+			if (current_intro < intro_textures.size()) {
+				Helper::SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
+			}
+
+			Helper::SDL_RenderPresent(renderer);
 		}
-
-		Helper::SDL_RenderPresent(renderer);
 	}
 
 	current_intro++;
