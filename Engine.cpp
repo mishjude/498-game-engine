@@ -31,6 +31,9 @@ bool Engine::Init() {
 		std::cout << "SDL_CreateRenderer Error: " << SDL_GetError() << std::endl;
 		return false;
 	}
+
+	SDL_SetRenderDrawColor(renderer, engine_check.clear_r, engine_check.clear_g, engine_check.clear_b, 255);
+	SDL_RenderClear(renderer);
 	
 	LoadIntroImages(); // load images from engine_check.actual_intro_images (from config)
 
@@ -73,7 +76,12 @@ void Engine::ShowIntroScreen() {
 			}
 		}
 
-		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+		SDL_SetRenderDrawColor(renderer, 
+			engine_check.clear_r,
+			engine_check.clear_g,
+			engine_check.clear_b, 
+			255
+		);
 		SDL_RenderClear(renderer);
 
 		if (current_intro < intro_textures.size()) {
@@ -87,13 +95,33 @@ void Engine::ShowIntroScreen() {
 }
 
 void Engine::Run() {
-	// display all intro images first
 	while (current_intro < intro_textures.size()) {
 		ShowIntroScreen();
 	}
 
-	//normal game -- call later?
-	//GameLoop();
+	if (intro_textures.empty()) {
+		SDL_Event e;
+		bool frame_done = false;
+
+		SDL_SetRenderDrawColor(renderer, 
+			engine_check.clear_r,
+			engine_check.clear_g,
+			engine_check.clear_b, 
+			255
+		);
+		SDL_RenderClear(renderer);
+		Helper::SDL_RenderPresent(renderer);
+
+		while (!frame_done) {
+			while (Helper::SDL_PollEvent(&e)) {
+				if (e.type == SDL_QUIT) frame_done = true;
+			}
+			frame_done = true; // finish the frame even if no quit event
+		}
+	}
+
+	// Now continue to normal game loop
+	// GameLoop();
 }
 
 void Engine::Shutdown() {
