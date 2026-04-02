@@ -95,28 +95,17 @@ void Engine::ShowIntroScreen() {
 }
 
 void Engine::Run() {
-	while (current_intro < intro_textures.size()) {
+	while (intro_textures.size() != 0 && current_intro < intro_textures.size()) {
 		ShowIntroScreen();
 	}
 
 	if (intro_textures.empty()) {
 		SDL_Event e;
-		bool frame_done = false;
-
-		SDL_SetRenderDrawColor(renderer, 
-			engine_check.clear_r,
-			engine_check.clear_g,
-			engine_check.clear_b, 
-			255
-		);
-		SDL_RenderClear(renderer);
-		Helper::SDL_RenderPresent(renderer);
-
-		while (!frame_done) {
+		while (running) {
 			while (Helper::SDL_PollEvent(&e)) {
-				if (e.type == SDL_QUIT) frame_done = true;
+				if (e.type == SDL_QUIT)
+					running = false;
 			}
-			frame_done = true; // finish the frame even if no quit event
 		}
 	}
 

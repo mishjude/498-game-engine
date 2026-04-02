@@ -104,6 +104,9 @@ public:
 		if (!std::filesystem::exists(path)) {
 			actual_cam_width = 640;
 			actual_cam_height = 360;
+			clear_r = 255;
+			clear_g = 255;
+			clear_b = 255;
 			return; //if it doesnt exist thats okay
 		}
 
