@@ -1,5 +1,6 @@
 #include "TextDB.h"
 #include <iostream>
+#include "Helper.h"
 
 std::vector<TextDB::TextRequest> TextDB::requests;
 SDL_Renderer* TextDB::renderer = nullptr;
@@ -65,11 +66,11 @@ void TextDB::RenderAll() {
             exit(0);
         }
 
-        int w, h;
-        SDL_QueryTexture(texture, nullptr, nullptr, &w, &h);
+        float w, h;
+        Helper::SDL_QueryTexture(texture, &w, &h);
 
-        SDL_Rect dst = { req.x, req.y, w, h };
-        SDL_RenderCopy(renderer, texture, nullptr, &dst);
+        SDL_FRect dst = { req.x, req.y, w, h };
+        Helper::SDL_RenderCopy(renderer, texture, nullptr, &dst);
 
         SDL_DestroyTexture(texture);
     }
