@@ -490,11 +490,12 @@ void Engine::Render()
 		//clear all actors from the current scene 
 		scene_check.sorted_actors_by_id.clear();
 		scene_check.actual_actors.clear();
+		actors_by_position.clear();
 		actual_curr_map.clear();
-		actual_curr_map.resize(engine_check.actual_cam_height);
-		for (int i = 0; i < engine_check.actual_cam_height; ++i) {
-			actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
-		}
+		actual_curr_map.assign(
+			engine_check.actual_cam_height,
+			std::vector<char>(engine_check.actual_cam_width, ' ')
+		);
 
 		alr_score_up.clear(); //clear score up actors so they can be scored up again in the new scene if needed
 
@@ -508,6 +509,9 @@ void Engine::Render()
 		
 		for (Modded_Actor& actor : scene_check.actual_actors) {
 			scene_check.sorted_actors_by_id.push_back(&actor);
+
+			actors_by_position[Pack(actor.position.x, actor.position.y)]
+				.push_back(&actor);
 		}
 		std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(),
 			[](const Modded_Actor* a, const Modded_Actor* b) { return a->id < b->id; });
@@ -519,6 +523,9 @@ void Engine::Render()
 			player_position.x - (engine_check.actual_cam_width - 1) / 2,
 			player_position.y - (engine_check.actual_cam_height - 1) / 2
 		);
+
+		int player_x = player_position.x - cam_pos.x;
+		int player_y = player_position.y - cam_pos.y;
 
 		//render new scene 
 		for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
