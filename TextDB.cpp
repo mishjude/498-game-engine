@@ -23,7 +23,7 @@ bool TextDB::Init(SDL_Renderer* rend, const std::string& font_name) {
 
     font = TTF_OpenFont(path.c_str(), 16);
     if (!font) {
-        std::cout << "error: font " << font_name << " missing" << std::endl;
+        std::cout << "error: font " << font_name << " missing";
         exit(0);
     }
 
@@ -45,7 +45,7 @@ void TextDB::DrawText(const std::string& text_content, int x, int y) {
 
 void TextDB::RenderAll() {
     if (!requests.empty() && !font) {
-        std::cout << "error: text render failed. No font configured" << std::endl;
+        std::cout << "error: text render failed. No font configured";
         exit(0);
     }
 

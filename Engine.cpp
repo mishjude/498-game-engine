@@ -38,7 +38,7 @@ bool Engine::Init() {
 	}
 
 	if (!engine_check.actual_intro_text.empty() && engine_check.font_name.empty()) {
-		std::cout << "error: text render failed. No font configured" << std::endl;
+		std::cout << "error: text render failed. No font configured";
 		exit(0);
 	}
 	
@@ -72,28 +72,34 @@ void Engine::ShowIntroScreen() {
 			if ((e.key.keysym.scancode == SDL_SCANCODE_SPACE ||
 				e.key.keysym.scancode == SDL_SCANCODE_RETURN)) {
 
-				if ((current_intro < intro_textures.size())) {
+				current_intro++;
+				current_intro_text++;
+
+				/*if ((current_intro < intro_textures.size())) {
 					current_intro++;
 				}
 
 				if (!engine_check.actual_intro_text.empty() &&
 					current_intro_text < engine_check.actual_intro_text.size() - 1) {
 					current_intro_text++;
-				}
+				}*/
 				
 			}
 		}
 		else if (e.type == SDL_MOUSEBUTTONDOWN) {
 			if (e.button.button == SDL_BUTTON_LEFT) {
 
-				if (current_intro < intro_textures.size()) {
+				/*if (current_intro < intro_textures.size()) {
 					current_intro++;
 				}
 				
 				if (!engine_check.actual_intro_text.empty() &&
 					current_intro_text < engine_check.actual_intro_text.size() - 1) {
 					current_intro_text++;
-				}
+				}*/
+
+				current_intro++;
+				current_intro_text++;
 			}
 		}
 	}
@@ -106,34 +112,62 @@ void Engine::ShowIntroScreen() {
 	SDL_RenderClear(renderer);
 
 	//draw image if it exists
-	if (current_intro < intro_textures.size()) {
-		Helper::SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
-		if (!intro_textures.empty() && !engine_check.actual_intro_text.empty()) {
+	if (!intro_textures.empty()) {
+		int image_index = current_intro;
 
-			int text_index = current_intro_text;
-			if (text_index >= engine_check.actual_intro_text.size()) {
-				text_index = engine_check.actual_intro_text.size() - 1;
-			}
-
-			TextDB::DrawText(
-				engine_check.actual_intro_text[text_index],
-				25,
-				engine_check.actual_cam_height - 50
-			);
+		//keep same image if we run out of images but still have text
+		if (image_index >= intro_textures.size() && current_intro_text < engine_check.actual_intro_text.size()) {
+			image_index = intro_textures.size() - 1;
 		}
+
+		Helper::SDL_RenderCopy(renderer, intro_textures[image_index], nullptr, nullptr);
 	}
-	
+
+	if (!intro_textures.empty() && !engine_check.actual_intro_text.empty()) {
+
+		int text_index = current_intro_text;
+		if (text_index >= engine_check.actual_intro_text.size()) {
+			text_index = engine_check.actual_intro_text.size() - 1;
+		}
+
+		TextDB::DrawText(
+			engine_check.actual_intro_text[text_index],
+			25,
+			engine_check.actual_cam_height - 50
+		);
+	}
 	TextDB::RenderAll();
-
-
 	Helper::SDL_RenderPresent(renderer);
 }
 
 void Engine::Run() {
 	running = true;
+	SDL_Event e;
 
 	while (running) {
-		ShowIntroScreen(); 
+
+		bool intro_images_done = (current_intro >= intro_textures.size());
+		bool intro_text_done = (engine_check.actual_intro_text.empty() ||
+			current_intro_text >= engine_check.actual_intro_text.size());
+
+		if (!intro_images_done || !intro_text_done) {
+			ShowIntroScreen();
+		}
+		else {
+			// Normal clear screen loop (Test 0 behavior)
+			while (Helper::SDL_PollEvent(&e)) {
+				if (e.type == SDL_QUIT) running = false;
+			}
+
+			SDL_SetRenderDrawColor(renderer,
+				engine_check.clear_r,
+				engine_check.clear_g,
+				engine_check.clear_b,
+				255);
+			SDL_RenderClear(renderer);
+
+			Helper::SDL_RenderPresent(renderer);
+		}
 	}
 
 	//commenting out for now?
