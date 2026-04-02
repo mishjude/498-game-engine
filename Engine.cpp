@@ -72,8 +72,6 @@ void Engine::ShowIntroScreen() {
 			if ((e.key.keysym.scancode == SDL_SCANCODE_SPACE ||
 				e.key.keysym.scancode == SDL_SCANCODE_RETURN)) {
 
-				/*current_intro++;
-				current_intro_text++;*/
 
 				if ((current_intro < intro_textures.size())) {
 					current_intro++;
@@ -97,11 +95,16 @@ void Engine::ShowIntroScreen() {
 					current_intro_text < engine_check.actual_intro_text.size()) {
 					current_intro_text++;
 				}
-
-				/*current_intro++;
-				current_intro_text++;*/
 			}
 		}
+	}
+
+	bool intro_images_done = (current_intro >= intro_textures.size());
+	bool intro_text_done = (engine_check.actual_intro_text.empty() ||
+		current_intro_text >= engine_check.actual_intro_text.size());
+
+	if (intro_images_done && intro_text_done) {
+		return;
 	}
 
 	SDL_SetRenderDrawColor(renderer,
