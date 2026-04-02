@@ -12,6 +12,7 @@
 #include "glm.hpp"
 #include "rapidjson/filereadstream.h"
 #include "rapidjson/document.h"
+#include <SDL_stdinc.h>
 
 
 
@@ -23,6 +24,10 @@ public:
 	std::string actual_game_over_good_message = "";
 	int actual_cam_width = 0;
 	int actual_cam_height = 0;
+	std::string actual_game_title = "";
+	Uint8 clear_r = 255;
+	Uint8 clear_g = 255;
+	Uint8 clear_b = 255;
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 	{
@@ -80,33 +85,27 @@ public:
 		if (gameDoc.HasMember("game_over_good_message")) {
 			actual_game_over_good_message = gameDoc["game_over_good_message"].GetString();
 		}
+
+		actual_game_title = gameDoc.HasMember("game_title") ? gameDoc["game_title"].GetString() : "";
 	}
 
 	void loadRenderConfig() {
 		std::string path = "resources/rendering.config";
 		if (!std::filesystem::exists(path)) {
-			actual_cam_width = 13;
-			actual_cam_height = 9;
+			actual_cam_width = 640;
+			actual_cam_height = 360;
 			return; //if it doesnt exist thats okay
 		}
 
 		rapidjson::Document renderDoc;
 		EngineUtils::ReadJsonFile("resources/rendering.config", renderDoc);
 
-		if (renderDoc.HasMember("x_resolution")) {
-			actual_cam_width = renderDoc["x_resolution"].GetInt();
-		}
-		else {
-			actual_cam_width = 13;
-		}
+		actual_cam_width = renderDoc.HasMember("x_resolution") ? renderDoc["x_resolution"].GetInt() : 640;
+		actual_cam_height = renderDoc.HasMember("y_resolution") ? renderDoc["y_resolution"].GetInt() : 360;
 
-		if (renderDoc.HasMember("y_resolution")) {
-			actual_cam_height = renderDoc["y_resolution"].GetInt();
-		}
-		else {
-			actual_cam_height = 9;
-		}
-
+		clear_r = renderDoc.HasMember("clear_color_r") ? renderDoc["clear_color_r"].GetInt() : 255;
+		clear_g = renderDoc.HasMember("clear_color_g") ? renderDoc["clear_color_g"].GetInt() : 255;
+		clear_b = renderDoc.HasMember("clear_color_b") ? renderDoc["clear_color_b"].GetInt() : 255;
 	}
 	static std::string obtain_word_after_phrase(const std::string& input, const std::string& phrase) {
 		size_t pos = input.find(phrase);
