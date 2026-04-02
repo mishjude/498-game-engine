@@ -72,34 +72,34 @@ void Engine::ShowIntroScreen() {
 			if ((e.key.keysym.scancode == SDL_SCANCODE_SPACE ||
 				e.key.keysym.scancode == SDL_SCANCODE_RETURN)) {
 
-				current_intro++;
-				current_intro_text++;
+				/*current_intro++;
+				current_intro_text++;*/
 
-				/*if ((current_intro < intro_textures.size())) {
+				if ((current_intro < intro_textures.size())) {
 					current_intro++;
 				}
 
 				if (!engine_check.actual_intro_text.empty() &&
-					current_intro_text < engine_check.actual_intro_text.size() - 1) {
+					current_intro_text < engine_check.actual_intro_text.size()) {
 					current_intro_text++;
-				}*/
+				}
 				
 			}
 		}
 		else if (e.type == SDL_MOUSEBUTTONDOWN) {
 			if (e.button.button == SDL_BUTTON_LEFT) {
 
-				/*if (current_intro < intro_textures.size()) {
+				if (current_intro < intro_textures.size()) {
 					current_intro++;
 				}
 				
 				if (!engine_check.actual_intro_text.empty() &&
-					current_intro_text < engine_check.actual_intro_text.size() - 1) {
+					current_intro_text < engine_check.actual_intro_text.size()) {
 					current_intro_text++;
-				}*/
+				}
 
-				current_intro++;
-				current_intro_text++;
+				/*current_intro++;
+				current_intro_text++;*/
 			}
 		}
 	}
@@ -120,7 +120,10 @@ void Engine::ShowIntroScreen() {
 			image_index = intro_textures.size() - 1;
 		}
 
-		Helper::SDL_RenderCopy(renderer, intro_textures[image_index], nullptr, nullptr);
+		//only render if the index is less than the size to prevent segfaults
+		if (image_index < intro_textures.size()) {
+			Helper::SDL_RenderCopy(renderer, intro_textures[image_index], nullptr, nullptr);
+		}
 	}
 
 	if (!intro_textures.empty() && !engine_check.actual_intro_text.empty()) {
