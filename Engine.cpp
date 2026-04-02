@@ -6,6 +6,7 @@
 #include "MapHeader.h"
 #include "EngineUtils.h"
 #include "TextDB.h"
+#include "AudioDB.h"
 
 bool Engine::Init() {
 	engine_check.checkResourcesDir();
@@ -43,6 +44,12 @@ bool Engine::Init() {
 	}
 	
 	LoadIntroImages(); // load images from engine_check.actual_intro_images (from config)
+
+	if (!AudioDB::Init()) {
+		return false;
+	}
+
+	AudioDB::LoadAndPlayBGM(engine_check.title_music);
 
 	return true;
 }
@@ -103,7 +110,9 @@ void Engine::ShowIntroScreen() {
 	bool intro_text_done = (engine_check.actual_intro_text.empty() ||
 		current_intro_text >= engine_check.actual_intro_text.size());
 
+
 	if (intro_images_done && intro_text_done) {
+		AudioDB::StopBGM();
 		return;
 	}
 
@@ -191,6 +200,8 @@ void Engine::Shutdown() {
 
 	IMG_Quit();
 	SDL_Quit();
+
+	AudioDB::Shutdown();
 }
 
 void Engine::GameLoop()

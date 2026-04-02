@@ -33,6 +33,7 @@ public:
 	std::vector<std::string> actual_intro_images;
 	std::string font_name = "";
 	std::vector<std::string> actual_intro_text;
+	std::string title_music = "";
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 	{
@@ -112,6 +113,8 @@ public:
 		}
 
 		font_name = gameDoc.HasMember("font") ? gameDoc["font"].GetString() : "";
+
+		title_music = gameDoc.HasMember("intro_bgm") ? gameDoc["intro_bgm"].GetString() : "";
 	}
 
 	void loadRenderConfig() {
