@@ -53,71 +53,48 @@ void Engine::LoadIntroImages() {
 
 void Engine::ShowIntroScreen() {
 	SDL_Event e;
-	bool waiting = true;
 
-	while (waiting) {
-		while (Helper::SDL_PollEvent(&e)) {
-			if (e.type == SDL_QUIT) {
-				Helper::SDL_RenderPresent(renderer);
-				exit(0);
-			}
-			else if (e.type == SDL_KEYDOWN) {
-				if (e.key.keysym.scancode == SDL_SCANCODE_SPACE ||
-					e.key.keysym.scancode == SDL_SCANCODE_RETURN) {
-					waiting = false;
-				}
-			}
-			else if (e.type == SDL_MOUSEBUTTONDOWN) {
-				if (e.button.button == SDL_BUTTON_LEFT) {
-					waiting = false;
-				}
+	while (Helper::SDL_PollEvent(&e)) {
+		if (e.type == SDL_QUIT) {
+			running = false;
+		}
+		else if (e.type == SDL_KEYDOWN) {
+			if ((current_intro < intro_textures.size()) &&
+				(e.key.keysym.scancode == SDL_SCANCODE_SPACE ||
+					e.key.keysym.scancode == SDL_SCANCODE_RETURN)) {
+				current_intro++;
 			}
 		}
-
-		if (waiting) {
-			SDL_SetRenderDrawColor(renderer,
-				engine_check.clear_r,
-				engine_check.clear_g,
-				engine_check.clear_b,
-				255);
-			SDL_RenderClear(renderer);
-
-			if (current_intro < intro_textures.size()) {
-				Helper::SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
+		else if (e.type == SDL_MOUSEBUTTONDOWN) {
+			if ((current_intro < intro_textures.size()) &&
+				e.button.button == SDL_BUTTON_LEFT) {
+				current_intro++;
 			}
-
-			Helper::SDL_RenderPresent(renderer);
 		}
 	}
 
-	current_intro++;
+	SDL_SetRenderDrawColor(renderer,
+		engine_check.clear_r,
+		engine_check.clear_g,
+		engine_check.clear_b,
+		255);
+	SDL_RenderClear(renderer);
+
+	//draw image if it exists
+	if (current_intro < intro_textures.size()) {
+		Helper::SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
+	}
+	Helper::SDL_RenderPresent(renderer);
 }
 
 void Engine::Run() {
-	SDL_Event e;
 	running = true;
 
-	if (intro_textures.empty() && running) {
-		while (running) {
-			while (Helper::SDL_PollEvent(&e)) {
-				if (e.type == SDL_QUIT) running = false;
-			}
-
-			SDL_SetRenderDrawColor(renderer,
-				engine_check.clear_r,
-				engine_check.clear_g,
-				engine_check.clear_b,
-				255);
-			SDL_RenderClear(renderer);
-			Helper::SDL_RenderPresent(renderer);
-		}
+	while (running) {
+		ShowIntroScreen(); 
 	}
 
-	while (running && current_intro < intro_textures.size()) {
-		ShowIntroScreen();
-	}
-
-	// Here you would continue to your normal game loop
+	//commenting out for now?
 	// GameLoop();
 }
 
