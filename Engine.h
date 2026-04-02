@@ -38,6 +38,7 @@ private:
 	SDL_Renderer* renderer = nullptr;
 	std::vector<SDL_Texture*> intro_textures; // cache for intro images
 	size_t current_intro = 0;
+	int current_intro_text = 0;
 
 	void LoadIntroImages(); // helper to load intro images
 	void ShowIntroScreen();

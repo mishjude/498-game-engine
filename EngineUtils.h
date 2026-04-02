@@ -24,11 +24,15 @@ public:
 	std::string actual_game_over_good_message = "";
 	int actual_cam_width = 0;
 	int actual_cam_height = 0;
+
+	//sdl stuff
 	std::string actual_game_title = "";
 	Uint8 clear_r = 255;
 	Uint8 clear_g = 255;
 	Uint8 clear_b = 255;
 	std::vector<std::string> actual_intro_images;
+	std::string font_name = "";
+	std::vector<std::string> actual_intro_text;
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 	{
@@ -97,6 +101,17 @@ public:
 				}
 			}
 		}
+
+		if (gameDoc.HasMember("intro_text") && gameDoc["intro_text"].IsArray()) {
+			const rapidjson::Value& introText = gameDoc["intro_text"];
+			for (rapidjson::SizeType i = 0; i < introText.Size(); i++) {
+				if (introText[i].IsString()) {
+					actual_intro_text.push_back(introText[i].GetString());
+				}
+			}
+		}
+
+		font_name = gameDoc.HasMember("font") ? gameDoc["font"].GetString() : "";
 	}
 
 	void loadRenderConfig() {

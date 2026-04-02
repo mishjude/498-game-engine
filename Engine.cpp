@@ -5,6 +5,7 @@
 #include "Engine.h"
 #include "MapHeader.h"
 #include "EngineUtils.h"
+#include "TextDB.h"
 
 bool Engine::Init() {
 	engine_check.checkResourcesDir();
@@ -30,6 +31,15 @@ bool Engine::Init() {
 	if (!renderer) {
 		std::cout << "SDL_CreateRenderer Error: " << SDL_GetError() << std::endl;
 		return false;
+	}
+
+	if (!TextDB::Init(renderer, engine_check.font_name)) {
+		return false;
+	}
+
+	if (!engine_check.actual_intro_text.empty() && engine_check.font_name.empty()) {
+		std::cout << "error: text render failed. No font configured" << std::endl;
+		exit(0);
 	}
 	
 	LoadIntroImages(); // load images from engine_check.actual_intro_images (from config)
@@ -59,16 +69,31 @@ void Engine::ShowIntroScreen() {
 			running = false;
 		}
 		else if (e.type == SDL_KEYDOWN) {
-			if ((current_intro < intro_textures.size()) &&
-				(e.key.keysym.scancode == SDL_SCANCODE_SPACE ||
-					e.key.keysym.scancode == SDL_SCANCODE_RETURN)) {
-				current_intro++;
+			if ((e.key.keysym.scancode == SDL_SCANCODE_SPACE ||
+				e.key.keysym.scancode == SDL_SCANCODE_RETURN)) {
+
+				if ((current_intro < intro_textures.size())) {
+					current_intro++;
+				}
+
+				if (!engine_check.actual_intro_text.empty() &&
+					current_intro_text < engine_check.actual_intro_text.size() - 1) {
+					current_intro_text++;
+				}
+				
 			}
 		}
 		else if (e.type == SDL_MOUSEBUTTONDOWN) {
-			if ((current_intro < intro_textures.size()) &&
-				e.button.button == SDL_BUTTON_LEFT) {
-				current_intro++;
+			if (e.button.button == SDL_BUTTON_LEFT) {
+
+				if (current_intro < intro_textures.size()) {
+					current_intro++;
+				}
+				
+				if (!engine_check.actual_intro_text.empty() &&
+					current_intro_text < engine_check.actual_intro_text.size() - 1) {
+					current_intro_text++;
+				}
 			}
 		}
 	}
@@ -83,7 +108,24 @@ void Engine::ShowIntroScreen() {
 	//draw image if it exists
 	if (current_intro < intro_textures.size()) {
 		Helper::SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
+		if (!intro_textures.empty() && !engine_check.actual_intro_text.empty()) {
+
+			int text_index = current_intro_text;
+			if (text_index >= engine_check.actual_intro_text.size()) {
+				text_index = engine_check.actual_intro_text.size() - 1;
+			}
+
+			TextDB::DrawText(
+				engine_check.actual_intro_text[text_index],
+				25,
+				engine_check.actual_cam_height - 50
+			);
+		}
 	}
+	
+	TextDB::RenderAll();
+
+
 	Helper::SDL_RenderPresent(renderer);
 }
 
