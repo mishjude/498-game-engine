@@ -6,6 +6,109 @@
 #include "MapHeader.h"
 #include "EngineUtils.h"
 
+bool Engine::Init() {
+	engine_check.checkResourcesDir();
+	engine_check.checkGameConfigFile();
+	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
+		std::cout << "SDL_Init Error: " << SDL_GetError() << std::endl;
+		return false;
+	}
+
+	if (!(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG)) {
+		std::cout << "IMG_Init Error: " << IMG_GetError() << std::endl;
+		return false;
+	}
+
+	window = SDL_CreateWindow(engine_check.actual_game_title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+		800, 600, SDL_WINDOW_SHOWN);
+	if (!window) {
+		std::cout << "SDL_CreateWindow Error: " << SDL_GetError() << std::endl;
+		return false;
+	}
+
+	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+	if (!renderer) {
+		std::cout << "SDL_CreateRenderer Error: " << SDL_GetError() << std::endl;
+		return false;
+	}
+	
+	LoadIntroImages(); // load images from engine_check.actual_intro_images (from config)
+
+	return true;
+}
+
+void Engine::LoadIntroImages() {
+	for (const std::string& image_name : engine_check.actual_intro_images) {
+		std::string path = "resources/images/" + image_name + ".png";
+
+		SDL_Texture* tex = IMG_LoadTexture(renderer, path.c_str());
+		if (!tex) {
+			std::cout << "missing image " << image_name << std::endl;
+			exit(0);
+		}
+
+		intro_textures.push_back(tex);
+	}
+}
+
+void Engine::ShowIntroScreen() {
+	SDL_Event e;
+	bool waiting = true;
+
+	while (waiting) {
+		while (SDL_PollEvent(&e)) {
+			if (e.type == SDL_QUIT) {
+				exit(0);
+			}
+			else if (e.type == SDL_KEYDOWN) {
+				if (e.key.keysym.scancode == SDL_SCANCODE_SPACE ||
+					e.key.keysym.scancode == SDL_SCANCODE_RETURN) {
+					waiting = false;
+				}
+			}
+			else if (e.type == SDL_MOUSEBUTTONDOWN) {
+				if (e.button.button == SDL_BUTTON_LEFT) {
+					waiting = false;
+				}
+			}
+		}
+
+		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+		SDL_RenderClear(renderer);
+
+		if (current_intro < intro_textures.size()) {
+			SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
+		}
+
+		SDL_RenderPresent(renderer);
+		SDL_Delay(16); //60fps
+	}
+
+	current_intro++;
+}
+
+void Engine::Run() {
+	// display all intro images first
+	while (current_intro < intro_textures.size()) {
+		ShowIntroScreen();
+	}
+
+	//normal game
+	GameLoop();
+}
+
+void Engine::Shutdown() {
+	for (SDL_Texture* tex : intro_textures) {
+		SDL_DestroyTexture(tex);
+	}
+	intro_textures.clear();
+
+	if (renderer) SDL_DestroyRenderer(renderer);
+	if (window) SDL_DestroyWindow(window);
+
+	IMG_Quit();
+	SDL_Quit();
+}
 
 void Engine::GameLoop()
 {

@@ -28,6 +28,7 @@ public:
 	Uint8 clear_r = 255;
 	Uint8 clear_g = 255;
 	Uint8 clear_b = 255;
+	std::vector<std::string> actual_intro_images;
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 	{
@@ -87,6 +88,15 @@ public:
 		}
 
 		actual_game_title = gameDoc.HasMember("game_title") ? gameDoc["game_title"].GetString() : "";
+
+		if (gameDoc.HasMember("intro_image") && gameDoc["intro_image"].IsArray()) {
+			const rapidjson::Value& introImages = gameDoc["intro_image"];
+			for (rapidjson::SizeType i = 0; i < introImages.Size(); i++) {
+				if (introImages[i].IsString()) {
+					actual_intro_images.push_back(introImages[i].GetString());
+				}
+			}
+		}
 	}
 
 	void loadRenderConfig() {

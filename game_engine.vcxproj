@@ -139,6 +139,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp" />
+    <ClCompile Include="ImageDB.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="SceneDB.cpp" />
@@ -149,6 +150,7 @@
     <ClInclude Include="Engine.h" />
     <ClInclude Include="EngineUtils.h" />
     <ClInclude Include="Helper.h" />
+    <ClInclude Include="ImageDB.h" />
     <ClInclude Include="MapHeader.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="SceneDB.h" />

@@ -7,6 +7,7 @@
 #include "EngineUtils.h"
 #include "SceneDB.h"
 #include "TemplateDB.h"
+#include "SDL_image/SDL_image.h"
 
 class Engine
 {
@@ -16,6 +17,13 @@ public:
 		scene_check(&template_check)
 	{
 	}
+
+	//sdl integration -- change input, update, render to use this later
+	bool Init();
+	void Run();
+	void Shutdown();
+
+
 	void GameLoop();
 	void Input();
 	void Update();
@@ -24,6 +32,16 @@ public:
 	bool InCameraBounds(int y, int x) const;
 
 private:
+	//sdl integration -- might need to adapt later 
+	SDL_Window* window = nullptr;
+	SDL_Renderer* renderer = nullptr;
+	std::vector<SDL_Texture*> intro_textures; // cache for intro images
+	size_t current_intro = 0;
+
+	void LoadIntroImages(); // helper to load intro images
+	void ShowIntroScreen();
+
+	//from hw4
 	bool running = true;
 	bool invalid = false;
 	std::string user_input = "";
