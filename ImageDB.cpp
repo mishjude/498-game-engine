@@ -17,13 +17,13 @@ SDL_Texture* ImageDB::LoadTexture(SDL_Renderer* renderer, const std::string& ima
     std::string path = "resources/images/" + image_name;
 
     if (!std::filesystem::exists(path)) {
-        std::cerr << "Missing image " << image_name << std::endl;
+        std::cout << "Missing image " << image_name << std::endl;
         exit(0);
     }
 
     SDL_Texture* texture = IMG_LoadTexture(renderer, path.c_str());
     if (!texture) {
-        std::cerr << "Failed to load texture " << image_name << ": " << IMG_GetError() << std::endl;
+        std::cout << "Failed to load texture " << image_name << ": " << IMG_GetError() << std::endl;
         exit(0);
     }
 
