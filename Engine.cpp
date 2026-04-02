@@ -20,7 +20,7 @@ bool Engine::Init() {
 	}
 
 	window = Helper::SDL_CreateWindow(engine_check.actual_game_title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-		800, 600, SDL_WINDOW_SHOWN);
+		engine_check.actual_cam_width, engine_check.actual_cam_height, SDL_WINDOW_SHOWN);
 	if (!window) {
 		std::cout << "SDL_CreateWindow Error: " << SDL_GetError() << std::endl;
 		return false;
@@ -43,7 +43,7 @@ void Engine::LoadIntroImages() {
 
 		SDL_Texture* tex = IMG_LoadTexture(renderer, path.c_str());
 		if (!tex) {
-			std::cout << "missing image " << image_name << std::endl;
+			std::cout << "error: missing image " << image_name << std::endl;
 			exit(0);
 		}
 
@@ -92,8 +92,8 @@ void Engine::Run() {
 		ShowIntroScreen();
 	}
 
-	//normal game
-	GameLoop();
+	//normal game -- call later?
+	//GameLoop();
 }
 
 void Engine::Shutdown() {
