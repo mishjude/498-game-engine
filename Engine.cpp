@@ -19,14 +19,14 @@ bool Engine::Init() {
 		return false;
 	}
 
-	window = SDL_CreateWindow(engine_check.actual_game_title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+	window = Helper::SDL_CreateWindow(engine_check.actual_game_title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
 		800, 600, SDL_WINDOW_SHOWN);
 	if (!window) {
 		std::cout << "SDL_CreateWindow Error: " << SDL_GetError() << std::endl;
 		return false;
 	}
 
-	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+	renderer = Helper::SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 	if (!renderer) {
 		std::cout << "SDL_CreateRenderer Error: " << SDL_GetError() << std::endl;
 		return false;
@@ -56,7 +56,7 @@ void Engine::ShowIntroScreen() {
 	bool waiting = true;
 
 	while (waiting) {
-		while (SDL_PollEvent(&e)) {
+		while (Helper::SDL_PollEvent(&e)) {
 			if (e.type == SDL_QUIT) {
 				exit(0);
 			}
@@ -77,11 +77,10 @@ void Engine::ShowIntroScreen() {
 		SDL_RenderClear(renderer);
 
 		if (current_intro < intro_textures.size()) {
-			SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
+			Helper::SDL_RenderCopy(renderer, intro_textures[current_intro], nullptr, nullptr);
 		}
 
-		SDL_RenderPresent(renderer);
-		SDL_Delay(16); //60fps
+		Helper::SDL_RenderPresent(renderer);
 	}
 
 	current_intro++;

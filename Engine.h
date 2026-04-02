@@ -8,6 +8,7 @@
 #include "SceneDB.h"
 #include "TemplateDB.h"
 #include "SDL_image/SDL_image.h"
+#include "Helper.h"
 
 class Engine
 {
