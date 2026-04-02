@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		B018EAAD2D5370D0001DAEB9 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B018E7AA2D536BE7001DAEB9 /* main.cpp */; };
 		B018EAAE2D5370D0001DAEB9 /* Engine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B018E7A92D536BCC001DAEB9 /* Engine.cpp */; };
+		B085BD4F2F7E04BA0054A773 /* SceneDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B085BD4C2F7E04BA0054A773 /* SceneDB.cpp */; };
+		B085BD502F7E04BA0054A773 /* TemplateDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B085BD4E2F7E04BA0054A773 /* TemplateDB.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -775,6 +777,11 @@
 		B018EAA92D536D2D001DAEB9 /* copying.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = copying.txt; sourceTree = "<group>"; };
 		B018EAAA2D536D2D001DAEB9 /* manual.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = manual.md; sourceTree = "<group>"; };
 		B018EAAB2D536D2D001DAEB9 /* readme.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = readme.md; sourceTree = "<group>"; };
+		B085BD4A2F7E04BA0054A773 /* EngineUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EngineUtils.h; sourceTree = "<group>"; };
+		B085BD4B2F7E04BA0054A773 /* SceneDB.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDB.h; sourceTree = "<group>"; };
+		B085BD4C2F7E04BA0054A773 /* SceneDB.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SceneDB.cpp; sourceTree = "<group>"; };
+		B085BD4D2F7E04BA0054A773 /* TemplateDB.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TemplateDB.h; sourceTree = "<group>"; };
+		B085BD4E2F7E04BA0054A773 /* TemplateDB.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TemplateDB.cpp; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -791,6 +798,11 @@
 		B018E7962D5368E9001DAEB9 = {
 			isa = PBXGroup;
 			children = (
+				B085BD4A2F7E04BA0054A773 /* EngineUtils.h */,
+				B085BD4B2F7E04BA0054A773 /* SceneDB.h */,
+				B085BD4C2F7E04BA0054A773 /* SceneDB.cpp */,
+				B085BD4D2F7E04BA0054A773 /* TemplateDB.h */,
+				B085BD4E2F7E04BA0054A773 /* TemplateDB.cpp */,
 				B018EAAC2D536D2D001DAEB9 /* glm */,
 				B018E7AB2D536C07001DAEB9 /* Engine.h */,
 				B018E7AC2D536C07001DAEB9 /* MapHeader.h */,
@@ -1790,6 +1802,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				B018EAAD2D5370D0001DAEB9 /* main.cpp in Sources */,
+				B085BD4F2F7E04BA0054A773 /* SceneDB.cpp in Sources */,
+				B085BD502F7E04BA0054A773 /* TemplateDB.cpp in Sources */,
 				B018EAAE2D5370D0001DAEB9 /* Engine.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1918,7 +1932,10 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9CTL5LS3T7;
 				ENABLE_HARDENED_RUNTIME = YES;
-				HEADER_SEARCH_PATHS = "\"$(PROJECT_DIR)/glm/glm\"";
+				HEADER_SEARCH_PATHS = (
+					"\"$(PROJECT_DIR)/glm/glm\"",
+					"\"$(PROJECT_DIR)/rapidjson-1.1.0/include\"",
+				);
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -1930,7 +1947,10 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9CTL5LS3T7;
 				ENABLE_HARDENED_RUNTIME = YES;
-				HEADER_SEARCH_PATHS = "\"$(PROJECT_DIR)/glm/glm\"";
+				HEADER_SEARCH_PATHS = (
+					"\"$(PROJECT_DIR)/glm/glm\"",
+					"\"$(PROJECT_DIR)/rapidjson-1.1.0/include\"",
+				);
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
