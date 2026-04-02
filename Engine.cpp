@@ -43,7 +43,7 @@ void Engine::LoadIntroImages() {
 
 		SDL_Texture* tex = IMG_LoadTexture(renderer, path.c_str());
 		if (!tex) {
-			std::cout << "error: missing image " << image_name << std::endl;
+			std::cout << "error: missing image " << image_name;
 			exit(0);
 		}
 
@@ -58,6 +58,7 @@ void Engine::ShowIntroScreen() {
 	while (waiting) {
 		while (Helper::SDL_PollEvent(&e)) {
 			if (e.type == SDL_QUIT) {
+				Helper::SDL_RenderPresent(renderer);
 				exit(0);
 			}
 			else if (e.type == SDL_KEYDOWN) {
@@ -97,8 +98,7 @@ void Engine::Run() {
 	running = true;
 
 	if (intro_textures.empty() && running) {
-		bool frame_done = false;
-		while (running && !frame_done) {
+		while (running) {
 			while (Helper::SDL_PollEvent(&e)) {
 				if (e.type == SDL_QUIT) running = false;
 			}
