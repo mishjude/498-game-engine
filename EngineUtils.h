@@ -42,6 +42,7 @@ public:
 	std::string game_lose_audio = "";
 	std::string game_win_audio = "";
 	glm::vec2 cam_offset = glm::vec2(0,0);
+	float zoom_factor = 1.0f;
 
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
@@ -178,7 +179,12 @@ public:
 		if (renderDoc.HasMember("cam_offset_y") && renderDoc["cam_offset_y"].IsNumber()) {
 			cam_offset.y = renderDoc["cam_offset_y"].GetFloat();
 		}
+
+		if (renderDoc.HasMember("zoom_factor") && renderDoc["zoom_factor"].IsNumber()) {
+			zoom_factor = renderDoc["zoom_factor"].GetFloat();
+		}))
 	}
+
 	static std::string obtain_word_after_phrase(const std::string& input, const std::string& phrase) {
 		size_t pos = input.find(phrase);
 		if (pos == std::string::npos) {
