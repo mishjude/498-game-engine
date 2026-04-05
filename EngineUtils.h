@@ -182,7 +182,7 @@ public:
 
 		if (renderDoc.HasMember("zoom_factor") && renderDoc["zoom_factor"].IsNumber()) {
 			zoom_factor = renderDoc["zoom_factor"].GetFloat();
-		}))
+		}
 	}
 
 	static std::string obtain_word_after_phrase(const std::string& input, const std::string& phrase) {
