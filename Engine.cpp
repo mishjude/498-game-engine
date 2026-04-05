@@ -182,8 +182,21 @@ void Engine::Run() {
 			}
 			// Normal clear screen loop (Test 0 behavior)
 			while (Helper::SDL_PollEvent(&e)) {
-				if (e.type == SDL_QUIT) running = false;
-			}
+				if (e.type == SDL_QUIT) {
+					running = false;
+				}
+				else if (e.type == SDL_KEYDOWN) {
+					bool intro_images_done = (current_intro >= intro_textures.size());
+					bool intro_text_done = (engine_check.actual_intro_text.empty() ||
+						current_intro_text >= engine_check.actual_intro_text.size());
+
+					if (!intro_images_done || !intro_text_done) {
+						continue;
+					}
+
+					Input(e.key.keysym.scancode);
+				}
+			} 
 
 			SDL_SetRenderDrawColor(renderer,
 				engine_check.clear_r,
@@ -192,10 +205,13 @@ void Engine::Run() {
 				255);
 			SDL_RenderClear(renderer);
 
-			Update();
+			//Update();
 
-			camera_pixel_offset.x = player_position.x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
-			camera_pixel_offset.y = player_position.y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
+			float cam_x = player_position.x + engine_check.cam_offset.x;
+			float cam_y = player_position.y + engine_check.cam_offset.y;
+
+			camera_pixel_offset.x = cam_x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
+			camera_pixel_offset.y = cam_y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
 
 			RenderActors();
 			RenderHUD();
@@ -346,9 +362,35 @@ void Engine::GameLoop()
 	}*/
 }
 
-void Engine::Input()
+void Engine::Input(SDL_Scancode key)
 {
-	std::cin >> user_input;
+	Modded_Actor* player = nullptr;
+
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		if (actor.actor_name == "player") {
+			player = &actor;
+			break;
+		}
+	}
+
+	if (!player) return;
+
+	glm::ivec2 dir(0, 0);
+
+	switch (key) {
+	case SDL_SCANCODE_UP:    dir = { 0, -1 }; break;
+	case SDL_SCANCODE_DOWN:  dir = { 0, 1 };  break;
+	case SDL_SCANCODE_LEFT:  dir = { -1, 0 }; break;
+	case SDL_SCANCODE_RIGHT: dir = { 1, 0 };  break;
+	default: return;
+	}
+
+	glm::ivec2 new_pos = player->transform_position + dir;
+
+	if (Is_Valid_Move(new_pos)) {
+		player->transform_position = new_pos;
+		player_position = new_pos;
+	}
 }
 
 void Engine::Update()
@@ -489,6 +531,22 @@ bool Engine::InCameraBounds(int y, int x) const {
 
 void Engine::RenderActors()
 {
+	std::sort(scene_check.sorted_actors_by_id.begin(),
+		scene_check.sorted_actors_by_id.end(),
+		[](Modded_Actor* a, Modded_Actor* b)
+		{
+			int a_val = a->render_order.has_value()
+				? static_cast<float>(a->render_order.value())
+				: static_cast<float>(a->transform_position.y);
+
+			int b_val = b->render_order.has_value()
+				? static_cast<float>(b->render_order.value())
+				: static_cast<float>(b->transform_position.y);
+
+			if (a_val != b_val)
+				return a_val < b_val;
+			return a->id < b->id;
+		});
 	for (Modded_Actor* actor : scene_check.sorted_actors_by_id)
 	{
 		if (actor->view_image.empty()) continue;

@@ -137,6 +137,11 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
 				actor.has_view_pivot_offset_y = true;
                 actor.view_pivot_offset.y = actorData["view_pivot_offset_y"].GetFloat();
 			}
+
+            if (actorData.HasMember("render_order") && actorData["render_order"].IsInt()) {
+                actor.render_order = actorData["render_order"].GetInt();
+			}
+
             actors.emplace_back(actor);
         }
     }

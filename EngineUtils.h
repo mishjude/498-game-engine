@@ -37,6 +37,8 @@ public:
 	std::string title_music = "";
 	std::string gameplay_audio;
 	std::string hp_image = "";
+	glm::ivec2 cam_offset = glm::ivec2(0,0);
+
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 	{
@@ -148,6 +150,14 @@ public:
 		clear_r = renderDoc.HasMember("clear_color_r") ? renderDoc["clear_color_r"].GetInt() : 255;
 		clear_g = renderDoc.HasMember("clear_color_g") ? renderDoc["clear_color_g"].GetInt() : 255;
 		clear_b = renderDoc.HasMember("clear_color_b") ? renderDoc["clear_color_b"].GetInt() : 255;
+
+		if (renderDoc.HasMember("cam_offset_x") && renderDoc["cam_offset_x"].IsNumber()) {
+			cam_offset.x = renderDoc["cam_offset_x"].GetInt();
+		}
+
+		if (renderDoc.HasMember("cam_offset_y") && renderDoc["cam_offset_y"].IsNumber()) {
+			cam_offset.y = renderDoc["cam_offset_y"].GetInt();
+		}
 	}
 	static std::string obtain_word_after_phrase(const std::string& input, const std::string& phrase) {
 		size_t pos = input.find(phrase);

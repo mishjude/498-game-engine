@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <cstdlib>
 #include <vector>
+#include <optional>
 
 #include "rapidjson/filereadstream.h"
 #include "rapidjson/document.h"
@@ -38,6 +39,7 @@ struct Modded_Actor {
     bool has_view_pivot_offset_y = false;
     int health = 3; //placeholder??? where to find health info....
 	int score = 0; //placeholder???
+    std::optional<int> render_order;
 };
 
 
