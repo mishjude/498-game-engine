@@ -398,6 +398,23 @@ void Engine::Input(SDL_Scancode key)
 void Engine::Update()
 {
 	active_dialogue.clear();
+	uint64_t current_frame = Helper::GetFrameNumber();
+	bool update_npcs = (current_frame > 0) && (current_frame % 60 == 0);
+
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		if (update_npcs) {
+			glm::ivec2 new_position = actor.transform_position + actor.velocity;
+
+			if (new_position != actor.transform_position) {
+				if (Is_Valid_Move(new_position)) {
+					actor.transform_position = new_position;
+				}
+				else {
+					actor.velocity = -actor.velocity; // bounce back
+				}
+			}
+		}
+	}
 
 	struct ActorInteraction {
 		const Modded_Actor* actor;
@@ -443,7 +460,7 @@ void Engine::Update()
 
 	// ---- cooldown system ----
 	static int last_damage_frame = -1000;
-	int current_frame = Helper::GetFrameNumber();
+	current_frame = Helper::GetFrameNumber();
 
 	bool next_scene = false;
 	std::string scene_to_load;
