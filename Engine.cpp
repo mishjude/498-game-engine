@@ -398,8 +398,8 @@ void Engine::Input(SDL_Scancode key)
 void Engine::Update()
 {
 	active_dialogue.clear();
-	uint64_t current_frame = Helper::GetFrameNumber();
-	bool update_npcs = (current_frame > 0) && (current_frame % 60 == 0);
+	uint64_t actor_frame = Helper::GetFrameNumber();
+	bool update_npcs = (actor_frame > 0) && (actor_frame % 60 == 0);
 
 	for (Modded_Actor& actor : scene_check.actual_actors) {
 		if (update_npcs) {
@@ -460,7 +460,7 @@ void Engine::Update()
 
 	// ---- cooldown system ----
 	static int last_damage_frame = -1000;
-	current_frame = Helper::GetFrameNumber();
+	int current_frame = Helper::GetFrameNumber();
 
 	bool next_scene = false;
 	std::string scene_to_load;
@@ -750,7 +750,7 @@ void Engine::RenderHUD()
 	}
 
 	// ---- Draw Score ----
-	std::string score_text = "score : " + player_score;
+	std::string score_text = "score : " + std::to_string(player_score);
 
 	TextDB::DrawText(score_text, 5, 5);
 	TextDB::RenderAll();
