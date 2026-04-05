@@ -2068,6 +2068,13 @@
 					"\"$(PROJECT_DIR)/SDL_mixer\"",
 					"\"$(PROJECT_DIR)/SDL_ttf\"",
 				);
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path",
+					"@executable_path/SDL2/lib",
+					"@executable_path/SDL_image/lib",
+					"@executable_path/SDL_mixer/lib",
+					"@executable_path/SDL_ttf/lib",
+				);
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -2097,6 +2104,13 @@
 					"\"$(PROJECT_DIR)/SDL_image\"",
 					"\"$(PROJECT_DIR)/SDL_mixer\"",
 					"\"$(PROJECT_DIR)/SDL_ttf\"",
+				);
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path",
+					"@executable_path/SDL2/lib",
+					"@executable_path/SDL_image/lib",
+					"@executable_path/SDL_mixer/lib",
+					"@executable_path/SDL_ttf/lib",
 				);
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
