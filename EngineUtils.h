@@ -141,12 +141,12 @@ public:
 			game_win_image = gameDoc["game_over_good_image"].GetString();
 		} 
 
-		if (gameDoc.HasMember("game_lose_audio") && gameDoc["game_lose_audio"].IsString()) {
-			game_lose_audio = gameDoc["game_lose_audio"].GetString();
+		if (gameDoc.HasMember("game_over_bad_audio") && gameDoc["game_over_bad_audio"].IsString()) {
+			game_lose_audio = gameDoc["game_over_bad_audio"].GetString();
 		}
 
-		if (gameDoc.HasMember("game_win_audio") && gameDoc["game_win_audio"].IsString()) {
-			game_win_audio = gameDoc["game_win_audio"].GetString();
+		if (gameDoc.HasMember("game_over_good_audio") && gameDoc["game_over_good_audio"].IsString()) {
+			game_win_audio = gameDoc["game_over_good_audio"].GetString();
 		}
 
 	}
