@@ -133,18 +133,16 @@ public:
 			hp_image = gameDoc["hp_image"].GetString();
 		}
 
-		if (gameDoc.HasMember("game_lose_image") && gameDoc["game_lose_image"].IsString()) {
-			game_lose_image = gameDoc["game_lose_image"].GetString();
-		}
-		else {
-			std::cout << "warning: game_lose_image not specified in game.config";
-			exit(0);
+		if (gameDoc.HasMember("game_over_bad_image") && gameDoc["game_over_bad_image"].IsString()) {
+			game_lose_image = gameDoc["game_over_bad_image"].GetString();
 		}
 
-		if (gameDoc.HasMember("game_win_image") && gameDoc["game_win_image"].IsString()) {
-			game_win_image = gameDoc["game_win_image"].GetString();
-		} else {
-			std::cout << "warning: game_win_image not specified in game.config";
+		if (gameDoc.HasMember("game_over_good_image") && gameDoc["game_over_good_image"].IsString()) {
+			game_win_image = gameDoc["game_over_good_image"].GetString();
+		} 
+		 
+		if (game_lose_image.empty() && game_win_image.empty()) {
+			std::cout << "error: at least one of game_lose_image or game_win_image must be specified";
 			exit(0);
 		}
 

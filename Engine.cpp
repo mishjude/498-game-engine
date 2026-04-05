@@ -213,6 +213,15 @@ void Engine::Run() {
 			camera_pixel_offset.x = cam_x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
 			camera_pixel_offset.y = cam_y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
 
+			if (game_over) {
+				SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
+				if (game_over_texture) {
+					Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
+				}
+				TextDB::RenderAll();
+				Helper::SDL_RenderPresent(renderer);
+				continue;
+			}
 			RenderActors();
 			RenderHUD();
 			RenderDialogue();
@@ -405,14 +414,14 @@ void Engine::Update()
 		game_over = true;
 
 		// Choose bad ending assets if they exist
-		if (engine_check.game_lose_image == "") {
+		if (engine_check.game_lose_image != "") {
 			game_over_image_path = engine_check.game_lose_image;
 		}
 
-		if (!game_over_bad_audio.empty()) {
-			game_over_audio = game_over_bad_audio;
-			AudioHelper::Mix_HaltChannel(0);                       // stop bgm
-			AudioHelper::Mix_PlayChannel(0, game_over_audio.c_str(), 0); // play bad ending audio
+		if (engine_check.game_lose_audio != "") {
+			game_over_audio_path = engine_check.game_lose_audio;
+			AudioHelper::Mix_HaltChannel(0);// stop bgm
+			AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio); // play bad ending audio
 		}
 
 		return; // skip the rest of Update/Render for this frame
@@ -422,14 +431,14 @@ void Engine::Update()
 	if (!game_over && triggered_you_win_command) {
 		game_over = true;
 
-		if (!game_over_good_image.empty()) {
-			game_over_image = game_over_good_image;
+		if (engine_check.game_win_image != "") {
+			game_over_image_path = engine_check.game_win_image;
 		}
 
-		if (!game_over_good_audio.empty()) {
-			game_over_audio = game_over_good_audio;
+		if (engine_check.game_win_audio != "") {
+			game_over_audio_path = engine_check.game_win_audio;
 			AudioHelper::Mix_HaltChannel(0);                       // stop bgm
-			AudioHelper::Mix_PlayChannel(0, game_over_audio.c_str(), 0); // play good ending audio
+			AudioDB::LoadAndPlayBGM(engine_check.game_win_audio);
 		}
 
 		return; // skip the rest of Update/Render for this frame
