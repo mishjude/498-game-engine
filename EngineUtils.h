@@ -140,11 +140,6 @@ public:
 		if (gameDoc.HasMember("game_over_good_image") && gameDoc["game_over_good_image"].IsString()) {
 			game_win_image = gameDoc["game_over_good_image"].GetString();
 		} 
-		 
-		if (game_lose_image.empty() && game_win_image.empty()) {
-			std::cout << "error: at least one of game_lose_image or game_win_image must be specified";
-			exit(0);
-		}
 
 		if (gameDoc.HasMember("game_lose_audio") && gameDoc["game_lose_audio"].IsString()) {
 			game_lose_audio = gameDoc["game_lose_audio"].GetString();
