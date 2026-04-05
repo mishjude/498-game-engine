@@ -8,6 +8,7 @@
 #include <iostream>
 #include <filesystem>
 #include <cstdlib>
+#include <vector>
 
 #include "glm.hpp"
 #include "rapidjson/filereadstream.h"
