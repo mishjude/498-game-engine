@@ -484,6 +484,9 @@ void Engine::RenderActors()
 		float pivot_x = actor->view_pivot_offset.x >= 0 ? actor->view_pivot_offset.x : tex_w * 0.5f;
 		float pivot_y = actor->view_pivot_offset.y >= 0 ? actor->view_pivot_offset.y : tex_h * 0.5f;
 
+		float scaled_pivot_x = pivot_x * glm::abs(actor->transform_scale.x);
+		float scaled_pivot_y = pivot_y * glm::abs(actor->transform_scale.y);
+
 		// Compute screen position (pixels)
 		float screen_x = actor->transform_position.x * CELL_SIZE - camera_pixel_offset.x;
 		float screen_y = actor->transform_position.y * CELL_SIZE - camera_pixel_offset.y;
