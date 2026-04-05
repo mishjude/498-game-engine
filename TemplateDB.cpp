@@ -40,9 +40,9 @@ void TemplateDB::LoadTemplates() {
                 actor->view_image = doc["view_image"].GetString();
             }
 
-            if (doc.HasMember("transform_position_x") && doc["transform_position_x"].IsNumber() &&
-                doc.HasMember("transform_position_y") && doc["transform_position_y"].IsNumber()) {
-                actor->transform_scale = glm::ivec2(doc["transform_position_x"].GetFloat(), doc["transform_position_y"].GetFloat());
+            if (doc.HasMember("transform_scale_x") && doc["transform_scale_x"].IsNumber() &&
+                doc.HasMember("transform_scale_y") && doc["transform_scale_y"].IsNumber()) {
+                actor->transform_scale = glm::ivec2(doc["transform_scale_x"].GetFloat(), doc["transform_scale_y"].GetFloat());
             }
 
             if (doc.HasMember("transform_rotation_degrees") && doc["transform_rotation_degrees"].IsNumber()) {
