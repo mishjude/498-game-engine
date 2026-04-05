@@ -590,6 +590,15 @@ void Engine::Update()
 						AudioHelper::Mix_HaltChannel(0);// stop bgm
 						AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio); // play bad ending audio
 					}
+					SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
+					if (game_over_texture) {
+						Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
+					}
+					else {
+						exit(0);
+					}
+					TextDB::RenderAll();
+					Helper::SDL_RenderPresent(renderer);
 
 					return; // skip the rest of Update/Render for this frame
 				}
