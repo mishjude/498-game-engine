@@ -401,59 +401,6 @@ void Engine::Update()
 {
 	bool triggered_game_over_command = false;
 	bool triggered_you_win_command = false;
-
-	// If the player health drops to 0 or "you lose" command occurs
-	if (!game_over && (player_health <= 0 || triggered_game_over_command)) {
-		game_over = true;
-
-		// Choose bad ending assets if they exist
-		if (engine_check.game_lose_image != "") {
-			game_over_image_path = engine_check.game_lose_image;
-		}
-
-		if (engine_check.game_lose_audio != "") {
-			game_over_audio_path = engine_check.game_lose_audio;
-			AudioHelper::Mix_HaltChannel(0);// stop bgm
-			AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio); // play bad ending audio
-		}
-		SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
-		if (game_over_texture) {
-			Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
-		}
-		else {
-			exit(0);
-		}
-		TextDB::RenderAll();
-		Helper::SDL_RenderPresent(renderer);
-
-		return; // skip the rest of Update/Render for this frame
-	}
-
-	// If player triggers win command
-	if (!game_over && triggered_you_win_command) {
-		game_over = true;
-
-		if (engine_check.game_win_image != "") {
-			game_over_image_path = engine_check.game_win_image;
-		}
-
-		if (engine_check.game_win_audio != "") {
-			game_over_audio_path = engine_check.game_win_audio;
-			AudioHelper::Mix_HaltChannel(0);                       // stop bgm
-			AudioDB::LoadAndPlayBGM(engine_check.game_win_audio);
-		}
-		SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
-		if (game_over_texture) {
-			Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
-		}
-		else {
-			exit(0);
-		}
-		TextDB::RenderAll();
-		Helper::SDL_RenderPresent(renderer);
-
-		return; // skip the rest of Update/Render for this frame
-	}
 	active_dialogue.clear();
 	uint64_t actor_frame = Helper::GetFrameNumber();
 	bool update_npcs = (actor_frame > 0) && (actor_frame % 60 == 0);
@@ -593,7 +540,7 @@ void Engine::Update()
 				if (engine_check.game_win_audio != "") {
 					game_over_audio_path = engine_check.game_win_audio;
 					AudioHelper::Mix_HaltChannel(0);                       // stop bgm
-					AudioDB::LoadAndPlayBGM(engine_check.game_win_audio);
+					AudioDB::LoadAndPlayClip(engine_check.game_win_audio);
 				}
 
 				
