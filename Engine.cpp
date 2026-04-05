@@ -205,7 +205,7 @@ void Engine::Run() {
 				255);
 			SDL_RenderClear(renderer);
 
-			//Update();
+			Update();
 
 			float cam_x = player_position.x + engine_check.cam_offset.x;
 			float cam_y = player_position.y + engine_check.cam_offset.y;
@@ -215,6 +215,8 @@ void Engine::Run() {
 
 			RenderActors();
 			RenderHUD();
+			RenderDialogue();
+			TextDB::RenderAll();
 
 			Helper::SDL_RenderPresent(renderer);
 		}
@@ -395,111 +397,218 @@ void Engine::Input(SDL_Scancode key)
 
 void Engine::Update()
 {
-	int tiles_wide = engine_check.actual_cam_width / 100;
-	int tiles_high = engine_check.actual_cam_height / 100;
+	active_dialogue.clear();
 
-	// Camera position in tiles (centered on player)
-	glm::ivec2 cam_pos = glm::ivec2(
-		player_position.x - tiles_wide / 2,
-		player_position.y - tiles_high / 2
-	);
+	struct ActorInteraction {
+		const Modded_Actor* actor;
+		InteractionType type;
+	};
 
-	////NPC movement	
-	for (Modded_Actor& actor : scene_check.actual_actors) {
-		if (actor.id == scene_check.player_id)
-			continue;
+	std::vector<ActorInteraction> interactions;
 
-		glm::ivec2 new_position = actor.transform_position + actor.velocity;
-
-		if (new_position != actor.transform_position) {
-			if (Is_Valid_Move(new_position)) {
-				actor.transform_position = new_position;
-			}
-			else {
-				actor.velocity = -actor.velocity;
-			}
-		}
-	}
-
-	glm::ivec2 new_player_position = player_position;
-
-	if (user_input == "quit") {
-		if (engine_check.actual_game_over_bad_message != "") {
-			std::cout << engine_check.actual_game_over_bad_message;
-		}
-		running = false;
-	}
-	else if (user_input == "n") {
-		//width
-		int wall_x = engine_check.actual_cam_width / 2;
-		//height
-		int wall_y = engine_check.actual_cam_height / 2 - 1;
-
-		//NOTE!! hardcoded map is coded to be [height][width], so y then x
-		//current map is the same -> use current map instead to account for actors
-
-		if (InCameraBounds(wall_y, wall_x)) {
-			new_player_position += glm::ivec2(0, -1);
-		}
-	}
-	else if (user_input == "e") {
-		//width
-		int wall_x = engine_check.actual_cam_width / 2 + 1;
-		//height
-		int wall_y = engine_check.actual_cam_height / 2;
-
-		if (InCameraBounds(wall_y, wall_x)) {
-			new_player_position += glm::ivec2(1, 0);
-		}	
-	}
-	else if (user_input == "s") {
-		//width
-		int wall_x = engine_check.actual_cam_width / 2;
-		//height
-		int wall_y = engine_check.actual_cam_height / 2 + 1;
-
-		if (InCameraBounds(wall_y, wall_x)) {
-			new_player_position += glm::ivec2(0, 1);
-		}	
-	}
-	else if (user_input == "w") {
-		//width
-		int wall_x = engine_check.actual_cam_width / 2 - 1;
-		//height
-		int wall_y = engine_check.actual_cam_height / 2;
-
-		if (InCameraBounds(wall_y, wall_x)) {
-			new_player_position += glm::ivec2(-1, 0);
-		}
-	}
-
-	if (Is_Valid_Move(new_player_position)) {
-		player_position = new_player_position;
-	}
-	
-	contact_actors.clear();
-
-	/*for (const Modded_Actor& actor : scene_check.actual_actors) {
-		if (actor.id == scene_check.player_id)
-			continue;
-
-		if (actor.position == player_position) {
-			contact_actors.push_back(&actor);
-		}
-	}*/
-
+	// ---- SAME interaction detection as before ----
 	uint64_t key = Pack(player_position.x, player_position.y);
-
 	auto it = actors_by_position.find(key);
+
 	if (it != actors_by_position.end()) {
 		for (const Modded_Actor* actor : it->second) {
-			if (actor->id != scene_check.player_id) {
-				contact_actors.push_back(actor);
+			if (actor->actor_name != "player") {
+				interactions.push_back({ actor, InteractionType::Contact });
 			}
 		}
 	}
 
+	static const glm::ivec2 offsets[] = {
+		{-1,0},{1,0},{0,-1},{0,1},
+		{-1,-1},{1,-1},{-1,1},{1,1}
+	};
+
+	for (const auto& offset : offsets) {
+		glm::ivec2 pos = player_position + offset;
+		uint64_t key = Pack(pos.x, pos.y);
+
+		auto it = actors_by_position.find(key);
+		if (it != actors_by_position.end()) {
+			for (const Modded_Actor* actor : it->second) {
+				interactions.push_back({ actor, InteractionType::Nearby });
+			}
+		}
+	}
+
+	// sort by actor id (same as before)
+	std::sort(interactions.begin(), interactions.end(),
+		[](const ActorInteraction& a, const ActorInteraction& b) {
+			return a.actor->id < b.actor->id;
+		});
+
+	// ---- cooldown system ----
+	static int last_damage_frame = -1000;
+	int current_frame = Helper::GetFrameNumber();
+
+	bool next_scene = false;
+	std::string scene_to_load;
+
+	for (const ActorInteraction& interaction : interactions) {
+		const Modded_Actor* actor = interaction.actor;
+
+		std::string dialogue = (interaction.type == InteractionType::Nearby)
+			? actor->nearby_dialogue
+			: actor->contact_dialogue;
+
+		if (dialogue.empty()) continue;
+
+		// ---- proceed to (SPECIAL CASE) ----
+		if (dialogue.find("proceed to ") != std::string::npos) {
+			scene_to_load = EngineUtils::obtain_word_after_phrase(dialogue, "proceed to ");
+			next_scene = true;
+			break;
+		}
+
+		// ---- score up ----
+		if (dialogue.find("[score up]") != std::string::npos) {
+			bool found = false;
+			for (auto* a : alr_score_up) {
+				if (a == actor) found = true;
+			}
+			if (!found) {
+				player_score++;
+				alr_score_up.push_back(actor);
+			}
+		}
+
+		// ---- health down (WITH COOLDOWN) ----
+		if (dialogue.find("[health down]") != std::string::npos) {
+			if (current_frame >= last_damage_frame + 180) {
+				player_health--;
+				last_damage_frame = current_frame;
+			}
+		}
+
+		// ---- win/lose (ONLY if not in cooldown) ----
+		if (current_frame >= last_damage_frame + 180) {
+			if (dialogue.find("[you win]") != std::string::npos) {
+				// handle win
+			}
+			if (dialogue.find("[game over]") != std::string::npos) {
+				// handle loss
+			}
+		}
+		active_dialogue.push_back(dialogue);
+	}
+
+	if (next_scene) {
+		LoadScene(scene_to_load);  // reuse your existing logic
+		return; // ?? DISCARD FRAME (no rendering this frame)
+	}
 }
+
+//void Engine::Update()
+//{
+//	int tiles_wide = engine_check.actual_cam_width / 100;
+//	int tiles_high = engine_check.actual_cam_height / 100;
+//
+//	// Camera position in tiles (centered on player)
+//	glm::ivec2 cam_pos = glm::ivec2(
+//		player_position.x - tiles_wide / 2,
+//		player_position.y - tiles_high / 2
+//	);
+//
+//	////NPC movement	
+//	for (Modded_Actor& actor : scene_check.actual_actors) {
+//		if (actor.id == scene_check.player_id)
+//			continue;
+//
+//		glm::ivec2 new_position = actor.transform_position + actor.velocity;
+//
+//		if (new_position != actor.transform_position) {
+//			if (Is_Valid_Move(new_position)) {
+//				actor.transform_position = new_position;
+//			}
+//			else {
+//				actor.velocity = -actor.velocity;
+//			}
+//		}
+//	}
+//
+//	glm::ivec2 new_player_position = player_position;
+//
+//	if (user_input == "quit") {
+//		if (engine_check.actual_game_over_bad_message != "") {
+//			std::cout << engine_check.actual_game_over_bad_message;
+//		}
+//		running = false;
+//	}
+//	else if (user_input == "n") {
+//		//width
+//		int wall_x = engine_check.actual_cam_width / 2;
+//		//height
+//		int wall_y = engine_check.actual_cam_height / 2 - 1;
+//
+//		//NOTE!! hardcoded map is coded to be [height][width], so y then x
+//		//current map is the same -> use current map instead to account for actors
+//
+//		if (InCameraBounds(wall_y, wall_x)) {
+//			new_player_position += glm::ivec2(0, -1);
+//		}
+//	}
+//	else if (user_input == "e") {
+//		//width
+//		int wall_x = engine_check.actual_cam_width / 2 + 1;
+//		//height
+//		int wall_y = engine_check.actual_cam_height / 2;
+//
+//		if (InCameraBounds(wall_y, wall_x)) {
+//			new_player_position += glm::ivec2(1, 0);
+//		}	
+//	}
+//	else if (user_input == "s") {
+//		//width
+//		int wall_x = engine_check.actual_cam_width / 2;
+//		//height
+//		int wall_y = engine_check.actual_cam_height / 2 + 1;
+//
+//		if (InCameraBounds(wall_y, wall_x)) {
+//			new_player_position += glm::ivec2(0, 1);
+//		}	
+//	}
+//	else if (user_input == "w") {
+//		//width
+//		int wall_x = engine_check.actual_cam_width / 2 - 1;
+//		//height
+//		int wall_y = engine_check.actual_cam_height / 2;
+//
+//		if (InCameraBounds(wall_y, wall_x)) {
+//			new_player_position += glm::ivec2(-1, 0);
+//		}
+//	}
+//
+//	if (Is_Valid_Move(new_player_position)) {
+//		player_position = new_player_position;
+//	}
+//	
+//	contact_actors.clear();
+//
+//	/*for (const Modded_Actor& actor : scene_check.actual_actors) {
+//		if (actor.id == scene_check.player_id)
+//			continue;
+//
+//		if (actor.position == player_position) {
+//			contact_actors.push_back(&actor);
+//		}
+//	}*/
+//
+//	uint64_t key = Pack(player_position.x, player_position.y);
+//
+//	auto it = actors_by_position.find(key);
+//	if (it != actors_by_position.end()) {
+//		for (const Modded_Actor* actor : it->second) {
+//			if (actor->id != scene_check.player_id) {
+//				contact_actors.push_back(actor);
+//			}
+//		}
+//	}
+//
+//}
 
 //bool Engine::Is_Valid_Move(const glm::ivec2& new_position)
 //{
@@ -628,6 +737,52 @@ void Engine::RenderHUD()
 
 	TextDB::DrawText(score_text, 5, 5);
 	TextDB::RenderAll();
+}
+
+void Engine::RenderDialogue()
+{
+	int m = active_dialogue.size();
+	int height = engine_check.actual_cam_height;
+
+	for (int i = 0; i < m; i++) {
+		int y = height - 50 - (m - 1 - i) * 50;
+
+		TextDB::DrawText(
+			active_dialogue[i],
+			25,
+			y
+		);
+	}
+}
+
+void Engine::LoadScene(const std::string& scene_to_load)
+{
+	// ---- Clear old scene ----
+	scene_check.sorted_actors_by_id.clear();
+	scene_check.actual_actors.clear();
+	actors_by_position.clear();
+	active_dialogue.clear();
+
+	alr_score_up.clear();
+
+	// ---- Load new scene ----
+	std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
+	if (!scene_check.fileExists(scene_path)) {
+		std::cout << "error: scene " << scene_to_load << " is missing";
+		exit(0);
+	}
+
+	scene_check.loadScene(scene_to_load);
+
+	// ---- Rebuild actor structures ----
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		scene_check.sorted_actors_by_id.push_back(&actor);
+
+		actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)]
+			.push_back(&actor);
+	}
+	// ---- Update player position ----
+	player_position = scene_check.modded_player_position;
 }
 
 void Engine::Render()
