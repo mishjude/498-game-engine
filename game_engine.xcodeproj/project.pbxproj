@@ -2070,10 +2070,10 @@
 				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path",
-					"@executable_path/SDL2",
-					"@executable_path/SDL_image",
-					"@executable_path/SDL_mixer",
-					"@executable_path/SDL_ttf",
+					"@executable_path/SDL2/lib",
+					"@executable_path/SDL_image/lib",
+					"@executable_path/SDL_mixer/lib",
+					"@executable_path/SDL_ttf/lib",
 				);
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2107,10 +2107,10 @@
 				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path",
-					"@executable_path/SDL2",
-					"@executable_path/SDL_image",
-					"@executable_path/SDL_mixer",
-					"@executable_path/SDL_ttf",
+					"@executable_path/SDL2/lib",
+					"@executable_path/SDL_image/lib",
+					"@executable_path/SDL_mixer/lib",
+					"@executable_path/SDL_ttf/lib",
 				);
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
