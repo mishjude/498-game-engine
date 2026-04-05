@@ -514,48 +514,6 @@ void Engine::RenderActors()
 	}
 }
 
-//void Engine::RenderActor(const Modded_Actor* actor, SDL_Renderer* renderer, const glm::ivec2& cam_pos) {
-//
-//	if (!actor || actor->view_image.empty()) return;
-//
-//	SDL_Texture* texture = image_check.GetTexture(actor->view_image);
-//	if (!texture) return;
-//
-//	int tex_w = 0, tex_h = 0;
-//	SDL_QueryTexture(texture, nullptr, nullptr, &tex_w, &tex_h);
-//
-//	// Actor position relative to camera (100 pixels per in-game unit)
-//	float actor_x = (actor->transform_position.x - cam_pos.x) * 100.0f;
-//	float actor_y = (actor->transform_position.y - cam_pos.y) * 100.0f;
-//
-//	// Pivot
-//	SDL_FPoint pivot;
-//	pivot.x = actor->has_view_pivot_offset_x ? actor->view_pivot_offset.x : tex_w * 0.5f;
-//	pivot.y = actor->has_view_pivot_offset_y ? actor->view_pivot_offset.y : tex_h * 0.5f;
-//
-//	// Destination rectangle (apply scale)
-//	float scale_x = actor->transform_scale.x;
-//	float scale_y = actor->transform_scale.y;
-//
-//	SDL_FRect dest_rect;
-//	dest_rect.x = actor_x - pivot.x * std::abs(scale_x);
-//	dest_rect.y = actor_y - pivot.y * std::abs(scale_y);
-//	dest_rect.w = tex_w * std::abs(scale_x);
-//	dest_rect.h = tex_h * std::abs(scale_y);
-//
-//	// Flip if scale is negative
-//	SDL_RendererFlip flip = SDL_FLIP_NONE;
-//	if (scale_x < 0.0f) flip = (SDL_RendererFlip)(flip | SDL_FLIP_HORIZONTAL);
-//	if (scale_y < 0.0f) flip = (SDL_RendererFlip)(flip | SDL_FLIP_VERTICAL);
-//
-//	if (dest_rect.x + dest_rect.w < 0 || dest_rect.y + dest_rect.h < 0 ||
-//		dest_rect.x > engine_check.actual_cam_width * 100.0f ||
-//		dest_rect.y > engine_check.actual_cam_height * 100.0f) return;
-//
-//	// Render
-//	SDL_RenderCopyExF(renderer, texture, nullptr, &dest_rect, actor->transform_rotation_degrees, &pivot, flip);
-//}
-
 void Engine::Render()
 {
 
