@@ -26,13 +26,37 @@ void TemplateDB::LoadTemplates() {
             if (doc.HasMember("blocking")) actor->blocking = doc["blocking"].GetBool();
             if (doc.HasMember("nearby_dialogue")) actor->nearby_dialogue = doc["nearby_dialogue"].GetString();
             if (doc.HasMember("contact_dialogue")) actor->contact_dialogue = doc["contact_dialogue"].GetString();
-            if (doc.HasMember("x") && doc["x"].IsInt() && doc.HasMember("y") && doc["y"].IsInt()) {
-                actor->position.x = doc["x"].GetInt();
-                actor->position.y = doc["y"].GetInt();
+            if (doc.HasMember("transform_position_x") && doc["transform_position_x"].IsNumber() && 
+                doc.HasMember("transform_position_y") && doc["transform_position_y"].IsNumber()) {
+                actor->transform_position.x = doc["x"].GetFloat();
+                actor->transform_position.y = doc["y"].GetFloat();
             }
 
             if (doc.HasMember("vel_x") && doc["vel_x"].IsInt()) {
                 actor->velocity.x = doc["vel_x"].GetInt();
+            }
+
+            if (doc.HasMember("view_image") && doc["view_image"].IsString()) {
+                actor->view_image = doc["view_image"].GetString();
+            }
+
+            if (doc.HasMember("transform_position_x") && doc["transform_position_x"].IsNumber() &&
+                doc.HasMember("transform_position_y") && doc["transform_position_y"].IsNumber()) {
+                actor->transform_scale = glm::ivec2(doc["transform_position_x"].GetFloat(), doc["transform_position_y"].GetFloat());
+            }
+
+            if (doc.HasMember("transform_rotation_degrees") && doc["transform_rotation_degrees"].IsNumber()) {
+                actor->transform_rotation_degrees = doc["transform_rotation_degrees"].GetFloat();
+            }
+
+            if (doc.HasMember("view_pivot_offset_x") && doc["view_pivot_offset_x"].IsNumber()) {
+                actor->has_view_pivot_offset_x = true;
+                actor->view_pivot_offset.x = doc["view_pivot_offset_x"].GetFloat();
+            }
+
+            if (doc.HasMember("view_pivot_offset_y") && doc["view_pivot_offset_y"].IsNumber()) {
+                actor->has_view_pivot_offset_y = true;
+                actor->view_pivot_offset.y = doc["view_pivot_offset_y"].GetFloat();
             }
 
             if (doc.HasMember("vel_y") && doc["vel_y"].IsInt()) {

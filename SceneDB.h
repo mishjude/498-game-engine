@@ -22,12 +22,20 @@ struct Modded_Actor {
     int id = 0;
     std::string actor_name = "";
     char view = '?';
-    glm::ivec2 position = glm::ivec2(0,0);
+    glm::ivec2 transform_position = glm::ivec2(0,0);
     glm::ivec2 velocity = glm::ivec2(0,0);
     bool blocking = false;
     std::string nearby_dialogue = "";
     std::string contact_dialogue = "";
     std::string template_name = "";
+
+    //needed for rendering
+    std::string view_image = "";
+    glm::ivec2 transform_scale = glm::ivec2(1.0f, 1.0f);
+    float transform_rotation_degrees = 0.0f;
+    glm::ivec2 view_pivot_offset = glm::ivec2(-1, -1);
+    bool has_view_pivot_offset_x = false;
+    bool has_view_pivot_offset_y = false;
 };
 
 

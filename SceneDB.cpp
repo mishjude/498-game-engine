@@ -84,10 +84,11 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 actor.view = actorData["view"].GetString()[0];
             }
             //position and velocity check 
-            if (actorData.HasMember("x") && actorData["x"].IsInt() && actorData.HasMember("y") && actorData["y"].IsInt()) {
-                actor.position = glm::ivec2(actorData["x"].GetInt(), actorData["y"].GetInt());
+            if (actorData.HasMember("transform_position_x") && actorData["transform_position_x"].IsInt() && 
+                actorData.HasMember("transform_position_y") && actorData["transform_position_y"].IsInt()) {
+                actor.transform_position = glm::ivec2(actorData["transform_position_x"].GetInt(), actorData["transform_position_y"].GetInt());
                 if (actor.actor_name == "player") {
-                    modded_player_position = actor.position;
+                    modded_player_position = actor.transform_position;
                     player_id = actor.id;
                 }
             }
@@ -110,9 +111,36 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 actor.contact_dialogue = actorData["contact_dialogue"].GetString();
             }
 
+			//new sdl stuff for rendering
+            if (actorData.HasMember("view_image") && actorData["view_image"].IsString()) {
+                actor.view_image = actorData["view_image"].GetString();
+			}   
+
+            if (actorData.HasMember("transform_scale_x") && actorData["transform_scale_x"].IsNumber()) {
+				actor.transform_scale.x = actorData["transform_scale_x"].GetFloat();
+            }
+
+            if(actorData.HasMember("transform_scale_y") && actorData["transform_scale_y"].IsNumber()) {
+				actor.transform_scale.y = actorData["transform_scale_y"].GetFloat();
+			}
+
+            if (actorData.HasMember("transform_rotation_degrees") && actorData["transform_rotation_degrees"].IsNumber()) {
+                actor.transform_rotation_degrees = actorData["transform_rotation_degrees"].GetFloat();
+			}
+
+            if (actorData.HasMember("view_pivot_offset_x") && actorData["view_pivot_offset_x"].IsNumber()) {
+				actor.has_view_pivot_offset_x = true;
+				actor.view_pivot_offset.x = actorData["view_pivot_offset_x"].GetFloat();
+            }
+
+			if (actorData.HasMember("view_pivot_offset_y") && actorData["view_pivot_offset_y"].IsNumber()) {
+				actor.has_view_pivot_offset_y = true;
+                actor.view_pivot_offset.y = actorData["view_pivot_offset_y"].GetFloat();
+			}
             actors.emplace_back(actor);
         }
     }
 
     return actors;
 }
+

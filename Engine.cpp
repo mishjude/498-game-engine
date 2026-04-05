@@ -11,6 +11,9 @@
 bool Engine::Init() {
 	engine_check.checkResourcesDir();
 	engine_check.checkGameConfigFile();
+	template_check.LoadTemplates();
+	scene_check.loadInitialScene();
+
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
 		std::cout << "SDL_Init Error: " << SDL_GetError() << std::endl;
 		return false;
@@ -44,6 +47,7 @@ bool Engine::Init() {
 	}
 	
 	LoadIntroImages(); // load images from engine_check.actual_intro_images (from config)
+	GameLoop();
 
 	if (!AudioDB::Init()) {
 		return false;
@@ -67,6 +71,7 @@ void Engine::LoadIntroImages() {
 		intro_textures.push_back(tex);
 	}
 }
+
 
 void Engine::ShowIntroScreen() {
 	SDL_Event e;
@@ -181,12 +186,17 @@ void Engine::Run() {
 				255);
 			SDL_RenderClear(renderer);
 
+			Update();
+
+			camera_pixel_offset.x = player_position.x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
+			camera_pixel_offset.y = player_position.y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
+
+			RenderActors();
+
 			Helper::SDL_RenderPresent(renderer);
 		}
 	}
 
-	//commenting out for now?
-	// GameLoop();
 }
 
 void Engine::Shutdown() {
@@ -207,16 +217,16 @@ void Engine::Shutdown() {
 void Engine::GameLoop()
 {
 	//initial rendering
-	engine_check.checkResourcesDir();
-	engine_check.checkGameConfigFile();
+	//engine_check.checkResourcesDir();
+	//engine_check.checkGameConfigFile();
 	template_check.LoadTemplates();
 	scene_check.loadInitialScene();
 	
 
 	//print the new start message if it exists
-	if (engine_check.actual_game_start_message != "") {
+	/*if (engine_check.actual_game_start_message != "") {
 		std::cout << engine_check.actual_game_start_message << std::endl;
-	}
+	}*/
 
 
 	/*actual_curr_map.clear();
@@ -225,23 +235,17 @@ void Engine::GameLoop()
 		actual_curr_map[i].assign(engine_check.actual_cam_width, ' ');
 	}*/
 
-	actual_curr_map.assign(
+	/*actual_curr_map.assign(
 		engine_check.actual_cam_height,
 		std::vector<char>(engine_check.actual_cam_width, ' ')
-	);
-
-
-	player_position = scene_check.modded_player_position;
-
-	//centered on player
-	glm::ivec2 cam_pos = glm::ivec2(
-		player_position.x - (engine_check.actual_cam_width - 1) / 2,
-		player_position.y - (engine_check.actual_cam_height - 1) / 2
-	);
+	);*/
 
 	scene_check.sorted_actors_by_id.clear();
 	for (Modded_Actor& actor : scene_check.actual_actors) {
 		scene_check.sorted_actors_by_id.push_back(&actor);  // Store the address of each actor
+		if (actor.view_image != "") {
+			image_check.LoadTexture(renderer, actor.view_image);
+		}
 	}
 
 	std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(), [](const Modded_Actor* a, const Modded_Actor* b) {
@@ -251,49 +255,60 @@ void Engine::GameLoop()
 	//spatial lookup map
 	actors_by_position.clear();
 	for (Modded_Actor& actor : scene_check.actual_actors) {
-		actors_by_position[Pack(actor.position.x, actor.position.y)].push_back(&actor);
+		actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)].push_back(&actor);
 	}
 
-	//add in actors
-	//if player and actors want to go to same spot, the other actor gets to that spot 
-	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-		int actor_x = actor->position.x - cam_pos.x;
-		int actor_y = actor->position.y - cam_pos.y;
-		if (actor->id == scene_check.player_id) {
-			continue;
-		}
-		//if actor is in bounds
-		if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
-			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
-			if (actor->id != scene_check.player_id) { //making sure other actors are updated first
-				actual_curr_map[actor_y][actor_x] = actor->view;
-			}
-		}
-	}
+	player_position = scene_check.modded_player_position;
 
-	//render player last -- def need some sort of if statement here (or earlier) to make sure players cant move to unwalkable spots
-	int player_x = player_position.x - cam_pos.x;
-	int player_y = player_position.y - cam_pos.y;
-	if (player_x >= 0 && player_x < engine_check.actual_cam_width && player_y >= 0 && player_y < engine_check.actual_cam_height) {
-		actual_curr_map[player_y][player_x] = 'p';
-	}
+	// Camera offset in pixels, centered on player
+	//const float CELL_SIZE = 100.0f;
+	//camera_pixel_offset.x = player_position.x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
+	//camera_pixel_offset.y = player_position.y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
 
-	//print map
-	for (int k = 0; k < engine_check.actual_cam_height; k++) {
-		for (int l = 0; l < engine_check.actual_cam_width; l++) {
-			std::cout << actual_curr_map[k][l];
-		}
-		std::cout << std::endl;
-	}
+	////add in actors
+	////if player and actors want to go to same spot, the other actor gets to that spot 
+	//for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+	//	int actor_x = actor->transform_position.x - cam_pos.x;
+	//	int actor_y = actor->transform_position.y - cam_pos.y;
+	//	if (actor->id == scene_check.player_id) {
+	//		continue;
+	//	}
+	//	//if actor is in bounds
+	//	if (actor->transform_position.x >= cam_pos.x && actor->transform_position.x < cam_pos.x + engine_check.actual_cam_width &&
+	//		actor->transform_position.y >= cam_pos.y && actor->transform_position.y < cam_pos.y + engine_check.actual_cam_height) {
+	//		if (actor->id != scene_check.player_id) { //making sure other actors are updated first
+	//			//actual_curr_map[actor_y][actor_x] = actor->view;
+	//			RenderActor(actor, renderer, cam_pos);
+	//		}
+	//	}
+	//}
 
-	//std::cout << initial_render << std::endl;
-	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
-	std::cout << "Please make a decision..." << std::endl;
-	std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+	////render player last -- def need some sort of if statement here (or earlier) to make sure players cant move to unwalkable spots
+	//int player_x = player_position.x - cam_pos.x;
+	//int player_y = player_position.y - cam_pos.y;
+	//if (player_x >= 0 && player_x < engine_check.actual_cam_width && player_y >= 0 && player_y < engine_check.actual_cam_height) {
+	//	//actual_curr_map[player_y][player_x] = 'p';
+	//	RenderActor(scene_check.sorted_actors_by_id[scene_check.player_id], renderer, cam_pos);
+	//}
 
 
 
-	while (running) {
+	////print map
+	//for (int k = 0; k < engine_check.actual_cam_height; k++) {
+	//	for (int l = 0; l < engine_check.actual_cam_width; l++) {
+	//		std::cout << actual_curr_map[k][l];
+	//	}
+	//	std::cout << std::endl;
+	//}
+
+	////std::cout << initial_render << std::endl;
+	//std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+	//std::cout << "Please make a decision..." << std::endl;
+	//std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+
+
+
+	/*while (running) {
 
 		Input();
 
@@ -301,7 +316,7 @@ void Engine::GameLoop()
 
 		actors_by_position.clear();
 		for (Modded_Actor& actor : scene_check.actual_actors) {
-			actors_by_position[Pack(actor.position.x, actor.position.y)].push_back(&actor);
+			actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)].push_back(&actor);
 		}
 
 		if (running) {
@@ -309,7 +324,7 @@ void Engine::GameLoop()
 		}
 
 		invalid = false;
-	}
+	}*/
 }
 
 void Engine::Input()
@@ -319,9 +334,13 @@ void Engine::Input()
 
 void Engine::Update()
 {
+	int tiles_wide = engine_check.actual_cam_width / 100;
+	int tiles_high = engine_check.actual_cam_height / 100;
+
+	// Camera position in tiles (centered on player)
 	glm::ivec2 cam_pos = glm::ivec2(
-		player_position.x - (engine_check.actual_cam_width - 1) / 2,
-		player_position.y - (engine_check.actual_cam_height - 1) / 2
+		player_position.x - tiles_wide / 2,
+		player_position.y - tiles_high / 2
 	);
 
 	////NPC movement	
@@ -329,11 +348,11 @@ void Engine::Update()
 		if (actor.id == scene_check.player_id)
 			continue;
 
-		glm::ivec2 new_position = actor.position + actor.velocity;
+		glm::ivec2 new_position = actor.transform_position + actor.velocity;
 
-		if (new_position != actor.position) {
+		if (new_position != actor.transform_position) {
 			if (Is_Valid_Move(new_position)) {
-				actor.position = new_position;
+				actor.transform_position = new_position;
 			}
 			else {
 				actor.velocity = -actor.velocity;
@@ -449,18 +468,103 @@ bool Engine::InCameraBounds(int y, int x) const {
 		x >= 0 && x < actual_curr_map[y].size();
 }
 
+void Engine::RenderActors()
+{
+	for (Modded_Actor* actor : scene_check.sorted_actors_by_id)
+	{
+		if (actor->view_image.empty()) continue;
+
+		SDL_Texture* tex = image_check.GetTexture(actor->view_image);
+		if (!tex) continue;
+
+		int tex_w, tex_h;
+		SDL_QueryTexture(tex, NULL, NULL, &tex_w, &tex_h);
+
+		// Determine pivot
+		float pivot_x = actor->view_pivot_offset.x >= 0 ? actor->view_pivot_offset.x : tex_w * 0.5f;
+		float pivot_y = actor->view_pivot_offset.y >= 0 ? actor->view_pivot_offset.y : tex_h * 0.5f;
+
+		// Compute screen position (pixels)
+		float screen_x = actor->transform_position.x * CELL_SIZE - camera_pixel_offset.x;
+		float screen_y = actor->transform_position.y * CELL_SIZE - camera_pixel_offset.y;
+
+		SDL_Rect dst;
+		dst.x = static_cast<int>(screen_x - pivot_x);
+		dst.y = static_cast<int>(screen_y - pivot_y);
+		dst.w = static_cast<int>(tex_w * std::abs(actor->transform_scale.x));
+		dst.h = static_cast<int>(tex_h * std::abs(actor->transform_scale.y));
+
+		SDL_Point pivot = { static_cast<int>(pivot_x), static_cast<int>(pivot_y) };
+
+		SDL_RendererFlip flip = SDL_FLIP_NONE;
+		if (actor->transform_scale.x < 0) flip = (SDL_RendererFlip)(flip | SDL_FLIP_HORIZONTAL);
+		if (actor->transform_scale.y < 0) flip = (SDL_RendererFlip)(flip | SDL_FLIP_VERTICAL);
+
+		SDL_RenderCopyEx(renderer, tex, NULL, &dst, actor->transform_rotation_degrees, &pivot, flip);
+	}
+}
+
+//void Engine::RenderActor(const Modded_Actor* actor, SDL_Renderer* renderer, const glm::ivec2& cam_pos) {
+//
+//	if (!actor || actor->view_image.empty()) return;
+//
+//	SDL_Texture* texture = image_check.GetTexture(actor->view_image);
+//	if (!texture) return;
+//
+//	int tex_w = 0, tex_h = 0;
+//	SDL_QueryTexture(texture, nullptr, nullptr, &tex_w, &tex_h);
+//
+//	// Actor position relative to camera (100 pixels per in-game unit)
+//	float actor_x = (actor->transform_position.x - cam_pos.x) * 100.0f;
+//	float actor_y = (actor->transform_position.y - cam_pos.y) * 100.0f;
+//
+//	// Pivot
+//	SDL_FPoint pivot;
+//	pivot.x = actor->has_view_pivot_offset_x ? actor->view_pivot_offset.x : tex_w * 0.5f;
+//	pivot.y = actor->has_view_pivot_offset_y ? actor->view_pivot_offset.y : tex_h * 0.5f;
+//
+//	// Destination rectangle (apply scale)
+//	float scale_x = actor->transform_scale.x;
+//	float scale_y = actor->transform_scale.y;
+//
+//	SDL_FRect dest_rect;
+//	dest_rect.x = actor_x - pivot.x * std::abs(scale_x);
+//	dest_rect.y = actor_y - pivot.y * std::abs(scale_y);
+//	dest_rect.w = tex_w * std::abs(scale_x);
+//	dest_rect.h = tex_h * std::abs(scale_y);
+//
+//	// Flip if scale is negative
+//	SDL_RendererFlip flip = SDL_FLIP_NONE;
+//	if (scale_x < 0.0f) flip = (SDL_RendererFlip)(flip | SDL_FLIP_HORIZONTAL);
+//	if (scale_y < 0.0f) flip = (SDL_RendererFlip)(flip | SDL_FLIP_VERTICAL);
+//
+//	if (dest_rect.x + dest_rect.w < 0 || dest_rect.y + dest_rect.h < 0 ||
+//		dest_rect.x > engine_check.actual_cam_width * 100.0f ||
+//		dest_rect.y > engine_check.actual_cam_height * 100.0f) return;
+//
+//	// Render
+//	SDL_RenderCopyExF(renderer, texture, nullptr, &dest_rect, actor->transform_rotation_degrees, &pivot, flip);
+//}
+
 void Engine::Render()
 {
+
+	int tiles_wide = engine_check.actual_cam_width / 100;
+	int tiles_high = engine_check.actual_cam_height / 100;
 	//centered on player
 	glm::ivec2 cam_pos = glm::ivec2(
+		player_position.x - tiles_wide / 2,
+		player_position.y - tiles_high / 2
+	);
+	/*glm::ivec2 cam_pos = glm::ivec2(
 		player_position.x - (engine_check.actual_cam_width - 1) / 2,
 		player_position.y - (engine_check.actual_cam_height - 1) / 2
-	);
+	);*/
 
-	//reset map?
-	for (auto& row : actual_curr_map) {
-		std::fill(row.begin(), row.end(), ' ');
-	}
+	////reset map?
+	//for (auto& row : actual_curr_map) {
+	//	std::fill(row.begin(), row.end(), ' ');
+	//}
 
 
 	struct ActorInteraction {
@@ -472,81 +576,28 @@ void Engine::Render()
 	int player_x = player_position.x - cam_pos.x;
 	int player_y = player_position.y - cam_pos.y;
 
-	//add in actors
-	////if player and actors want to go to same spot, the other actor gets to that spot 
-	//for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-	//	int actor_x = actor->position.x - cam_pos.x;
-	//	int actor_y = actor->position.y - cam_pos.y;
-	//	if (actor->id == scene_check.player_id) {
-	//		//player will be rendered last
-	//		actual_curr_map[player_y][player_x] = 'p';
-	//	}
-	//	//if actor is in bounds
-	//	if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
-	//		actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
-	//		if (actor->id != scene_check.player_id) { //making sure other actors are updated first
-
-	//			actual_curr_map[actor_y][actor_x] = actor->view;
-
-	//			glm::ivec2 delta = actor->position - player_position;
-
-	//			if (delta == glm::ivec2(-1, 0) ||   // west
-	//				delta == glm::ivec2(1, 0) ||   // east
-	//				delta == glm::ivec2(0, -1) ||   // north
-	//				delta == glm::ivec2(0, 1) ||   // south
-	//				delta == glm::ivec2(-1, -1) ||
-	//				delta == glm::ivec2(1, -1) ||
-	//				delta == glm::ivec2(-1, 1) ||
-	//				delta == glm::ivec2(1, 1)) {
-	//				interactions.push_back({ actor, InteractionType::Nearby });
-	//			}
-
-
-	//			if (std::find(contact_actors.begin(),
-	//				contact_actors.end(),
-	//				actor) != contact_actors.end()) {
-
-	//				interactions.push_back({ actor, InteractionType::Contact });
-	//			}
-	//		}
-	//	}
-	//	
-	//}
+	
 
 	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-		int actor_x = actor->position.x - cam_pos.x;
-		int actor_y = actor->position.y - cam_pos.y;
+		
 		if (actor->id == scene_check.player_id) {
 			//player will be rendered last
-			actual_curr_map[player_y][player_x] = 'p';
+			//actual_curr_map[player_y][player_x] = 'p';
+			//RenderActor(actor, renderer, cam_pos);
+
 		}
 		//if actor is in bounds
-		if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
-			actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+		if (actor->transform_position.x >= cam_pos.x && actor->transform_position.x < cam_pos.x + tiles_wide &&
+			actor->transform_position.y >= cam_pos.y && actor->transform_position.y < cam_pos.y + tiles_high) {
 			if (actor->id != scene_check.player_id) { //making sure other actors are updated first
 
-				actual_curr_map[actor_y][actor_x] = actor->view;
+				//actual_curr_map[actor_y][actor_x] = actor->view;
+				//RenderActor(actor, renderer, cam_pos);
 			}
 		}
+		
 	}
 
-	//for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-	//	if (actor->id == scene_check.player_id) continue;
-
-	//	int actor_x = actor->position.x - cam_pos.x;
-	//	int actor_y = actor->position.y - cam_pos.y;
-
-	//	if (actor_x >= 0 && actor_x < engine_check.actual_cam_width &&
-	//		actor_y >= 0 && actor_y < engine_check.actual_cam_height) {
-	//		actual_curr_map[actor_y][actor_x] = actor->view;
-	//	}
-	//}
-
-	//// draw player last
-	//if (player_x >= 0 && player_x < engine_check.actual_cam_width &&
-	//	player_y >= 0 && player_y < engine_check.actual_cam_height) {
-	//	actual_curr_map[player_y][player_x] = 'p';
-	//}
 
 	{
 		uint64_t key = Pack(player_position.x, player_position.y);
@@ -579,13 +630,13 @@ void Engine::Render()
 	}
 
 
-	//print map
-	for (int k = 0; k < actual_curr_map.size(); k++) {
-		for (int l = 0; l < actual_curr_map[k].size(); l++) {
-			std::cout << actual_curr_map[k][l];
-		}
-		std::cout << '\n';
-	}
+	////print map
+	//for (int k = 0; k < actual_curr_map.size(); k++) {
+	//	for (int l = 0; l < actual_curr_map[k].size(); l++) {
+	//		std::cout << actual_curr_map[k][l];
+	//	}
+	//	std::cout << '\n';
+	//}
 
 
 	//checking for substrings
@@ -612,7 +663,7 @@ void Engine::Render()
 	for (const ActorInteraction& interaction : interactions) {
 		const Modded_Actor* actor = interaction.actor;
 		if (interaction.type == InteractionType::Nearby && !actor->nearby_dialogue.empty()) {
-			std::cout << actor->nearby_dialogue << '\n';
+			//std::cout << actor->nearby_dialogue << '\n';
 
 			if (actor->nearby_dialogue.find(score) != std::string::npos ) {
 				bool found = false;
@@ -640,7 +691,7 @@ void Engine::Render()
 		else if (interaction.type == InteractionType::Contact &&
 			!actor->contact_dialogue.empty()) {
 
-			std::cout << actor->contact_dialogue << '\n';
+			//std::cout << actor->contact_dialogue << '\n';
 
 			if (actor->contact_dialogue.find(win) != std::string::npos) {
 				cont = false;
@@ -680,7 +731,7 @@ void Engine::Render()
 	contact = ' ';
 	contact_actors.clear();
 
-	std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+	//std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 
 	//load new scene here if given 
 	if (next_scene) {
@@ -707,7 +758,7 @@ void Engine::Render()
 		for (Modded_Actor& actor : scene_check.actual_actors) {
 			scene_check.sorted_actors_by_id.push_back(&actor);
 
-			actors_by_position[Pack(actor.position.x, actor.position.y)]
+			actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)]
 				.push_back(&actor);
 		}
 		std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(),
@@ -726,37 +777,39 @@ void Engine::Render()
 
 		//render new scene 
 		for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-			int actor_x = actor->position.x - cam_pos.x;
-			int actor_y = actor->position.y - cam_pos.y;
+			int actor_x = actor->transform_position.x - cam_pos.x;
+			int actor_y = actor->transform_position.y - cam_pos.y;
 			if (actor->id == scene_check.player_id) {
 				//player will be rendered last
-				actual_curr_map[player_y][player_x] = 'p';
+				//actual_curr_map[player_y][player_x] = 'p';
+				//RenderActor(actor, renderer, cam_pos);
 			}
 			//if actor is in bounds
-			if (actor->position.x >= cam_pos.x && actor->position.x < cam_pos.x + engine_check.actual_cam_width &&
-				actor->position.y >= cam_pos.y && actor->position.y < cam_pos.y + engine_check.actual_cam_height) {
+			if (actor->transform_position.x >= cam_pos.x && actor->transform_position.x < cam_pos.x + engine_check.actual_cam_width &&
+				actor->transform_position.y >= cam_pos.y && actor->transform_position.y < cam_pos.y + engine_check.actual_cam_height) {
 				if (actor->id != scene_check.player_id) { //making sure other actors are updated first
 
-					actual_curr_map[actor_y][actor_x] = actor->view;
+					//actual_curr_map[actor_y][actor_x] = actor->view;
+					//RenderActor(actor, renderer, cam_pos);
 				}
 			}
 		}
 
-		//print new scene
-		for (int k = 0; k < actual_curr_map.size(); k++) {
-			for (int l = 0; l < actual_curr_map[k].size(); l++) {
-				std::cout << actual_curr_map[k][l];
-			}
-			std::cout << '\n';
-		}
+		////print new scene
+		//for (int k = 0; k < actual_curr_map.size(); k++) {
+		//	for (int l = 0; l < actual_curr_map[k].size(); l++) {
+		//		std::cout << actual_curr_map[k][l];
+		//	}
+		//	std::cout << '\n';
+		//}
 
 		next_scene = false;
 		//print health again???
-		std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+		//std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
 	}
 
 	//prompting next steps
-	if (cont && player_health > 0) {
+	/*if (cont && player_health > 0) {
 		std::cout << "Please make a decision..." << std::endl;
 		std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
 	}
@@ -777,5 +830,5 @@ void Engine::Render()
 			std::cout << engine_check.actual_game_over_bad_message;
 		}
 		exit(0);
-	}
+	}*/
 }

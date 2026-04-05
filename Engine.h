@@ -7,6 +7,7 @@
 #include "EngineUtils.h"
 #include "SceneDB.h"
 #include "TemplateDB.h"
+#include "ImageDB.h"
 #include "SDL_image/SDL_image.h"
 #include "SDL_mixer/SDL_mixer.h"
 #include "Helper.h"
@@ -43,12 +44,15 @@ private:
 
 	void LoadIntroImages(); // helper to load intro images
 	void ShowIntroScreen();
+	//void RenderActor(const Modded_Actor* actor, SDL_Renderer* renderer, const glm::ivec2& cam_pos);
+	void RenderActors();
 
 	//from hw4
 	bool running = true;
 	bool invalid = false;
 	std::string user_input = "";
 	glm::ivec2 player_position = glm::ivec2(19, 15);
+	glm::ivec2 camera_pixel_offset = glm::ivec2(0, 0);
 	int player_health = 3;
 	int player_score = 0;
 	std::vector<std::vector<char>> actual_curr_map;
@@ -58,6 +62,9 @@ private:
 	EngineUtils engine_check;
 	TemplateDB template_check;
 	SceneDB scene_check;
+	ImageDB image_check;
+	const float CELL_SIZE = 100.0f;
+
 
 	std::vector<const Modded_Actor*> contact_actors;
 

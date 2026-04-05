@@ -14,7 +14,7 @@ SDL_Texture* ImageDB::LoadTexture(SDL_Renderer* renderer, const std::string& ima
     }
 
     // Build path to resources/images/
-    std::string path = "resources/images/" + image_name;
+    std::string path = "resources/images/" + image_name + ".png";
 
     if (!std::filesystem::exists(path)) {
         std::cout << "Missing image " << image_name << std::endl;

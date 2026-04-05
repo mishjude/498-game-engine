@@ -16,8 +16,6 @@ int main(int argc, char* argv[]) {
 
 
 	//hw5 new main stuff
-	//std::cout << "Hello SDL!" << std::endl;
-
 	Engine engine;
 	if (!engine.Init()) return 1;
 	engine.Run();
