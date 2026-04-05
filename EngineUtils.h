@@ -36,6 +36,7 @@ public:
 	std::vector<std::string> actual_intro_text;
 	std::string title_music = "";
 	std::string gameplay_audio;
+	std::string hp_image = "";
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 	{
@@ -120,6 +121,10 @@ public:
 
 		if (gameDoc.HasMember("gameplay_audio") && gameDoc["gameplay_audio"].IsString()) {
 			gameplay_audio = gameDoc["gameplay_audio"].GetString();
+		}
+
+		if (gameDoc.HasMember("hp_image") && gameDoc["hp_image"].IsString()) {
+			hp_image = gameDoc["hp_image"].GetString();
 		}
 	}
 

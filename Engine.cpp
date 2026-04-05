@@ -198,6 +198,7 @@ void Engine::Run() {
 			camera_pixel_offset.y = player_position.y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
 
 			RenderActors();
+			RenderHUD();
 
 			Helper::SDL_RenderPresent(renderer);
 		}
@@ -252,6 +253,12 @@ void Engine::GameLoop()
 		if (actor.view_image != "") {
 			image_check.LoadTexture(renderer, actor.view_image);
 		}
+		if (actor.actor_name == "player") {
+			if (engine_check.hp_image == "") {
+				std::cout << "error: player actor requires an hp_image be defined";
+				exit(0);
+			}
+		}
 	}
 
 	std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(), [](const Modded_Actor* a, const Modded_Actor* b) {
@@ -265,6 +272,12 @@ void Engine::GameLoop()
 	}
 
 	player_position = scene_check.modded_player_position;
+
+	
+
+	if (!engine_check.hp_image.empty()) {
+		hp_texture = image_check.LoadTexture(renderer, engine_check.hp_image);
+	}
 
 	// Camera offset in pixels, centered on player
 	//const float CELL_SIZE = 100.0f;
@@ -521,6 +534,42 @@ void Engine::RenderActors()
 			flip
 		);
 	}
+}
+
+void Engine::RenderHUD()
+{
+	Modded_Actor* player = nullptr;
+
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		if (actor.actor_name == "player") {
+			player = &actor;
+			break;
+		}
+	}
+
+	if (!player) return;
+
+	// ---- Draw HP ----
+	if (hp_texture) {
+		float w, h;
+		Helper::SDL_QueryTexture(hp_texture, &w, &h);
+
+		for (int i = 0; i < player->health; i++) {
+			SDL_FRect dst;
+			dst.x = 5 + i * (w + 5);
+			dst.y = 25;
+			dst.w = w;
+			dst.h = h;
+
+			Helper::SDL_RenderCopy(renderer, hp_texture, nullptr, &dst);
+		}
+	}
+
+	// ---- Draw Score ----
+	std::string score_text = "score : " + std::to_string(player->score);
+
+	TextDB::DrawText(score_text, 5, 5);
+	TextDB::RenderAll();
 }
 
 void Engine::Render()

@@ -46,6 +46,7 @@ private:
 	void ShowIntroScreen();
 	//void RenderActor(const Modded_Actor* actor, SDL_Renderer* renderer, const glm::ivec2& cam_pos);
 	void RenderActors();
+	void RenderHUD();
 
 	//from hw4
 	bool running = true;
@@ -65,6 +66,7 @@ private:
 	ImageDB image_check;
 	const float CELL_SIZE = 100.0f;
 	bool bgm_started = false;
+	SDL_Texture* hp_texture = nullptr;
 
 
 	std::vector<const Modded_Actor*> contact_actors;
