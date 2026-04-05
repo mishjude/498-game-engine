@@ -397,6 +397,43 @@ void Engine::Input(SDL_Scancode key)
 
 void Engine::Update()
 {
+	bool triggered_game_over_command = false;
+	bool triggered_you_win_command = false;
+
+	// If the player health drops to 0 or "you lose" command occurs
+	if (!game_over && (player_health <= 0 || triggered_game_over_command)) {
+		game_over = true;
+
+		// Choose bad ending assets if they exist
+		if (engine_check.game_lose_image == "") {
+			game_over_image_path = engine_check.game_lose_image;
+		}
+
+		if (!game_over_bad_audio.empty()) {
+			game_over_audio = game_over_bad_audio;
+			AudioHelper::Mix_HaltChannel(0);                       // stop bgm
+			AudioHelper::Mix_PlayChannel(0, game_over_audio.c_str(), 0); // play bad ending audio
+		}
+
+		return; // skip the rest of Update/Render for this frame
+	}
+
+	// If player triggers win command
+	if (!game_over && triggered_you_win_command) {
+		game_over = true;
+
+		if (!game_over_good_image.empty()) {
+			game_over_image = game_over_good_image;
+		}
+
+		if (!game_over_good_audio.empty()) {
+			game_over_audio = game_over_good_audio;
+			AudioHelper::Mix_HaltChannel(0);                       // stop bgm
+			AudioHelper::Mix_PlayChannel(0, game_over_audio.c_str(), 0); // play good ending audio
+		}
+
+		return; // skip the rest of Update/Render for this frame
+	}
 	active_dialogue.clear();
 	uint64_t actor_frame = Helper::GetFrameNumber();
 	bool update_npcs = (actor_frame > 0) && (actor_frame % 60 == 0);
@@ -655,6 +692,7 @@ bool Engine::InCameraBounds(int y, int x) const {
 		x >= 0 && x < actual_curr_map[y].size();
 }
 
+
 void Engine::RenderActors()
 {
 	std::sort(scene_check.sorted_actors_by_id.begin(),
@@ -812,289 +850,289 @@ void Engine::LoadScene(const std::string& scene_to_load)
 	player_position = scene_check.modded_player_position;
 }
 
-void Engine::Render()
-{
-
-	int tiles_wide = engine_check.actual_cam_width / 100;
-	int tiles_high = engine_check.actual_cam_height / 100;
-	//centered on player
-	glm::ivec2 cam_pos = glm::ivec2(
-		player_position.x - tiles_wide / 2,
-		player_position.y - tiles_high / 2
-	);
-	/*glm::ivec2 cam_pos = glm::ivec2(
-		player_position.x - (engine_check.actual_cam_width - 1) / 2,
-		player_position.y - (engine_check.actual_cam_height - 1) / 2
-	);*/
-
-	////reset map?
-	//for (auto& row : actual_curr_map) {
-	//	std::fill(row.begin(), row.end(), ' ');
-	//}
-
-
-	struct ActorInteraction {
-		const Modded_Actor* actor;
-		InteractionType type;
-	};
-
-	std::vector<ActorInteraction> interactions;
-	int player_x = player_position.x - cam_pos.x;
-	int player_y = player_position.y - cam_pos.y;
-
-	
-
-	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-		
-		if (actor->id == scene_check.player_id) {
-			//player will be rendered last
-			//actual_curr_map[player_y][player_x] = 'p';
-			//RenderActor(actor, renderer, cam_pos);
-
-		}
-		//if actor is in bounds
-		if (actor->transform_position.x >= cam_pos.x && actor->transform_position.x < cam_pos.x + tiles_wide &&
-			actor->transform_position.y >= cam_pos.y && actor->transform_position.y < cam_pos.y + tiles_high) {
-			if (actor->id != scene_check.player_id) { //making sure other actors are updated first
-
-				//actual_curr_map[actor_y][actor_x] = actor->view;
-				//RenderActor(actor, renderer, cam_pos);
-			}
-		}
-		
-	}
-
-
-	{
-		uint64_t key = Pack(player_position.x, player_position.y);
-		auto it = actors_by_position.find(key);
-
-		if (it != actors_by_position.end()) {
-			for (const Modded_Actor* actor : it->second) {
-				if (actor->id != scene_check.player_id) {
-					interactions.push_back({ actor, InteractionType::Contact });
-				}
-			}
-		}
-	}
-
-	static const glm::ivec2 offsets[] = {
-		{-1,0},{1,0},{0,-1},{0,1},
-		{-1,-1},{1,-1},{-1,1},{1,1}
-	};
-
-	for (const auto& offset : offsets) {
-		glm::ivec2 pos = player_position + offset;
-		uint64_t key = Pack(pos.x, pos.y);
-
-		auto it = actors_by_position.find(key);
-		if (it != actors_by_position.end()) {
-			for (const Modded_Actor* actor : it->second) {
-				interactions.push_back({ actor, InteractionType::Nearby });
-			}
-		}
-	}
-
-
-	////print map
-	//for (int k = 0; k < actual_curr_map.size(); k++) {
-	//	for (int l = 0; l < actual_curr_map[k].size(); l++) {
-	//		std::cout << actual_curr_map[k][l];
-	//	}
-	//	std::cout << '\n';
-	//}
-
-
-	//checking for substrings
-	std::string score = "[score up]";
-	std::string health = "[health down]";
-	std::string win = "[you win]";
-	std::string lose = "[game over]";
-
-	//if prompting next steps or not
-	bool cont = true;
-	bool won = false;
-	bool lost = false;
-	bool next_scene = false;
-
-	std::string scene_to_load = "";
-
-	//checking for nearby dialogue (in the order they appear)
-	std::sort(interactions.begin(), interactions.end(),
-		[](const ActorInteraction& a, const ActorInteraction& b) {
-			return a.actor->id < b.actor->id;
-		});
-
-	//printing actor dialogue
-	for (const ActorInteraction& interaction : interactions) {
-		const Modded_Actor* actor = interaction.actor;
-		if (interaction.type == InteractionType::Nearby && !actor->nearby_dialogue.empty()) {
-			//std::cout << actor->nearby_dialogue << '\n';
-
-			if (actor->nearby_dialogue.find(score) != std::string::npos ) {
-				bool found = false;
-				for (int j = 0; j < alr_score_up.size(); j++) {
-					if (actor == alr_score_up[j]) {// if it's in there, don't increase score
-						found = true;
-					}
-				}
-
-				if (!found) {
-					player_score++;
-					alr_score_up.push_back(actor);
-				}
-			}
-			if (actor->nearby_dialogue.find(health) != std::string::npos ) {
-				player_health--;
-			}
-
-			//checking if dialogue has proceed to in it 
-			if (actor->nearby_dialogue.find("proceed to ") != std::string::npos) {
-				scene_to_load = EngineUtils::obtain_word_after_phrase(actor->nearby_dialogue, "proceed to ");
-				next_scene = true;
-			}
-		}
-		else if (interaction.type == InteractionType::Contact &&
-			!actor->contact_dialogue.empty()) {
-
-			//std::cout << actor->contact_dialogue << '\n';
-
-			if (actor->contact_dialogue.find(win) != std::string::npos) {
-				cont = false;
-				won = true;
-			}
-			else if (actor->contact_dialogue.find(lose) != std::string::npos) {
-				cont = false;
-				lost = true;
-			}
-			if (actor->contact_dialogue.find(score) != std::string::npos) {
-				bool found = false;
-				for (int j = 0; j < alr_score_up.size(); j++) {
-					if (actor == alr_score_up[j]) {// if it's in there, don't increase score
-						found = true;
-					}
-				}
-
-				if (!found) {
-					player_score++;
-					alr_score_up.push_back(actor);
-				}
-			}
-			if (actor->contact_dialogue.find(health) != std::string::npos) {
-				player_health--;
-			}
-
-			//checking if dialogue has proceed to in it 
-			if (actor->contact_dialogue.find("proceed to ") != std::string::npos) {
-				scene_to_load = EngineUtils::obtain_word_after_phrase(actor->contact_dialogue, "proceed to ");
-				next_scene = true;
-			}
-		}
-	}
-	
-	//reset so it doesnt print every time
-	contact_msg = "";
-	contact = ' ';
-	contact_actors.clear();
-
-	//std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
-
-	//load new scene here if given 
-	if (next_scene) {
-		//clear all actors from the current scene 
-		scene_check.sorted_actors_by_id.clear();
-		scene_check.actual_actors.clear();
-		actors_by_position.clear();
-		actual_curr_map.clear();
-		actual_curr_map.assign(
-			engine_check.actual_cam_height,
-			std::vector<char>(engine_check.actual_cam_width, ' ')
-		);
-
-		alr_score_up.clear(); //clear score up actors so they can be scored up again in the new scene if needed
-
-		//load new scene and actors
-		std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
-		if (!scene_check.fileExists(scene_path)) {
-			std::cout << "error: scene " << scene_to_load << " is missing";
-			exit(0);
-		}
-		scene_check.loadScene(scene_to_load);
-		
-		for (Modded_Actor& actor : scene_check.actual_actors) {
-			scene_check.sorted_actors_by_id.push_back(&actor);
-
-			actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)]
-				.push_back(&actor);
-		}
-		std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(),
-			[](const Modded_Actor* a, const Modded_Actor* b) { return a->id < b->id; });
-
-		player_position = scene_check.modded_player_position;
-
-		//recalculate based on new player position
-		cam_pos = glm::ivec2(
-			player_position.x - (engine_check.actual_cam_width - 1) / 2,
-			player_position.y - (engine_check.actual_cam_height - 1) / 2
-		);
-
-		int player_x = player_position.x - cam_pos.x;
-		int player_y = player_position.y - cam_pos.y;
-
-		//render new scene 
-		for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
-			int actor_x = actor->transform_position.x - cam_pos.x;
-			int actor_y = actor->transform_position.y - cam_pos.y;
-			if (actor->id == scene_check.player_id) {
-				//player will be rendered last
-				//actual_curr_map[player_y][player_x] = 'p';
-				//RenderActor(actor, renderer, cam_pos);
-			}
-			//if actor is in bounds
-			if (actor->transform_position.x >= cam_pos.x && actor->transform_position.x < cam_pos.x + engine_check.actual_cam_width &&
-				actor->transform_position.y >= cam_pos.y && actor->transform_position.y < cam_pos.y + engine_check.actual_cam_height) {
-				if (actor->id != scene_check.player_id) { //making sure other actors are updated first
-
-					//actual_curr_map[actor_y][actor_x] = actor->view;
-					//RenderActor(actor, renderer, cam_pos);
-				}
-			}
-		}
-
-		////print new scene
-		//for (int k = 0; k < actual_curr_map.size(); k++) {
-		//	for (int l = 0; l < actual_curr_map[k].size(); l++) {
-		//		std::cout << actual_curr_map[k][l];
-		//	}
-		//	std::cout << '\n';
-		//}
-
-		next_scene = false;
-		//print health again???
-		//std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
-	}
-
-	//prompting next steps
-	/*if (cont && player_health > 0) {
-		std::cout << "Please make a decision..." << std::endl;
-		std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
-	}
-	else if (won) {
-		if (engine_check.actual_game_over_good_message != "") {
-			std::cout << engine_check.actual_game_over_good_message;
-		}
-		exit(0);
-	}
-	else if (lost) {
-		if (engine_check.actual_game_over_bad_message != "") {
-			std::cout << engine_check.actual_game_over_bad_message;
-		}
-		exit(0);
-	}
-	else if (player_health <= 0) {
-		if (engine_check.actual_game_over_bad_message != "") {
-			std::cout << engine_check.actual_game_over_bad_message;
-		}
-		exit(0);
-	}*/
-}
+//void Engine::Render()
+//{
+//
+//	int tiles_wide = engine_check.actual_cam_width / 100;
+//	int tiles_high = engine_check.actual_cam_height / 100;
+//	//centered on player
+//	glm::ivec2 cam_pos = glm::ivec2(
+//		player_position.x - tiles_wide / 2,
+//		player_position.y - tiles_high / 2
+//	);
+//	/*glm::ivec2 cam_pos = glm::ivec2(
+//		player_position.x - (engine_check.actual_cam_width - 1) / 2,
+//		player_position.y - (engine_check.actual_cam_height - 1) / 2
+//	);*/
+//
+//	////reset map?
+//	//for (auto& row : actual_curr_map) {
+//	//	std::fill(row.begin(), row.end(), ' ');
+//	//}
+//
+//
+//	struct ActorInteraction {
+//		const Modded_Actor* actor;
+//		InteractionType type;
+//	};
+//
+//	std::vector<ActorInteraction> interactions;
+//	int player_x = player_position.x - cam_pos.x;
+//	int player_y = player_position.y - cam_pos.y;
+//
+//	
+//
+//	for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+//		
+//		if (actor->id == scene_check.player_id) {
+//			//player will be rendered last
+//			//actual_curr_map[player_y][player_x] = 'p';
+//			//RenderActor(actor, renderer, cam_pos);
+//
+//		}
+//		//if actor is in bounds
+//		if (actor->transform_position.x >= cam_pos.x && actor->transform_position.x < cam_pos.x + tiles_wide &&
+//			actor->transform_position.y >= cam_pos.y && actor->transform_position.y < cam_pos.y + tiles_high) {
+//			if (actor->id != scene_check.player_id) { //making sure other actors are updated first
+//
+//				//actual_curr_map[actor_y][actor_x] = actor->view;
+//				//RenderActor(actor, renderer, cam_pos);
+//			}
+//		}
+//		
+//	}
+//
+//
+//	{
+//		uint64_t key = Pack(player_position.x, player_position.y);
+//		auto it = actors_by_position.find(key);
+//
+//		if (it != actors_by_position.end()) {
+//			for (const Modded_Actor* actor : it->second) {
+//				if (actor->id != scene_check.player_id) {
+//					interactions.push_back({ actor, InteractionType::Contact });
+//				}
+//			}
+//		}
+//	}
+//
+//	static const glm::ivec2 offsets[] = {
+//		{-1,0},{1,0},{0,-1},{0,1},
+//		{-1,-1},{1,-1},{-1,1},{1,1}
+//	};
+//
+//	for (const auto& offset : offsets) {
+//		glm::ivec2 pos = player_position + offset;
+//		uint64_t key = Pack(pos.x, pos.y);
+//
+//		auto it = actors_by_position.find(key);
+//		if (it != actors_by_position.end()) {
+//			for (const Modded_Actor* actor : it->second) {
+//				interactions.push_back({ actor, InteractionType::Nearby });
+//			}
+//		}
+//	}
+//
+//
+//	////print map
+//	//for (int k = 0; k < actual_curr_map.size(); k++) {
+//	//	for (int l = 0; l < actual_curr_map[k].size(); l++) {
+//	//		std::cout << actual_curr_map[k][l];
+//	//	}
+//	//	std::cout << '\n';
+//	//}
+//
+//
+//	//checking for substrings
+//	std::string score = "[score up]";
+//	std::string health = "[health down]";
+//	std::string win = "[you win]";
+//	std::string lose = "[game over]";
+//
+//	//if prompting next steps or not
+//	bool cont = true;
+//	bool won = false;
+//	bool lost = false;
+//	bool next_scene = false;
+//
+//	std::string scene_to_load = "";
+//
+//	//checking for nearby dialogue (in the order they appear)
+//	std::sort(interactions.begin(), interactions.end(),
+//		[](const ActorInteraction& a, const ActorInteraction& b) {
+//			return a.actor->id < b.actor->id;
+//		});
+//
+//	//printing actor dialogue
+//	for (const ActorInteraction& interaction : interactions) {
+//		const Modded_Actor* actor = interaction.actor;
+//		if (interaction.type == InteractionType::Nearby && !actor->nearby_dialogue.empty()) {
+//			//std::cout << actor->nearby_dialogue << '\n';
+//
+//			if (actor->nearby_dialogue.find(score) != std::string::npos ) {
+//				bool found = false;
+//				for (int j = 0; j < alr_score_up.size(); j++) {
+//					if (actor == alr_score_up[j]) {// if it's in there, don't increase score
+//						found = true;
+//					}
+//				}
+//
+//				if (!found) {
+//					player_score++;
+//					alr_score_up.push_back(actor);
+//				}
+//			}
+//			if (actor->nearby_dialogue.find(health) != std::string::npos ) {
+//				player_health--;
+//			}
+//
+//			//checking if dialogue has proceed to in it 
+//			if (actor->nearby_dialogue.find("proceed to ") != std::string::npos) {
+//				scene_to_load = EngineUtils::obtain_word_after_phrase(actor->nearby_dialogue, "proceed to ");
+//				next_scene = true;
+//			}
+//		}
+//		else if (interaction.type == InteractionType::Contact &&
+//			!actor->contact_dialogue.empty()) {
+//
+//			//std::cout << actor->contact_dialogue << '\n';
+//
+//			if (actor->contact_dialogue.find(win) != std::string::npos) {
+//				cont = false;
+//				won = true;
+//			}
+//			else if (actor->contact_dialogue.find(lose) != std::string::npos) {
+//				cont = false;
+//				lost = true;
+//			}
+//			if (actor->contact_dialogue.find(score) != std::string::npos) {
+//				bool found = false;
+//				for (int j = 0; j < alr_score_up.size(); j++) {
+//					if (actor == alr_score_up[j]) {// if it's in there, don't increase score
+//						found = true;
+//					}
+//				}
+//
+//				if (!found) {
+//					player_score++;
+//					alr_score_up.push_back(actor);
+//				}
+//			}
+//			if (actor->contact_dialogue.find(health) != std::string::npos) {
+//				player_health--;
+//			}
+//
+//			//checking if dialogue has proceed to in it 
+//			if (actor->contact_dialogue.find("proceed to ") != std::string::npos) {
+//				scene_to_load = EngineUtils::obtain_word_after_phrase(actor->contact_dialogue, "proceed to ");
+//				next_scene = true;
+//			}
+//		}
+//	}
+//	
+//	//reset so it doesnt print every time
+//	contact_msg = "";
+//	contact = ' ';
+//	contact_actors.clear();
+//
+//	//std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+//
+//	//load new scene here if given 
+//	if (next_scene) {
+//		//clear all actors from the current scene 
+//		scene_check.sorted_actors_by_id.clear();
+//		scene_check.actual_actors.clear();
+//		actors_by_position.clear();
+//		actual_curr_map.clear();
+//		actual_curr_map.assign(
+//			engine_check.actual_cam_height,
+//			std::vector<char>(engine_check.actual_cam_width, ' ')
+//		);
+//
+//		alr_score_up.clear(); //clear score up actors so they can be scored up again in the new scene if needed
+//
+//		//load new scene and actors
+//		std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
+//		if (!scene_check.fileExists(scene_path)) {
+//			std::cout << "error: scene " << scene_to_load << " is missing";
+//			exit(0);
+//		}
+//		scene_check.loadScene(scene_to_load);
+//		
+//		for (Modded_Actor& actor : scene_check.actual_actors) {
+//			scene_check.sorted_actors_by_id.push_back(&actor);
+//
+//			actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)]
+//				.push_back(&actor);
+//		}
+//		std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(),
+//			[](const Modded_Actor* a, const Modded_Actor* b) { return a->id < b->id; });
+//
+//		player_position = scene_check.modded_player_position;
+//
+//		//recalculate based on new player position
+//		cam_pos = glm::ivec2(
+//			player_position.x - (engine_check.actual_cam_width - 1) / 2,
+//			player_position.y - (engine_check.actual_cam_height - 1) / 2
+//		);
+//
+//		int player_x = player_position.x - cam_pos.x;
+//		int player_y = player_position.y - cam_pos.y;
+//
+//		//render new scene 
+//		for (const Modded_Actor* actor : scene_check.sorted_actors_by_id) {
+//			int actor_x = actor->transform_position.x - cam_pos.x;
+//			int actor_y = actor->transform_position.y - cam_pos.y;
+//			if (actor->id == scene_check.player_id) {
+//				//player will be rendered last
+//				//actual_curr_map[player_y][player_x] = 'p';
+//				//RenderActor(actor, renderer, cam_pos);
+//			}
+//			//if actor is in bounds
+//			if (actor->transform_position.x >= cam_pos.x && actor->transform_position.x < cam_pos.x + engine_check.actual_cam_width &&
+//				actor->transform_position.y >= cam_pos.y && actor->transform_position.y < cam_pos.y + engine_check.actual_cam_height) {
+//				if (actor->id != scene_check.player_id) { //making sure other actors are updated first
+//
+//					//actual_curr_map[actor_y][actor_x] = actor->view;
+//					//RenderActor(actor, renderer, cam_pos);
+//				}
+//			}
+//		}
+//
+//		////print new scene
+//		//for (int k = 0; k < actual_curr_map.size(); k++) {
+//		//	for (int l = 0; l < actual_curr_map[k].size(); l++) {
+//		//		std::cout << actual_curr_map[k][l];
+//		//	}
+//		//	std::cout << '\n';
+//		//}
+//
+//		next_scene = false;
+//		//print health again???
+//		//std::cout << "health : " << player_health << ", score : " << player_score << std::endl;
+//	}
+//
+//	//prompting next steps
+//	/*if (cont && player_health > 0) {
+//		std::cout << "Please make a decision..." << std::endl;
+//		std::cout << "Your options are \"n\", \"e\", \"s\", \"w\", \"quit\"" << std::endl;
+//	}
+//	else if (won) {
+//		if (engine_check.actual_game_over_good_message != "") {
+//			std::cout << engine_check.actual_game_over_good_message;
+//		}
+//		exit(0);
+//	}
+//	else if (lost) {
+//		if (engine_check.actual_game_over_bad_message != "") {
+//			std::cout << engine_check.actual_game_over_bad_message;
+//		}
+//		exit(0);
+//	}
+//	else if (player_health <= 0) {
+//		if (engine_check.actual_game_over_bad_message != "") {
+//			std::cout << engine_check.actual_game_over_bad_message;
+//		}
+//		exit(0);
+//	}*/
+//}

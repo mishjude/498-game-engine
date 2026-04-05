@@ -71,6 +71,10 @@ private:
 	bool bgm_started = false;
 	SDL_Texture* hp_texture = nullptr;
 	std::vector<std::string> active_dialogue;
+	bool game_over = false;
+	std::string game_over_image_path;
+	std::string game_over_audio_path;
+
 
 
 

@@ -37,6 +37,10 @@ public:
 	std::string title_music = "";
 	std::string gameplay_audio;
 	std::string hp_image = "";
+	std::string game_lose_image = "";
+	std::string game_win_image = "";
+	std::string game_lose_audio = "";
+	std::string game_win_audio = "";
 	glm::vec2 cam_offset = glm::vec2(0,0);
 
 
@@ -128,6 +132,30 @@ public:
 		if (gameDoc.HasMember("hp_image") && gameDoc["hp_image"].IsString()) {
 			hp_image = gameDoc["hp_image"].GetString();
 		}
+
+		if (gameDoc.HasMember("game_lose_image") && gameDoc["game_lose_image"].IsString()) {
+			game_lose_image = gameDoc["game_lose_image"].GetString();
+		}
+		else {
+			std::cout << "warning: game_lose_image not specified in game.config";
+			exit(0);
+		}
+
+		if (gameDoc.HasMember("game_win_image") && gameDoc["game_win_image"].IsString()) {
+			game_win_image = gameDoc["game_win_image"].GetString();
+		} else {
+			std::cout << "warning: game_win_image not specified in game.config";
+			exit(0);
+		}
+
+		if (gameDoc.HasMember("game_lose_audio") && gameDoc["game_lose_audio"].IsString()) {
+			game_lose_audio = gameDoc["game_lose_audio"].GetString();
+		}
+
+		if (gameDoc.HasMember("game_win_audio") && gameDoc["game_win_audio"].IsString()) {
+			game_win_audio = gameDoc["game_win_audio"].GetString();
+		}
+
 	}
 
 	void loadRenderConfig() {
