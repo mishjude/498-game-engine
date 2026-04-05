@@ -212,11 +212,9 @@ void Engine::Run() {
 				float cam_y = player_position.y + engine_check.cam_offset.y;
 				float zoom = engine_check.zoom_factor;
 
-				camera_pixel_offset.x =
-					cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
+				camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
 
-				camera_pixel_offset.y =
-					cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
+				camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
 
 				SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
 				RenderActors();
