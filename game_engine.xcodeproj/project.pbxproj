@@ -11,6 +11,18 @@
 		B018EAAE2D5370D0001DAEB9 /* Engine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B018E7A92D536BCC001DAEB9 /* Engine.cpp */; };
 		B085BD4F2F7E04BA0054A773 /* SceneDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B085BD4C2F7E04BA0054A773 /* SceneDB.cpp */; };
 		B085BD502F7E04BA0054A773 /* TemplateDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B085BD4E2F7E04BA0054A773 /* TemplateDB.cpp */; };
+		B085BD5B2F8289A80054A773 /* Renderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B085BD582F8289A80054A773 /* Renderer.cpp */; };
+		B085BD5C2F8289A80054A773 /* TextDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B085BD5A2F8289A80054A773 /* TextDB.cpp */; };
+		B085BD5D2F8289A80054A773 /* AudioDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B085BD522F8289A80054A773 /* AudioDB.cpp */; };
+		B085BD5E2F8289A80054A773 /* ImageDB.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B085BD562F8289A80054A773 /* ImageDB.cpp */; };
+		B085BD782F82930F0054A773 /* SDL2_image.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD772F82930F0054A773 /* SDL2_image.framework */; };
+		B085BD792F82930F0054A773 /* SDL2_image.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD772F82930F0054A773 /* SDL2_image.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B085BD7C2F82931D0054A773 /* SDL2_mixer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD7B2F82931D0054A773 /* SDL2_mixer.framework */; };
+		B085BD7D2F82931D0054A773 /* SDL2_mixer.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD7B2F82931D0054A773 /* SDL2_mixer.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B085BD7F2F8293280054A773 /* SDL2_ttf.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD7E2F8293280054A773 /* SDL2_ttf.framework */; };
+		B085BD802F8293280054A773 /* SDL2_ttf.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD7E2F8293280054A773 /* SDL2_ttf.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B085BD822F8293320054A773 /* SDL2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD812F8293320054A773 /* SDL2.framework */; };
+		B085BD832F8293320054A773 /* SDL2.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD812F8293320054A773 /* SDL2.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -22,6 +34,20 @@
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 1;
+		};
+		B085BD7A2F82930F0054A773 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				B085BD792F82930F0054A773 /* SDL2_image.framework in Embed Frameworks */,
+				B085BD802F8293280054A773 /* SDL2_ttf.framework in Embed Frameworks */,
+				B085BD7D2F82931D0054A773 /* SDL2_mixer.framework in Embed Frameworks */,
+				B085BD832F8293320054A773 /* SDL2.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -782,6 +808,31 @@
 		B085BD4C2F7E04BA0054A773 /* SceneDB.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SceneDB.cpp; sourceTree = "<group>"; };
 		B085BD4D2F7E04BA0054A773 /* TemplateDB.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TemplateDB.h; sourceTree = "<group>"; };
 		B085BD4E2F7E04BA0054A773 /* TemplateDB.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TemplateDB.cpp; sourceTree = "<group>"; };
+		B085BD512F8289A80054A773 /* AudioDB.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AudioDB.h; sourceTree = "<group>"; };
+		B085BD522F8289A80054A773 /* AudioDB.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AudioDB.cpp; sourceTree = "<group>"; };
+		B085BD532F8289A80054A773 /* AudioHelper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AudioHelper.h; sourceTree = "<group>"; };
+		B085BD542F8289A80054A773 /* Helper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Helper.h; sourceTree = "<group>"; };
+		B085BD552F8289A80054A773 /* ImageDB.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ImageDB.h; sourceTree = "<group>"; };
+		B085BD562F8289A80054A773 /* ImageDB.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ImageDB.cpp; sourceTree = "<group>"; };
+		B085BD572F8289A80054A773 /* Renderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Renderer.h; sourceTree = "<group>"; };
+		B085BD582F8289A80054A773 /* Renderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Renderer.cpp; sourceTree = "<group>"; };
+		B085BD592F8289A80054A773 /* TextDB.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TextDB.h; sourceTree = "<group>"; };
+		B085BD5A2F8289A80054A773 /* TextDB.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TextDB.cpp; sourceTree = "<group>"; };
+		B085BD602F82922D0054A773 /* libtiff-5.dll */ = {isa = PBXFileReference; lastKnownFileType = file; path = "libtiff-5.dll"; sourceTree = "<group>"; };
+		B085BD612F82922D0054A773 /* libwebp-7.dll */ = {isa = PBXFileReference; lastKnownFileType = file; path = "libwebp-7.dll"; sourceTree = "<group>"; };
+		B085BD622F82922D0054A773 /* LICENSE.tiff.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE.tiff.txt; sourceTree = "<group>"; };
+		B085BD632F82922D0054A773 /* LICENSE.webp.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE.webp.txt; sourceTree = "<group>"; };
+		B085BD652F82922D0054A773 /* SDL2_image.dll */ = {isa = PBXFileReference; lastKnownFileType = file; path = SDL2_image.dll; sourceTree = "<group>"; };
+		B085BD662F82922D0054A773 /* SDL2_image.lib */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = SDL2_image.lib; sourceTree = "<group>"; };
+		B085BD682F82922D0054A773 /* SDL_image.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDL_image.h; sourceTree = "<group>"; };
+		B085BD692F82922D0054A773 /* SDL2_image.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = SDL2_image.framework; sourceTree = "<group>"; };
+		B085BD6E2F8292450054A773 /* SDL2_mixer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2_mixer.framework; path = SDL_mixer/SDL2_mixer.framework; sourceTree = "<group>"; };
+		B085BD712F8292500054A773 /* SDL2_ttf.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2_ttf.framework; path = SDL_ttf/SDL2_ttf.framework; sourceTree = "<group>"; };
+		B085BD742F82925C0054A773 /* SDL2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2.framework; path = SDL2/SDL2.framework; sourceTree = "<group>"; };
+		B085BD772F82930F0054A773 /* SDL2_image.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2_image.framework; path = SDL_image/lib/SDL2_image.framework; sourceTree = "<group>"; };
+		B085BD7B2F82931D0054A773 /* SDL2_mixer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2_mixer.framework; path = SDL_mixer/lib/SDL2_mixer.framework; sourceTree = "<group>"; };
+		B085BD7E2F8293280054A773 /* SDL2_ttf.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2_ttf.framework; path = SDL_ttf/lib/SDL2_ttf.framework; sourceTree = "<group>"; };
+		B085BD812F8293320054A773 /* SDL2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2.framework; path = SDL2/lib/SDL2.framework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -789,6 +840,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B085BD782F82930F0054A773 /* SDL2_image.framework in Frameworks */,
+				B085BD7F2F8293280054A773 /* SDL2_ttf.framework in Frameworks */,
+				B085BD7C2F82931D0054A773 /* SDL2_mixer.framework in Frameworks */,
+				B085BD822F8293320054A773 /* SDL2.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -798,6 +853,16 @@
 		B018E7962D5368E9001DAEB9 = {
 			isa = PBXGroup;
 			children = (
+				B085BD512F8289A80054A773 /* AudioDB.h */,
+				B085BD522F8289A80054A773 /* AudioDB.cpp */,
+				B085BD532F8289A80054A773 /* AudioHelper.h */,
+				B085BD542F8289A80054A773 /* Helper.h */,
+				B085BD552F8289A80054A773 /* ImageDB.h */,
+				B085BD562F8289A80054A773 /* ImageDB.cpp */,
+				B085BD572F8289A80054A773 /* Renderer.h */,
+				B085BD582F8289A80054A773 /* Renderer.cpp */,
+				B085BD592F8289A80054A773 /* TextDB.h */,
+				B085BD5A2F8289A80054A773 /* TextDB.cpp */,
 				B085BD4A2F7E04BA0054A773 /* EngineUtils.h */,
 				B085BD4B2F7E04BA0054A773 /* SceneDB.h */,
 				B085BD4C2F7E04BA0054A773 /* SceneDB.cpp */,
@@ -808,6 +873,7 @@
 				B018E7AC2D536C07001DAEB9 /* MapHeader.h */,
 				B018E7AA2D536BE7001DAEB9 /* main.cpp */,
 				B018E7A92D536BCC001DAEB9 /* Engine.cpp */,
+				B085BD5F2F82922D0054A773 /* Frameworks */,
 				B018E7A02D5368E9001DAEB9 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -1741,6 +1807,52 @@
 			path = glm;
 			sourceTree = "<group>";
 		};
+		B085BD5F2F82922D0054A773 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B085BD812F8293320054A773 /* SDL2.framework */,
+				B085BD7E2F8293280054A773 /* SDL2_ttf.framework */,
+				B085BD7B2F82931D0054A773 /* SDL2_mixer.framework */,
+				B085BD772F82930F0054A773 /* SDL2_image.framework */,
+				B085BD742F82925C0054A773 /* SDL2.framework */,
+				B085BD712F8292500054A773 /* SDL2_ttf.framework */,
+				B085BD6E2F8292450054A773 /* SDL2_mixer.framework */,
+				B085BD6A2F82922D0054A773 /* SDL_image */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B085BD642F82922D0054A773 /* optional */ = {
+			isa = PBXGroup;
+			children = (
+				B085BD602F82922D0054A773 /* libtiff-5.dll */,
+				B085BD612F82922D0054A773 /* libwebp-7.dll */,
+				B085BD622F82922D0054A773 /* LICENSE.tiff.txt */,
+				B085BD632F82922D0054A773 /* LICENSE.webp.txt */,
+			);
+			path = optional;
+			sourceTree = "<group>";
+		};
+		B085BD672F82922D0054A773 /* lib */ = {
+			isa = PBXGroup;
+			children = (
+				B085BD642F82922D0054A773 /* optional */,
+				B085BD652F82922D0054A773 /* SDL2_image.dll */,
+				B085BD662F82922D0054A773 /* SDL2_image.lib */,
+			);
+			path = lib;
+			sourceTree = "<group>";
+		};
+		B085BD6A2F82922D0054A773 /* SDL_image */ = {
+			isa = PBXGroup;
+			children = (
+				B085BD672F82922D0054A773 /* lib */,
+				B085BD682F82922D0054A773 /* SDL_image.h */,
+				B085BD692F82922D0054A773 /* SDL2_image.framework */,
+			);
+			path = SDL_image;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -1751,6 +1863,7 @@
 				B018E79B2D5368E9001DAEB9 /* Sources */,
 				B018E79C2D5368E9001DAEB9 /* Frameworks */,
 				B018E79D2D5368E9001DAEB9 /* CopyFiles */,
+				B085BD7A2F82930F0054A773 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1804,6 +1917,10 @@
 				B018EAAD2D5370D0001DAEB9 /* main.cpp in Sources */,
 				B085BD4F2F7E04BA0054A773 /* SceneDB.cpp in Sources */,
 				B085BD502F7E04BA0054A773 /* TemplateDB.cpp in Sources */,
+				B085BD5B2F8289A80054A773 /* Renderer.cpp in Sources */,
+				B085BD5C2F8289A80054A773 /* TextDB.cpp in Sources */,
+				B085BD5D2F8289A80054A773 /* AudioDB.cpp in Sources */,
+				B085BD5E2F8289A80054A773 /* ImageDB.cpp in Sources */,
 				B018EAAE2D5370D0001DAEB9 /* Engine.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1932,9 +2049,24 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9CTL5LS3T7;
 				ENABLE_HARDENED_RUNTIME = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/SDL_image",
+					"$(PROJECT_DIR)/SDL_mixer",
+					"$(PROJECT_DIR)/SDL_ttf",
+					"$(PROJECT_DIR)/SDL2",
+					"$(PROJECT_DIR)/SDL_image/lib",
+					"$(PROJECT_DIR)/SDL_mixer/lib",
+					"$(PROJECT_DIR)/SDL_ttf/lib",
+					"$(PROJECT_DIR)/SDL2/lib",
+				);
 				HEADER_SEARCH_PATHS = (
 					"\"$(PROJECT_DIR)/glm/glm\"",
 					"\"$(PROJECT_DIR)/rapidjson-1.1.0/include\"",
+					"\"$(PROJECT_DIR)/SDL2\"",
+					"\"$(PROJECT_DIR)/SDL_image\"",
+					"\"$(PROJECT_DIR)/SDL_mixer\"",
+					"\"$(PROJECT_DIR)/SDL_ttf\"",
 				);
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1947,9 +2079,24 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 9CTL5LS3T7;
 				ENABLE_HARDENED_RUNTIME = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/SDL_image",
+					"$(PROJECT_DIR)/SDL_mixer",
+					"$(PROJECT_DIR)/SDL_ttf",
+					"$(PROJECT_DIR)/SDL2",
+					"$(PROJECT_DIR)/SDL_image/lib",
+					"$(PROJECT_DIR)/SDL_mixer/lib",
+					"$(PROJECT_DIR)/SDL_ttf/lib",
+					"$(PROJECT_DIR)/SDL2/lib",
+				);
 				HEADER_SEARCH_PATHS = (
 					"\"$(PROJECT_DIR)/glm/glm\"",
 					"\"$(PROJECT_DIR)/rapidjson-1.1.0/include\"",
+					"\"$(PROJECT_DIR)/SDL2\"",
+					"\"$(PROJECT_DIR)/SDL_image\"",
+					"\"$(PROJECT_DIR)/SDL_mixer\"",
+					"\"$(PROJECT_DIR)/SDL_ttf\"",
 				);
 				OTHER_CPLUSPLUSFLAGS = "$(OTHER_CFLAGS)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
