@@ -494,8 +494,8 @@ void Engine::RenderActors()
 		SDL_FRect dst;
 		dst.x = screen_x - scaled_pivot_x;
 		dst.y = screen_y - scaled_pivot_y;
-		dst.w = tex_w * abs(actor->transform_scale.x);
-		dst.h = tex_h * abs(actor->transform_scale.y);
+		dst.w = tex_w * glm::abs(actor->transform_scale.x);
+		dst.h = tex_h * glm::abs(actor->transform_scale.y);
 
 		SDL_FPoint pivot = { static_cast<int>(pivot_x), static_cast<int>(pivot_y) };
 
