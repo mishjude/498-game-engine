@@ -561,16 +561,55 @@ void Engine::Update()
 			if (current_frame >= last_damage_frame + 180) {
 				player_health--;
 				last_damage_frame = current_frame;
+				if (player_health <= 0) {
+					game_over = true;
+					if (engine_check.game_lose_image != "") {
+						game_over_image_path = engine_check.game_lose_image;
+					}
+
+					if (engine_check.game_lose_audio != "") {
+						game_over_audio_path = engine_check.game_lose_audio;
+						AudioHelper::Mix_HaltChannel(0);// stop bgm
+						AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio); // play bad ending audio
+					}
+
+					return; // skip the rest of Update/Render for this frame
+				}
 			}
 		}
 
 		// ---- win/lose (ONLY if not in cooldown) ----
 		if (current_frame >= last_damage_frame + 180) {
 			if (dialogue.find("[you win]") != std::string::npos) {
-				// handle win
+				game_over = true;
+
+				if (engine_check.game_win_image != "") {
+					game_over_image_path = engine_check.game_win_image;
+				}
+
+				if (engine_check.game_win_audio != "") {
+					game_over_audio_path = engine_check.game_win_audio;
+					AudioHelper::Mix_HaltChannel(0);                       // stop bgm
+					AudioDB::LoadAndPlayBGM(engine_check.game_win_audio);
+				}
+
+				return;
 			}
 			if (dialogue.find("[game over]") != std::string::npos) {
-				// handle loss
+				game_over = true;
+
+				// Choose bad ending assets if they exist
+				if (engine_check.game_lose_image != "") {
+					game_over_image_path = engine_check.game_lose_image;
+				}
+
+				if (engine_check.game_lose_audio != "") {
+					game_over_audio_path = engine_check.game_lose_audio;
+					AudioHelper::Mix_HaltChannel(0);// stop bgm
+					AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio); // play bad ending audio
+				}
+
+				return; // skip the rest of Update/Render for this frame
 			}
 		}
 		active_dialogue.push_back(dialogue);
