@@ -63,7 +63,6 @@ public:
 		std::fclose(file_pointer);
 
 		if (out_document.HasParseError()) {
-			rapidjson::ParseErrorCode errorCode = out_document.GetParseError();
 			std::cout << "error parsing json at [" << path << "]" << std::endl;
 			exit(0);
 		}

@@ -69,7 +69,12 @@ void TextDB::RenderAll() {
         float w, h;
         Helper::SDL_QueryTexture(texture, &w, &h);
 
-        SDL_FRect dst = { req.x, req.y, w, h };
+        SDL_FRect dst = {
+        static_cast<float>(req.x),
+        static_cast<float>(req.y),
+        static_cast<float>(w),
+        static_cast<float>(h)
+            };
         Helper::SDL_RenderCopy(renderer, texture, nullptr, &dst);
 
         SDL_DestroyTexture(texture);
