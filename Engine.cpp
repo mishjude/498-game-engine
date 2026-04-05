@@ -316,8 +316,6 @@ void Engine::Update()
 	if (game_over) {
 		return;
 	}
-	bool triggered_game_over_command = false;
-	bool triggered_you_win_command = false;
 	active_dialogue.clear();
 	uint64_t actor_frame = Helper::GetFrameNumber();
 	bool update_npcs = (actor_frame > 0) && (actor_frame % 60 == 0);
@@ -571,7 +569,7 @@ void Engine::RenderActors()
 		dst.w = tex_w * glm::abs(actor->transform_scale.x);
 		dst.h = tex_h * glm::abs(actor->transform_scale.y);
 
-		SDL_FPoint pivot = { static_cast<int>(pivot_x), static_cast<int>(pivot_y) };
+		SDL_FPoint pivot = { static_cast<float>(pivot_x), static_cast<float>(pivot_y) };
 
 		SDL_RendererFlip flip = SDL_FLIP_NONE;
 		if (actor->transform_scale.x < 0) flip = (SDL_RendererFlip)(flip | SDL_FLIP_HORIZONTAL);
