@@ -205,46 +205,22 @@ void Engine::Run() {
 				255);
 			SDL_RenderClear(renderer);
 
-			if (!game_over && player_health <= 0) {
-				game_over = true;
-
-				if (!engine_check.game_lose_image.empty())
-					game_over_image_path = engine_check.game_lose_image;
-
-				if (!engine_check.game_lose_audio.empty()) {
-					game_over_audio_path = engine_check.game_lose_audio;
-					AudioHelper::Mix_HaltChannel(0); // stop BGM
-					AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio);
-				}
-			}
-
-			if (game_over) {
-				SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
-				if (game_over_texture) {
-					Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
-				}
-				else {
-					exit(0);
-				}
-				TextDB::RenderAll();
-				Helper::SDL_RenderPresent(renderer);
-				continue;
-			}
-
 			Update();
 
-			float cam_x = player_position.x + engine_check.cam_offset.x;
-			float cam_y = player_position.y + engine_check.cam_offset.y;
+			if (!game_over) {
+				float cam_x = player_position.x + engine_check.cam_offset.x;
+				float cam_y = player_position.y + engine_check.cam_offset.y;
 
-			camera_pixel_offset.x = cam_x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
-			camera_pixel_offset.y = cam_y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
+				camera_pixel_offset.x = cam_x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
+				camera_pixel_offset.y = cam_y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
 
-			RenderActors();
-			RenderHUD();
-			RenderDialogue();
-			TextDB::RenderAll();
+				RenderActors();
+				RenderHUD();
+				RenderDialogue();
+				TextDB::RenderAll();
 
-			Helper::SDL_RenderPresent(renderer);
+				Helper::SDL_RenderPresent(renderer);
+			}
 		}
 	}
 
@@ -588,7 +564,7 @@ void Engine::Update()
 					if (engine_check.game_lose_audio != "") {
 						game_over_audio_path = engine_check.game_lose_audio;
 						AudioHelper::Mix_HaltChannel(0);// stop bgm
-						AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio); // play bad ending audio
+						AudioDB::LoadAndPlayClip(engine_check.game_lose_audio); // play bad ending audio
 					}
 					SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
 					if (game_over_texture) {
