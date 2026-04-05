@@ -12,7 +12,6 @@
 #include "glm.hpp"
 #include "rapidjson/filereadstream.h"
 #include "rapidjson/document.h"
-#include <SDL_stdinc.h>
 #include "AudioDB.h"
 
 
