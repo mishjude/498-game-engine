@@ -477,8 +477,8 @@ void Engine::RenderActors()
 		SDL_Texture* tex = image_check.GetTexture(actor->view_image);
 		if (!tex) continue;
 
-		int tex_w, tex_h;
-		SDL_QueryTexture(tex, NULL, NULL, &tex_w, &tex_h);
+		float tex_w, tex_h;
+		Helper::SDL_QueryTexture(tex, &tex_w, &tex_h);
 
 		// Determine pivot
 		float pivot_x = actor->view_pivot_offset.x >= 0 ? actor->view_pivot_offset.x : tex_w * 0.5f;
@@ -488,19 +488,29 @@ void Engine::RenderActors()
 		float screen_x = actor->transform_position.x * CELL_SIZE - camera_pixel_offset.x;
 		float screen_y = actor->transform_position.y * CELL_SIZE - camera_pixel_offset.y;
 
-		SDL_Rect dst;
+		SDL_FRect dst;
 		dst.x = static_cast<int>(screen_x - pivot_x);
 		dst.y = static_cast<int>(screen_y - pivot_y);
-		dst.w = static_cast<int>(tex_w * std::abs(actor->transform_scale.x));
-		dst.h = static_cast<int>(tex_h * std::abs(actor->transform_scale.y));
+		dst.w = static_cast<int>(tex_w * glm::abs(actor->transform_scale.x));
+		dst.h = static_cast<int>(tex_h * glm::abs(actor->transform_scale.y));
 
-		SDL_Point pivot = { static_cast<int>(pivot_x), static_cast<int>(pivot_y) };
+		SDL_FPoint pivot = { static_cast<int>(pivot_x), static_cast<int>(pivot_y) };
 
 		SDL_RendererFlip flip = SDL_FLIP_NONE;
 		if (actor->transform_scale.x < 0) flip = (SDL_RendererFlip)(flip | SDL_FLIP_HORIZONTAL);
 		if (actor->transform_scale.y < 0) flip = (SDL_RendererFlip)(flip | SDL_FLIP_VERTICAL);
 
-		SDL_RenderCopyEx(renderer, tex, NULL, &dst, actor->transform_rotation_degrees, &pivot, flip);
+		Helper::SDL_RenderCopyEx(
+			actor->id,
+			actor->actor_name,
+			renderer,
+			tex,
+			nullptr,
+			&dst,
+			actor->transform_rotation_degrees,
+			&pivot,
+			flip
+		);
 	}
 }
 
