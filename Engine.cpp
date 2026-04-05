@@ -205,13 +205,18 @@ void Engine::Run() {
 				255);
 			SDL_RenderClear(renderer);
 
-			Update();
+			if (!game_over && player_health <= 0) {
+				game_over = true;
 
-			float cam_x = player_position.x + engine_check.cam_offset.x;
-			float cam_y = player_position.y + engine_check.cam_offset.y;
+				if (!engine_check.game_lose_image.empty())
+					game_over_image_path = engine_check.game_lose_image;
 
-			camera_pixel_offset.x = cam_x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
-			camera_pixel_offset.y = cam_y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
+				if (!engine_check.game_lose_audio.empty()) {
+					game_over_audio_path = engine_check.game_lose_audio;
+					AudioHelper::Mix_HaltChannel(0); // stop BGM
+					AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio);
+				}
+			}
 
 			if (game_over) {
 				SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
@@ -225,6 +230,15 @@ void Engine::Run() {
 				Helper::SDL_RenderPresent(renderer);
 				continue;
 			}
+
+			Update();
+
+			float cam_x = player_position.x + engine_check.cam_offset.x;
+			float cam_y = player_position.y + engine_check.cam_offset.y;
+
+			camera_pixel_offset.x = cam_x * CELL_SIZE - engine_check.actual_cam_width * 0.5f;
+			camera_pixel_offset.y = cam_y * CELL_SIZE - engine_check.actual_cam_height * 0.5f;
+
 			RenderActors();
 			RenderHUD();
 			RenderDialogue();
@@ -564,7 +578,7 @@ void Engine::Update()
 
 	if (next_scene) {
 		LoadScene(scene_to_load);  // reuse your existing logic
-		return; // ?? DISCARD FRAME (no rendering this frame)
+		return;
 	}
 }
 
