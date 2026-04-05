@@ -780,6 +780,16 @@ void Engine::LoadScene(const std::string& scene_to_load)
 
 		actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)]
 			.push_back(&actor);
+
+		if (actor.view_image != "") {
+			image_check.LoadTexture(renderer, actor.view_image);
+		}
+		if (actor.actor_name == "player") {
+			if (engine_check.hp_image == "") {
+				std::cout << "error: player actor requires an hp_image be defined";
+				exit(0);
+			}
+		}
 	}
 	// ---- Update player position ----
 	player_position = scene_check.modded_player_position;
