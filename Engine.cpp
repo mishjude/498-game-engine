@@ -7,6 +7,7 @@
 #include "EngineUtils.h"
 #include "TextDB.h"
 #include "AudioDB.h"
+#include "AudioHelper.h"
 
 bool Engine::Init() {
 	engine_check.checkResourcesDir();
@@ -174,6 +175,11 @@ void Engine::Run() {
 			ShowIntroScreen();
 		}
 		else {
+			if (!bgm_started && engine_check.gameplay_audio != "") {
+
+				AudioDB::LoadAndPlayBGM(engine_check.gameplay_audio);
+				bgm_started = true;
+			}
 			// Normal clear screen loop (Test 0 behavior)
 			while (Helper::SDL_PollEvent(&e)) {
 				if (e.type == SDL_QUIT) running = false;

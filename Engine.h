@@ -64,6 +64,7 @@ private:
 	SceneDB scene_check;
 	ImageDB image_check;
 	const float CELL_SIZE = 100.0f;
+	bool bgm_started = false;
 
 
 	std::vector<const Modded_Actor*> contact_actors;

@@ -13,6 +13,7 @@
 #include "rapidjson/filereadstream.h"
 #include "rapidjson/document.h"
 #include <SDL_stdinc.h>
+#include "AudioDB.h"
 
 
 
@@ -34,6 +35,7 @@ public:
 	std::string font_name = "";
 	std::vector<std::string> actual_intro_text;
 	std::string title_music = "";
+	std::string gameplay_audio;
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
 	{
@@ -115,6 +117,10 @@ public:
 		font_name = gameDoc.HasMember("font") ? gameDoc["font"].GetString() : "";
 
 		title_music = gameDoc.HasMember("intro_bgm") ? gameDoc["intro_bgm"].GetString() : "";
+
+		if (gameDoc.HasMember("gameplay_audio") && gameDoc["gameplay_audio"].IsString()) {
+			gameplay_audio = gameDoc["gameplay_audio"].GetString();
+		}
 	}
 
 	void loadRenderConfig() {
