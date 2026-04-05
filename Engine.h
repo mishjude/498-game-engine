@@ -44,7 +44,6 @@ private:
 
 	void LoadIntroImages(); // helper to load intro images
 	void ShowIntroScreen();
-	//void RenderActor(const Modded_Actor* actor, SDL_Renderer* renderer, const glm::ivec2& cam_pos);
 	void RenderActors();
 	void RenderHUD();
 	void RenderDialogue();

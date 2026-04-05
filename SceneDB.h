@@ -37,8 +37,6 @@ struct Modded_Actor {
     glm::ivec2 view_pivot_offset = glm::ivec2(-1, -1);
     bool has_view_pivot_offset_x = false;
     bool has_view_pivot_offset_y = false;
-    int health = 3; //placeholder??? where to find health info....
-	int score = 0; //placeholder???
     std::optional<int> render_order;
 };
 

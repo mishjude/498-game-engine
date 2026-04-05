@@ -721,7 +721,7 @@ void Engine::RenderHUD()
 		float w, h;
 		Helper::SDL_QueryTexture(hp_texture, &w, &h);
 
-		for (int i = 0; i < player->health; i++) {
+		for (int i = 0; i < player_health; i++) {
 			SDL_FRect dst;
 			dst.x = 5 + i * (w + 5);
 			dst.y = 25;
@@ -733,7 +733,7 @@ void Engine::RenderHUD()
 	}
 
 	// ---- Draw Score ----
-	std::string score_text = "score : " + std::to_string(player->score);
+	std::string score_text = "score : " + player_score;
 
 	TextDB::DrawText(score_text, 5, 5);
 	TextDB::RenderAll();
