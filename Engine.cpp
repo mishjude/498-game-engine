@@ -218,6 +218,9 @@ void Engine::Run() {
 				if (game_over_texture) {
 					Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
 				}
+				else {
+					exit(0);
+				}
 				TextDB::RenderAll();
 				Helper::SDL_RenderPresent(renderer);
 				continue;
