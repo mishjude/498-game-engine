@@ -28,9 +28,7 @@ public:
 
 
 	void GameLoop();
-	void Input(SDL_Scancode key);
 	void Update();
-	void Render();
 	bool Is_Valid_Move(const glm::ivec2& new_position);
 	bool InCameraBounds(int y, int x) const;
 

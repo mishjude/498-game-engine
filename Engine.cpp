@@ -206,9 +206,9 @@ void Engine::Run() {
 				float cam_y = player_position.y + engine_check.cam_offset.y;
 				float zoom = engine_check.zoom_factor;
 
-				camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
+				camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f);
 
-				camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
+				camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f);
 
 				SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
 				RenderActors();
@@ -273,37 +273,6 @@ void Engine::GameLoop()
 		hp_texture = image_check.LoadTexture(renderer, engine_check.hp_image);
 	}
 
-}
-
-void Engine::Input(SDL_Scancode key)
-{
-	Modded_Actor* player = nullptr;
-
-	for (Modded_Actor& actor : scene_check.actual_actors) {
-		if (actor.actor_name == "player") {
-			player = &actor;
-			break;
-		}
-	}
-
-	if (!player) return;
-
-	glm::vec2 dir(0, 0);
-
-	switch (key) {
-	case SDL_SCANCODE_UP:    dir = { 0, -1 }; break;
-	case SDL_SCANCODE_DOWN:  dir = { 0, 1 };  break;
-	case SDL_SCANCODE_LEFT:  dir = { -1, 0 }; break;
-	case SDL_SCANCODE_RIGHT: dir = { 1, 0 };  break;
-	default: return;
-	}
-
-	glm::vec2 new_pos = player->transform_position + dir;
-
-	if (Is_Valid_Move(new_pos)) {
-		player->transform_position = new_pos;
-		player_position = new_pos;
-	}
 }
 
 void Engine::Update()
@@ -543,13 +512,8 @@ void Engine::RenderActors()
 		scene_check.sorted_actors_by_id.end(),
 		[](Modded_Actor* a, Modded_Actor* b)
 		{
-			int a_val = a->render_order.has_value()
-				? static_cast<float>(a->render_order.value())
-				: static_cast<float>(a->transform_position.y);
-
-			int b_val = b->render_order.has_value()
-				? static_cast<float>(b->render_order.value())
-				: static_cast<float>(b->transform_position.y);
+			float a_val = a->render_order.has_value() ? static_cast<float>(a->render_order.value()) : a->transform_position.y;
+			float b_val = b->render_order.has_value() ? static_cast<float>(b->render_order.value()) : b->transform_position.y;
 
 			if (a_val != b_val)
 				return a_val < b_val;
@@ -579,7 +543,7 @@ void Engine::RenderActors()
 		dst.w = tex_w * glm::abs(actor->transform_scale.x);
 		dst.h = tex_h * glm::abs(actor->transform_scale.y);
 
-		SDL_FPoint pivot = { static_cast<float>(pivot_x), static_cast<float>(pivot_y) };
+		SDL_FPoint pivot = {pivot_x, pivot_y};
 
 		SDL_RendererFlip flip = SDL_FLIP_NONE;
 		if (actor->transform_scale.x < 0) flip = (SDL_RendererFlip)(flip | SDL_FLIP_HORIZONTAL);
