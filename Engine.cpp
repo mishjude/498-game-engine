@@ -172,7 +172,6 @@ void Engine::Run() {
 
 	while (running) {
 		Update();
-
 		bool intro_images_done = (current_intro >= intro_textures.size());
 		bool intro_text_done = (engine_check.actual_intro_text.empty() ||
 			current_intro_text >= engine_check.actual_intro_text.size());
@@ -200,7 +199,7 @@ void Engine::Run() {
 				255);
 			SDL_RenderClear(renderer);
 
-			
+			Update();
 
 			if (!game_over) {
 				float cam_x = player_position.x + engine_check.cam_offset.x;
