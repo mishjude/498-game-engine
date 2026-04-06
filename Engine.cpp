@@ -302,7 +302,6 @@ void Engine::GameLoop()
 	}
 
 	player_position = scene_check.modded_player_position;
-
 	if (!engine_check.hp_image.empty()) {
 		hp_texture = image_check.LoadTexture(renderer, engine_check.hp_image);
 	}
