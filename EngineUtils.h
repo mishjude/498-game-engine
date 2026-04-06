@@ -45,6 +45,7 @@ public:
 	float zoom_factor = 1.0f;
 	float player_movement_speed = 0.02f;
 	float cam_ease_factor = 1.0f;
+	bool x_scale_actor_flipping_on_movement = false;
 
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
@@ -192,6 +193,10 @@ public:
 
 		if (renderDoc.HasMember("cam_ease_factor") && renderDoc["cam_ease_factor"].IsNumber()) {
 			cam_ease_factor = renderDoc["cam_ease_factor"].GetFloat();
+		}
+
+		if (renderDoc.HasMember("x_scale_actor_flipping_on_movement") && renderDoc["x_scale_actor_flipping_on_movement"].IsBool()) {
+			x_scale_actor_flipping_on_movement = renderDoc["x_scale_actor_flipping_on_movement"].GetBool();
 		}
 	}
 

@@ -198,7 +198,7 @@ void Engine::Run() {
 	SDL_RenderClear(renderer);
 
 	// Initialize camera_position so easing starts correctly
-	camera_position = player_position;
+	camera_position = player_position + engine_check.cam_offset;
 
 	// Then convert to pixel offset for rendering
 	float zoom = engine_check.zoom_factor;
@@ -272,6 +272,10 @@ void Engine::GameLoop()
 		scene_check.sorted_actors_by_id.push_back(&actor);
 		if (actor.view_image != "") {
 			image_check.LoadTexture(renderer, actor.view_image);
+			actor.current_view_image = actor.view_image;
+		}
+		if (actor.view_image_back != "") {
+			image_check.LoadTexture(renderer, actor.view_image_back);
 		}
 		if (actor.actor_name == "player") {
 			if (engine_check.hp_image == "") {
@@ -325,6 +329,23 @@ void Engine::Update()
 			for (Modded_Actor& actor : scene_check.actual_actors) {
 				if (actor.actor_name == "player") {
 					actor.transform_position = new_pos;
+					if (engine_check.x_scale_actor_flipping_on_movement) {
+						if (dir.x > 0.0f) {
+							actor.transform_scale.x = std::abs(actor.transform_scale.x);
+						}
+						else if (dir.x < 0.0f) {
+							actor.transform_scale.x = -std::abs(actor.transform_scale.x);
+						}
+					}
+					if (!actor.view_image_back.empty()) {
+
+						if (dir.y < 0.0f) {
+							actor.current_view_image = actor.view_image_back;
+						}
+						else if (dir.y > 0.0f) {
+							actor.current_view_image = actor.view_image;
+						}
+					}
 					break;
 				}
 			}
@@ -341,6 +362,25 @@ void Engine::Update()
 			}
 			else {
 				actor.velocity = -actor.velocity;
+			}
+
+			if (engine_check.x_scale_actor_flipping_on_movement) {
+				if (actor.velocity.x > 0.0f) {
+					actor.transform_scale.x = std::abs(actor.transform_scale.x);
+				}
+				else if (actor.velocity.x < 0.0f) {
+					actor.transform_scale.x = -std::abs(actor.transform_scale.x);
+				}
+			}
+			if (!actor.view_image_back.empty()) {
+
+				if (actor.velocity.y < 0.0f) {
+					actor.current_view_image = actor.view_image_back;
+				}
+				else if (actor.velocity.y > 0.0f) {
+					actor.current_view_image = actor.view_image;
+				}
+				// Do nothing if velocity.y == 0
 			}
 		}
 		
@@ -547,9 +587,9 @@ void Engine::RenderActors()
 		});
 	for (Modded_Actor* actor : scene_check.sorted_actors_by_id)
 	{
-		if (actor->view_image.empty()) continue;
+		if (actor->current_view_image.empty()) continue;
 
-		SDL_Texture* tex = image_check.GetTexture(actor->view_image);
+		SDL_Texture* tex = image_check.GetTexture(actor->current_view_image);
 		if (!tex) continue;
 
 		float tex_w, tex_h;
