@@ -620,7 +620,7 @@ float Engine::GetPivotYOffset(Modded_Actor* actor)
 		? actor->view_pivot_offset.y
 		: tex_h * 0.5f;
 
-	return pivot_y / CELL_SIZE; // convert pixels ? world units
+	return pivot_y / CELL_SIZE;
 }
 
 
