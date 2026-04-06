@@ -198,7 +198,7 @@ void Engine::Run() {
 	SDL_RenderClear(renderer);
 
 	// Initialize camera_position so easing starts correctly
-	camera_position = player_position + engine_check.cam_offset;
+	camera_position = player_position;
 
 	// Then convert to pixel offset for rendering
 	float zoom = engine_check.zoom_factor;
