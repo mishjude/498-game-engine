@@ -875,7 +875,6 @@ void Engine::RenderActors()
 
 		SDL_Texture* tex = image_check.GetTexture(actor->current_view_image);
 		if (!tex) continue;
-
 		float tex_w, tex_h;
 		Helper::SDL_QueryTexture(tex, &tex_w, &tex_h);
 
