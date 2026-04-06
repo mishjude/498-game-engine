@@ -197,7 +197,6 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
             if (actorData.HasMember("damage_sfx") && actorData["damage_sfx"].IsString()) {
                 actor.damage_sfx = actorData["damage_sfx"].GetString();
             }
-
             actors.emplace_back(actor);
         }
     }
