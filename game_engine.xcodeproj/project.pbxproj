@@ -23,6 +23,7 @@
 		B085BD802F8293280054A773 /* SDL2_ttf.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD7E2F8293280054A773 /* SDL2_ttf.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B085BD822F8293320054A773 /* SDL2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD812F8293320054A773 /* SDL2.framework */; };
 		B085BD832F8293320054A773 /* SDL2.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B085BD812F8293320054A773 /* SDL2.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B0DA8A722F843A4600D4FDEE /* Input.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B0DA8A712F843A4600D4FDEE /* Input.cpp */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -833,6 +834,8 @@
 		B085BD7B2F82931D0054A773 /* SDL2_mixer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2_mixer.framework; path = SDL_mixer/lib/SDL2_mixer.framework; sourceTree = "<group>"; };
 		B085BD7E2F8293280054A773 /* SDL2_ttf.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2_ttf.framework; path = SDL_ttf/lib/SDL2_ttf.framework; sourceTree = "<group>"; };
 		B085BD812F8293320054A773 /* SDL2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2.framework; path = SDL2/lib/SDL2.framework; sourceTree = "<group>"; };
+		B0DA8A702F843A4600D4FDEE /* Input.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Input.h; sourceTree = "<group>"; };
+		B0DA8A712F843A4600D4FDEE /* Input.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Input.cpp; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -853,6 +856,8 @@
 		B018E7962D5368E9001DAEB9 = {
 			isa = PBXGroup;
 			children = (
+				B0DA8A702F843A4600D4FDEE /* Input.h */,
+				B0DA8A712F843A4600D4FDEE /* Input.cpp */,
 				B085BD512F8289A80054A773 /* AudioDB.h */,
 				B085BD522F8289A80054A773 /* AudioDB.cpp */,
 				B085BD532F8289A80054A773 /* AudioHelper.h */,
@@ -1920,6 +1925,7 @@
 				B085BD5B2F8289A80054A773 /* Renderer.cpp in Sources */,
 				B085BD5C2F8289A80054A773 /* TextDB.cpp in Sources */,
 				B085BD5D2F8289A80054A773 /* AudioDB.cpp in Sources */,
+				B0DA8A722F843A4600D4FDEE /* Input.cpp in Sources */,
 				B085BD5E2F8289A80054A773 /* ImageDB.cpp in Sources */,
 				B018EAAE2D5370D0001DAEB9 /* Engine.cpp in Sources */,
 			);
