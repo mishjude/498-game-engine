@@ -162,8 +162,12 @@ void Engine::Run() {
 	running = true;
 	SDL_Event e;
 
-	//start on frame 0
-	Input::Update();
+	while (Helper::SDL_PollEvent(&e)) {
+		if (e.type == SDL_QUIT) {
+			running = false;
+		}
+		Input::HandleEvent(e);
+	}
 	Update();
 
 	while (running) {
@@ -184,9 +188,9 @@ void Engine::Run() {
 				if (e.type == SDL_QUIT) {
 					running = false;
 				}
+				Input::HandleEvent(e);
 			}
 			
-			Input::Update();
 
 			SDL_SetRenderDrawColor(renderer,
 				engine_check.clear_r,

@@ -1,38 +1,18 @@
 #include "Input.h"
 
-// Static members
-const Uint8* Input::current_state = nullptr;
-std::unordered_map<SDL_Scancode, bool> Input::previous_state;
+std::unordered_map<SDL_Scancode, bool> Input::key_states;
 
-void Input::Update() {
-    // Get current keyboard state
-    current_state = SDL_GetKeyboardState(NULL);
-
-    // Update previous state map
-    for (int i = 0; i < SDL_NUM_SCANCODES; i++) {
-        previous_state[(SDL_Scancode)i] = current_state[i];
+void Input::HandleEvent(const SDL_Event& e)
+{
+    if (e.type == SDL_KEYDOWN) {
+        key_states[e.key.keysym.scancode] = true;
+    }
+    else if (e.type == SDL_KEYUP) {
+        key_states[e.key.keysym.scancode] = false;
     }
 }
 
-bool Input::GetKey(SDL_Scancode key) {
-    if (!current_state) return false;
-    return current_state[key];
-}
-
-bool Input::GetKeyDown(SDL_Scancode key) {
-    if (!current_state) return false;
-
-    bool current = current_state[key];
-    bool previous = previous_state[key];
-
-    return current && !previous;
-}
-
-bool Input::GetKeyUp(SDL_Scancode key) {
-    if (!current_state) return false;
-
-    bool current = current_state[key];
-    bool previous = previous_state[key];
-
-    return !current && previous;
+bool Input::GetKey(SDL_Scancode key)
+{
+    return key_states[key];
 }
