@@ -8,6 +8,7 @@
 #include "TextDB.h"
 #include "AudioDB.h"
 #include "AudioHelper.h"
+#include "Input.h"
 
 bool Engine::Init() {
 	engine_check.checkResourcesDir();
@@ -47,7 +48,7 @@ bool Engine::Init() {
 		exit(0);
 	}
 	
-	LoadIntroImages(); // load images from engine_check.actual_intro_images (from config)
+	LoadIntroImages(); 
 	GameLoop();
 
 	if (!AudioDB::Init()) {
@@ -129,16 +130,12 @@ void Engine::ShowIntroScreen() {
 		255);
 	SDL_RenderClear(renderer);
 
-	//draw image if it exists
 	if (!intro_textures.empty()) {
 		int image_index = current_intro;
-
-		//keep same image if we run out of images but still have text
 		if (image_index >= intro_textures.size() && current_intro_text < engine_check.actual_intro_text.size()) {
 			image_index = intro_textures.size() - 1;
 		}
 
-		//only render if the index is less than the size to prevent segfaults
 		if (image_index < intro_textures.size()) {
 			Helper::SDL_RenderCopy(renderer, intro_textures[image_index], nullptr, nullptr);
 		}
@@ -176,27 +173,16 @@ void Engine::Run() {
 		}
 		else {
 			if (!bgm_started && engine_check.gameplay_audio != "") {
-
 				AudioDB::LoadAndPlayBGM(engine_check.gameplay_audio);
 				bgm_started = true;
 			}
-			// Normal clear screen loop (Test 0 behavior)
 			while (Helper::SDL_PollEvent(&e)) {
 				if (e.type == SDL_QUIT) {
 					running = false;
 				}
-				else if (e.type == SDL_KEYDOWN) {
-					bool intro_images_done = (current_intro >= intro_textures.size());
-					bool intro_text_done = (engine_check.actual_intro_text.empty() ||
-						current_intro_text >= engine_check.actual_intro_text.size());
-
-					if (!intro_images_done || !intro_text_done) {
-						continue;
-					}
-
-					Input(e.key.keysym.scancode);
-				}
-			} 
+			}
+			
+			Input::Update();
 
 			SDL_SetRenderDrawColor(renderer,
 				engine_check.clear_r,
@@ -227,7 +213,6 @@ void Engine::Run() {
 			}
 		}
 	}
-
 }
 
 void Engine::Shutdown() {
@@ -252,7 +237,7 @@ void Engine::GameLoop()
 
 	scene_check.sorted_actors_by_id.clear();
 	for (Modded_Actor& actor : scene_check.actual_actors) {
-		scene_check.sorted_actors_by_id.push_back(&actor);  // Store the address of each actor
+		scene_check.sorted_actors_by_id.push_back(&actor);
 		if (actor.view_image != "") {
 			image_check.LoadTexture(renderer, actor.view_image);
 		}
@@ -276,8 +261,6 @@ void Engine::GameLoop()
 
 	player_position = scene_check.modded_player_position;
 
-	
-
 	if (!engine_check.hp_image.empty()) {
 		hp_texture = image_check.LoadTexture(renderer, engine_check.hp_image);
 	}
@@ -297,7 +280,7 @@ void Engine::Input(SDL_Scancode key)
 
 	if (!player) return;
 
-	glm::ivec2 dir(0, 0);
+	glm::vec2 dir(0, 0);
 
 	switch (key) {
 	case SDL_SCANCODE_UP:    dir = { 0, -1 }; break;
@@ -307,7 +290,7 @@ void Engine::Input(SDL_Scancode key)
 	default: return;
 	}
 
-	glm::ivec2 new_pos = player->transform_position + dir;
+	glm::vec2 new_pos = player->transform_position + dir;
 
 	if (Is_Valid_Move(new_pos)) {
 		player->transform_position = new_pos;
@@ -320,23 +303,50 @@ void Engine::Update()
 	if (game_over) {
 		return;
 	}
+
 	active_dialogue.clear();
 	uint64_t actor_frame = Helper::GetFrameNumber();
-	bool update_npcs = (actor_frame > 0) && (actor_frame % 60 == 0);
+	//bool update_npcs = (actor_frame > 0) && (actor_frame % 60 == 0);
 
-	for (Modded_Actor& actor : scene_check.actual_actors) {
-		if (update_npcs) {
-			glm::ivec2 new_position = actor.transform_position + actor.velocity;
+	//continuous player movement
+	glm::vec2 dir(0.0f);
+	if (Input::GetKey(SDL_SCANCODE_W) || Input::GetKey(SDL_SCANCODE_UP))    dir.y -= 1.0f;
+	if (Input::GetKey(SDL_SCANCODE_S) || Input::GetKey(SDL_SCANCODE_DOWN))  dir.y += 1.0f;
+	if (Input::GetKey(SDL_SCANCODE_A) || Input::GetKey(SDL_SCANCODE_LEFT))  dir.x -= 1.0f;
+	if (Input::GetKey(SDL_SCANCODE_D) || Input::GetKey(SDL_SCANCODE_RIGHT)) dir.x += 1.0f;
 
-			if (new_position != actor.transform_position) {
-				if (Is_Valid_Move(new_position)) {
-					actor.transform_position = new_position;
-				}
-				else {
-					actor.velocity = -actor.velocity; // bounce back
+	if (dir.x != 0.0f || dir.y != 0.0f) {
+		dir = glm::normalize(dir);
+
+		float player_movement_speed = engine_check.player_movement_speed;
+
+		glm::vec2 new_pos = player_position + dir * player_movement_speed;
+
+		if (Is_Valid_Move(new_pos)) {
+			player_position = new_pos;
+			for (Modded_Actor& actor : scene_check.actual_actors) {
+				if (actor.actor_name == "player") {
+					actor.transform_position = new_pos;
+					break;
 				}
 			}
 		}
+	}
+
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		if (actor.actor_name == "player") continue;
+		
+		glm::vec2 new_position = actor.transform_position + actor.velocity;
+
+		if (new_position != actor.transform_position) {
+			if (Is_Valid_Move(new_position)) {
+				actor.transform_position = new_position;
+			}
+			else {
+				actor.velocity = -actor.velocity;
+			}
+		}
+		
 	}
 
 	struct ActorInteraction {
@@ -346,7 +356,6 @@ void Engine::Update()
 
 	std::vector<ActorInteraction> interactions;
 
-	// ---- SAME interaction detection as before ----
 	uint64_t key = Pack(player_position.x, player_position.y);
 	auto it = actors_by_position.find(key);
 
@@ -358,7 +367,7 @@ void Engine::Update()
 		}
 	}
 
-	static const glm::ivec2 offsets[] = {
+	static const glm::vec2 offsets[] = {
 		{-1,0},{1,0},{0,-1},{0,1},
 		{-1,-1},{1,-1},{-1,1},{1,1}
 	};
@@ -375,13 +384,11 @@ void Engine::Update()
 		}
 	}
 
-	// sort by actor id (same as before)
 	std::sort(interactions.begin(), interactions.end(),
 		[](const ActorInteraction& a, const ActorInteraction& b) {
 			return a.actor->id < b.actor->id;
 		});
 
-	// ---- cooldown system ----
 	static int last_damage_frame = -1000;
 	int current_frame = Helper::GetFrameNumber();
 
@@ -397,14 +404,12 @@ void Engine::Update()
 
 		if (dialogue.empty()) continue;
 
-		// ---- proceed to (SPECIAL CASE) ----
 		if (dialogue.find("proceed to ") != std::string::npos) {
 			scene_to_load = EngineUtils::obtain_word_after_phrase(dialogue, "proceed to ");
 			next_scene = true;
 			break;
 		}
 
-		// ---- score up ----
 		if (dialogue.find("[score up]") != std::string::npos) {
 			bool found = false;
 			for (auto* a : alr_score_up) {
@@ -416,7 +421,6 @@ void Engine::Update()
 			}
 		}
 
-		// ---- health down (WITH COOLDOWN) ----
 		if (dialogue.find("[health down]") != std::string::npos) {
 			if (current_frame >= last_damage_frame + 180) {
 				player_health--;
@@ -429,8 +433,8 @@ void Engine::Update()
 
 					if (engine_check.game_lose_audio != "") {
 						game_over_audio_path = engine_check.game_lose_audio;
-						AudioHelper::Mix_HaltChannel(0);// stop bgm
-						AudioDB::LoadAndPlayClip(engine_check.game_lose_audio); // play bad ending audio
+						AudioHelper::Mix_HaltChannel(0);
+						AudioDB::LoadAndPlayClip(engine_check.game_lose_audio);
 					}
 					SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
 					if (game_over_texture) {
@@ -442,12 +446,10 @@ void Engine::Update()
 					TextDB::RenderAll();
 					Helper::SDL_RenderPresent(renderer);
 
-					return; // skip the rest of Update/Render for this frame
+					return;
 				}
 			}
 		}
-
-		// ---- win/lose (ONLY if not in cooldown) ----
 		if (current_frame >= last_damage_frame + 180) {
 			if (dialogue.find("[you win]") != std::string::npos) {
 				game_over = true;
@@ -458,7 +460,7 @@ void Engine::Update()
 
 				if (engine_check.game_win_audio != "") {
 					game_over_audio_path = engine_check.game_win_audio;
-					AudioHelper::Mix_HaltChannel(0);                       // stop bgm
+					AudioHelper::Mix_HaltChannel(0);
 					AudioDB::LoadAndPlayClip(engine_check.game_win_audio);
 				}
 
@@ -477,15 +479,14 @@ void Engine::Update()
 			if (dialogue.find("[game over]") != std::string::npos) {
 				game_over = true;
 
-				// Choose bad ending assets if they exist
 				if (engine_check.game_lose_image != "") {
 					game_over_image_path = engine_check.game_lose_image;
 				}
 
 				if (engine_check.game_lose_audio != "") {
 					game_over_audio_path = engine_check.game_lose_audio;
-					AudioHelper::Mix_HaltChannel(0);// stop bgm
-					AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio); // play bad ending audio
+					AudioHelper::Mix_HaltChannel(0);
+					AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio);
 				}
 				SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
 				if (game_over_texture) {
@@ -496,14 +497,14 @@ void Engine::Update()
 				}
 				TextDB::RenderAll();
 				Helper::SDL_RenderPresent(renderer);
-				return; // skip the rest of Update/Render for this frame
+				return;
 			}
 		}
 		active_dialogue.push_back(dialogue);
 	}
 
 	if (next_scene) {
-		LoadScene(scene_to_load);  // reuse your existing logic
+		LoadScene(scene_to_load);
 		return;
 	}
 }
@@ -556,14 +557,11 @@ void Engine::RenderActors()
 		float tex_w, tex_h;
 		Helper::SDL_QueryTexture(tex, &tex_w, &tex_h);
 
-		// Determine pivot
 		float pivot_x = actor->view_pivot_offset.x >= 0 ? actor->view_pivot_offset.x : tex_w * 0.5f;
 		float pivot_y = actor->view_pivot_offset.y >= 0 ? actor->view_pivot_offset.y : tex_h * 0.5f;
-
 		float scaled_pivot_x = pivot_x * glm::abs(actor->transform_scale.x);
 		float scaled_pivot_y = pivot_y * glm::abs(actor->transform_scale.y);
 
-		// Compute screen position (pixels)
 		float screen_x = actor->transform_position.x * CELL_SIZE - camera_pixel_offset.x;
 		float screen_y = actor->transform_position.y * CELL_SIZE - camera_pixel_offset.y;
 
@@ -606,7 +604,6 @@ void Engine::RenderHUD()
 
 	if (!player) return;
 
-	// ---- Draw HP ----
 	if (hp_texture) {
 		float w, h;
 		Helper::SDL_QueryTexture(hp_texture, &w, &h);
@@ -621,8 +618,6 @@ void Engine::RenderHUD()
 			Helper::SDL_RenderCopy(renderer, hp_texture, nullptr, &dst);
 		}
 	}
-
-	// ---- Draw Score ----
 	std::string score_text = "score : " + std::to_string(player_score);
 
 	TextDB::DrawText(score_text, 5, 5);
@@ -647,7 +642,6 @@ void Engine::RenderDialogue()
 
 void Engine::LoadScene(const std::string& scene_to_load)
 {
-	// ---- Clear old scene ----
 	scene_check.sorted_actors_by_id.clear();
 	scene_check.actual_actors.clear();
 	actors_by_position.clear();
@@ -655,7 +649,6 @@ void Engine::LoadScene(const std::string& scene_to_load)
 
 	alr_score_up.clear();
 
-	// ---- Load new scene ----
 	std::string scene_path = "resources/scenes/" + scene_to_load + ".scene";
 	if (!scene_check.fileExists(scene_path)) {
 		std::cout << "error: scene " << scene_to_load << " is missing";
@@ -663,8 +656,6 @@ void Engine::LoadScene(const std::string& scene_to_load)
 	}
 
 	scene_check.loadScene(scene_to_load);
-
-	// ---- Rebuild actor structures ----
 	for (Modded_Actor& actor : scene_check.actual_actors) {
 		scene_check.sorted_actors_by_id.push_back(&actor);
 
@@ -681,6 +672,5 @@ void Engine::LoadScene(const std::string& scene_to_load)
 			}
 		}
 	}
-	// ---- Update player position ----
 	player_position = scene_check.modded_player_position;
 }

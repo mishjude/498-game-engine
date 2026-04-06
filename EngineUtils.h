@@ -43,6 +43,7 @@ public:
 	std::string game_win_audio = "";
 	glm::vec2 cam_offset = glm::vec2(0,0);
 	float zoom_factor = 1.0f;
+	float player_movement_speed = 0.02f;
 
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
@@ -147,6 +148,10 @@ public:
 
 		if (gameDoc.HasMember("game_over_good_audio") && gameDoc["game_over_good_audio"].IsString()) {
 			game_win_audio = gameDoc["game_over_good_audio"].GetString();
+		}
+
+		if (gameDoc.HasMember("player_movement_speed") && gameDoc["player_movement_speed"].IsNumber()) {
+			player_movement_speed = gameDoc["player_movement_speed"].GetFloat();
 		}
 
 	}

@@ -146,6 +146,7 @@
     <ClCompile Include="AudioDB.cpp" />
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="ImageDB.cpp" />
+    <ClCompile Include="Input.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="SceneDB.cpp" />
@@ -159,6 +160,7 @@
     <ClInclude Include="EngineUtils.h" />
     <ClInclude Include="Helper.h" />
     <ClInclude Include="ImageDB.h" />
+    <ClInclude Include="Input.h" />
     <ClInclude Include="MapHeader.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="SceneDB.h" />

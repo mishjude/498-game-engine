@@ -53,7 +53,7 @@ private:
 	bool running = true;
 	bool invalid = false;
 	std::string user_input = "";
-	glm::ivec2 player_position = glm::ivec2(19, 15);
+	glm::vec2 player_position = glm::vec2(19, 15);
 	glm::ivec2 camera_pixel_offset = glm::ivec2(0, 0);
 	int player_health = 3;
 	int player_score = 0;
