@@ -162,48 +162,65 @@ void Engine::Run() {
 	running = true;
 	SDL_Event e;
 
-	while (!intro_textures.empty() && (current_intro < intro_textures.size() || current_intro_text < engine_check.actual_intro_text.size())) {
+	// --- Intro sequence ---
+	while (!intro_textures.empty() &&
+		(current_intro < intro_textures.size() || current_intro_text < engine_check.actual_intro_text.size())) {
 		while (Helper::SDL_PollEvent(&e)) {
 			if (e.type == SDL_QUIT) running = false;
 			Input::ProcessEvent(e);
 		}
 
 		ShowIntroScreen();
-
-		Input::LateUpdate(); // update key states for intro
+		Input::LateUpdate(); // finalize key states for intro
 	}
 
-	// --- First frame update BEFORE rendering ---
+	// --- First frame update BEFORE rendering frame 0 ---
 	while (Helper::SDL_PollEvent(&e)) {
 		if (e.type == SDL_QUIT) running = false;
 		Input::ProcessEvent(e);
 	}
 
-	Update();           // move player + NPCs
-	Input::LateUpdate(); // finalize key states
+	Update();            // move player + NPCs before first render
+	Input::LateUpdate(); // finalize input states
 
+	// --- Render first frame ---
+	SDL_SetRenderDrawColor(renderer,
+		engine_check.clear_r,
+		engine_check.clear_g,
+		engine_check.clear_b,
+		255);
+	SDL_RenderClear(renderer);
 
+	float cam_x = player_position.x + engine_check.cam_offset.x;
+	float cam_y = player_position.y + engine_check.cam_offset.y;
+	float zoom = engine_check.zoom_factor;
+
+	camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
+	camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
+
+	SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
+	RenderActors();
+	SDL_RenderSetScale(renderer, 1.0f, 1.0f);
+	RenderHUD();
+	RenderDialogue();
+	TextDB::RenderAll();
+	Helper::SDL_RenderPresent(renderer);
+
+	// --- Main game loop ---
 	while (running) {
-		/*bool intro_images_done = (current_intro >= intro_textures.size());
-		bool intro_text_done = (engine_check.actual_intro_text.empty() ||
-			current_intro_text >= engine_check.actual_intro_text.size());
-
-		if (!intro_images_done || !intro_text_done) {
-			ShowIntroScreen();
-		}
-		else {*/
+		// BGM start
 		if (!bgm_started && engine_check.gameplay_audio != "") {
 			AudioDB::LoadAndPlayBGM(engine_check.gameplay_audio);
 			bgm_started = true;
 		}
+
+		// Poll events
 		while (Helper::SDL_PollEvent(&e)) {
-			if (e.type == SDL_QUIT) {
-				running = false;
-			}
+			if (e.type == SDL_QUIT) running = false;
 			Input::ProcessEvent(e);
 		}
-			
 
+		// Clear screen
 		SDL_SetRenderDrawColor(renderer,
 			engine_check.clear_r,
 			engine_check.clear_g,
@@ -211,15 +228,15 @@ void Engine::Run() {
 			255);
 		SDL_RenderClear(renderer);
 
+		// Update actors and input
 		Update();
+		Input::LateUpdate();
 
 		if (!game_over) {
-			float cam_x = player_position.x + engine_check.cam_offset.x;
-			float cam_y = player_position.y + engine_check.cam_offset.y;
-			float zoom = engine_check.zoom_factor;
+			cam_x = player_position.x + engine_check.cam_offset.x;
+			cam_y = player_position.y + engine_check.cam_offset.y;
 
 			camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
-
 			camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
 
 			SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
@@ -228,10 +245,8 @@ void Engine::Run() {
 			RenderHUD();
 			RenderDialogue();
 			TextDB::RenderAll();
-
 			Helper::SDL_RenderPresent(renderer);
 		}
-		/*}*/
 	}
 }
 
