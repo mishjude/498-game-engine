@@ -186,8 +186,8 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 actor.movement_bounce = actorData["movement_bounce_enabled"].GetBool();
 			}
 
-            if (actorData.HasMember("nearby_sfx") && actorData["nearby_sfx"].IsString()) {
-                actor.nearby_sfx = actorData["nearby_sfx"].GetString();
+            if (actorData.HasMember("nearby_dialogue_sfx") && actorData["nearby_dialogue_sfx"].IsString()) {
+                actor.nearby_sfx = actorData["nearby_dialogue_sfx"].GetString();
             }
 
             if (actorData.HasMember("step_sfx") && actorData["step_sfx"].IsString()) {
