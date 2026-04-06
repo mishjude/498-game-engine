@@ -162,6 +162,10 @@ void Engine::Run() {
 	running = true;
 	SDL_Event e;
 
+	//start on frame 0
+	Input::Update();
+	Update();
+
 	while (running) {
 
 		bool intro_images_done = (current_intro >= intro_textures.size());
