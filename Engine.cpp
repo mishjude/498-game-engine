@@ -162,24 +162,36 @@ void Engine::Run() {
 	running = true;
 	SDL_Event e;
 
-	while (Helper::SDL_PollEvent(&e)) {
-		if (e.type == SDL_QUIT) {
-			running = false;
+	while (!intro_textures.empty() && (current_intro < intro_textures.size() || current_intro_text < engine_check.actual_intro_text.size())) {
+		while (Helper::SDL_PollEvent(&e)) {
+			if (e.type == SDL_QUIT) running = false;
+			Input::ProcessEvent(e);
 		}
-		Input::HandleEvent(e);
+
+		ShowIntroScreen();
+
+		Input::LateUpdate(); // update key states for intro
 	}
-	Update();
+
+	// --- First frame update BEFORE rendering ---
+	while (Helper::SDL_PollEvent(&e)) {
+		if (e.type == SDL_QUIT) running = false;
+		Input::ProcessEvent(e);
+	}
+
+	Update();           // move player + NPCs
+	Input::LateUpdate(); // finalize key states
+
 
 	while (running) {
-		Update();
-		bool intro_images_done = (current_intro >= intro_textures.size());
+		/*bool intro_images_done = (current_intro >= intro_textures.size());
 		bool intro_text_done = (engine_check.actual_intro_text.empty() ||
 			current_intro_text >= engine_check.actual_intro_text.size());
 
 		if (!intro_images_done || !intro_text_done) {
 			ShowIntroScreen();
 		}
-		else {
+		else {*/
 			if (!bgm_started && engine_check.gameplay_audio != "") {
 				AudioDB::LoadAndPlayBGM(engine_check.gameplay_audio);
 				bgm_started = true;
@@ -188,7 +200,7 @@ void Engine::Run() {
 				if (e.type == SDL_QUIT) {
 					running = false;
 				}
-				Input::HandleEvent(e);
+				Input::ProcessEvent(e);
 			}
 			
 
@@ -219,7 +231,7 @@ void Engine::Run() {
 
 				Helper::SDL_RenderPresent(renderer);
 			}
-		}
+		/*}*/
 	}
 }
 
