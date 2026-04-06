@@ -84,21 +84,21 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 actor.view = actorData["view"].GetString()[0];
             }
             //position and velocity check 
-            if (actorData.HasMember("transform_position_x") && actorData["transform_position_x"].IsInt() && 
-                actorData.HasMember("transform_position_y") && actorData["transform_position_y"].IsInt()) {
-                actor.transform_position = glm::ivec2(actorData["transform_position_x"].GetInt(), actorData["transform_position_y"].GetInt());
+            if (actorData.HasMember("transform_position_x") && actorData["transform_position_x"].IsNumber() && 
+                actorData.HasMember("transform_position_y") && actorData["transform_position_y"].IsNumber()) {
+                actor.transform_position = glm::vec2(actorData["transform_position_x"].GetFloat(), actorData["transform_position_y"].GetFloat());
                 if (actor.actor_name == "player") {
                     modded_player_position = actor.transform_position;
                     player_id = actor.id;
                 }
             }
 
-            if (actorData.HasMember("vel_x") && actorData["vel_x"].IsInt()) {
-                actor.velocity.x = actorData["vel_x"].GetInt();
+            if (actorData.HasMember("vel_x") && actorData["vel_x"].IsNumber()) {
+                actor.velocity.x = actorData["vel_x"].GetFloat();
             }
 
-            if (actorData.HasMember("vel_y") && actorData["vel_y"].IsInt()) {
-                actor.velocity.y = actorData["vel_y"].GetInt();
+            if (actorData.HasMember("vel_y") && actorData["vel_y"].IsNumber()) {
+                actor.velocity.y = actorData["vel_y"].GetFloat();
             }
 
             if (actorData.HasMember("blocking") && actorData["blocking"].IsBool()) {

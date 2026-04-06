@@ -24,7 +24,7 @@ struct Modded_Actor {
     std::string actor_name = "";
     char view = '?';
     glm::vec2 transform_position = glm::vec2(0,0);
-    glm::vec2 velocity = glm::ivec2(0,0);
+    glm::vec2 velocity = glm::vec2(0,0);
     bool blocking = false;
     std::string nearby_dialogue = "";
     std::string contact_dialogue = "";
