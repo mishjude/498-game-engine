@@ -580,7 +580,7 @@ void Engine::Update()
 		dir = glm::normalize(dir);
 
 	last_input_dir = dir;
-
+	
 	// --- Clear collision sets ---
 	for (Modded_Actor& actor : scene_check.actual_actors) {
 		actor.colliding_actors_this_frame.clear();
@@ -706,6 +706,14 @@ void Engine::Update()
 		}
 	}
 
+	if ((last_input_dir.x != 0.0f || last_input_dir.y != 0.0f) &&
+		Helper::GetFrameNumber() % 20 == 0) {
+		if (!player_actor->step_sfx.empty()) {
+			int ch = (Helper::GetFrameNumber() % 48) + 2;
+			AudioDB::LoadAndPlaySFX(player_actor->step_sfx, ch);
+		}
+	}
+
 	// --- CONTACT DIALOGUE (collisions) ---
 	static int last_damage_frame = -1000;
 	int current_frame = Helper::GetFrameNumber();
@@ -717,6 +725,9 @@ void Engine::Update()
 
 		if (dialogue.find("[score up]") != std::string::npos) {
 			player_score++;
+			if (!engine_check.score_sfx.empty()) {
+				AudioDB::LoadAndPlaySFX(engine_check.score_sfx, 1);
+			}
 		}
 
 		if (dialogue.find("[health down]") != std::string::npos) {
@@ -730,6 +741,10 @@ void Engine::Update()
 				if (other->view_image_attack != "") {
 					other->current_view_image = other->view_image_attack;
 					other->attack_sprite_timer = 30;
+				}
+				if (!player_actor->damage_sfx.empty()) {
+					int ch = (current_frame % 48) + 2;
+					AudioDB::LoadAndPlaySFX(player_actor->damage_sfx, ch);
 				}
 				last_damage_frame = current_frame;
 			}
@@ -768,7 +783,28 @@ void Engine::Update()
 			bottomA > topB);
 
 		if (overlap && !actor.nearby_dialogue.empty()) {
+
+			if (!actor.nearby_triggered) { // <-- play SFX only once per trigger
+				if (actor.nearby_dialogue.find("[score up]") != std::string::npos) {
+					player_score += 1;
+					AudioDB::LoadAndPlaySFX(engine_check.score_sfx, 1);
+				}
+				else if (actor.nearby_dialogue.find("[health down]") != std::string::npos) {
+					player_health -= 1;
+					AudioDB::LoadAndPlaySFX(player_actor->damage_sfx, (Helper::GetFrameNumber() % 48) + 2);
+				}
+				else {
+					//active_dialogue.push_back(actor.nearby_dialogue);
+					AudioDB::LoadAndPlaySFX(actor.nearby_sfx, (Helper::GetFrameNumber() % 48) + 2);
+				}
+
+				actor.nearby_triggered = true; // mark it as triggered
+			}
 			active_dialogue.push_back(actor.nearby_dialogue);
+		}
+		else {
+			// reset the trigger when player moves away
+			actor.nearby_triggered = false;
 		}
 	}
 

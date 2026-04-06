@@ -46,6 +46,8 @@ public:
 	float player_movement_speed = 0.02f;
 	float cam_ease_factor = 1.0f;
 	bool x_scale_actor_flipping_on_movement = false;
+	std::string score_sfx = "";
+	AudioDB	audio_db;
 
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
@@ -156,6 +158,9 @@ public:
 			player_movement_speed = gameDoc["player_movement_speed"].GetFloat();
 		}
 
+		if (gameDoc.HasMember("score_sfx") && gameDoc["score_sfx"].IsString()) {
+			score_sfx = gameDoc["score_sfx"].GetString();
+		}
 	}
 
 	void loadRenderConfig() {

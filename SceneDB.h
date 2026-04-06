@@ -56,6 +56,12 @@ struct Modded_Actor {
     int attack_sprite_timer = 0;
 
     std::unordered_set<Modded_Actor*> colliding_actors_this_frame;
+
+    //audio 
+	std::string damage_sfx = "";
+	std::string step_sfx = "";
+	std::string nearby_sfx = "";
+    bool nearby_triggered = false;
 };
 
 
