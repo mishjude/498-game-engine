@@ -49,10 +49,11 @@ struct Modded_Actor {
     bool has_box_collider = false;
     float box_collider_width = 0.0f;
     float box_collider_height = 0.0f;
-
     bool has_box_trigger = false;
     float box_trigger_width = 0.0f;
     float box_trigger_height = 0.0f;
+    int damage_sprite_timer = 0;
+    int attack_sprite_timer = 0;
 
     std::unordered_set<Modded_Actor*> colliding_actors_this_frame;
 };

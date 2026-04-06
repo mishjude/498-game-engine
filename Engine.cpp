@@ -277,6 +277,12 @@ void Engine::GameLoop()
 		if (actor.view_image_back != "") {
 			image_check.LoadTexture(renderer, actor.view_image_back);
 		}
+		if (actor.view_image_damage != "") {
+			image_check.LoadTexture(renderer, actor.view_image_damage);
+		}
+		if (actor.view_image_attack != "") {
+			image_check.LoadTexture(renderer, actor.view_image_attack);
+		}
 		if (actor.actor_name == "player") {
 			if (engine_check.hp_image == "") {
 				std::cout << "error: player actor requires an hp_image be defined";
@@ -672,6 +678,23 @@ void Engine::Update()
 				player_position = desired_pos;
 			}
 		}
+
+		// --- HANDLE TEMP SPRITES ---
+		if (actor.damage_sprite_timer > 0) {
+			actor.damage_sprite_timer--;
+
+			if (actor.damage_sprite_timer == 0) {
+				actor.current_view_image = actor.view_image; // revert
+			}
+		}
+
+		if (actor.attack_sprite_timer > 0) {
+			actor.attack_sprite_timer--;
+
+			if (actor.attack_sprite_timer == 0) {
+				actor.current_view_image = actor.view_image; // revert
+			}
+		}
 	}
 
 	// --- FIND PLAYER ---
@@ -699,10 +722,22 @@ void Engine::Update()
 		if (dialogue.find("[health down]") != std::string::npos) {
 			if (current_frame >= last_damage_frame + 180) {
 				player_health--;
+				if (player_actor->view_image_damage != "") {
+					player_actor->current_view_image = player_actor->view_image_damage;
+					player_actor->damage_sprite_timer = 30;
+				}
+
+				if (other->view_image_attack != "") {
+					other->current_view_image = other->view_image_attack;
+					other->attack_sprite_timer = 30;
+				}
 				last_damage_frame = current_frame;
 			}
 		}
+
 	}
+
+
 
 	// --- TRIGGER DIALOGUE (nearby) ---
 	for (Modded_Actor& actor : scene_check.actual_actors)
