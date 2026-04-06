@@ -346,10 +346,15 @@ void Engine::Update()
 							actor.current_view_image = actor.view_image;
 						}
 					}
+					last_input_dir = dir;
 					break;
 				}
 			}
 		}
+	}
+	else {
+		// If no movement keys are pressed, reset last_input_dir to zero
+		last_input_dir = glm::vec2(0.0f);
 	}
 
 	for (Modded_Actor& actor : scene_check.actual_actors) {
@@ -585,6 +590,8 @@ void Engine::RenderActors()
 				return a_val < b_val;
 			return a->id < b->id;
 		});
+
+	uint64_t current_frame = Helper::GetFrameNumber();
 	for (Modded_Actor* actor : scene_check.sorted_actors_by_id)
 	{
 		if (actor->current_view_image.empty()) continue;
@@ -602,6 +609,23 @@ void Engine::RenderActors()
 
 		float screen_x = actor->transform_position.x * CELL_SIZE - camera_pixel_offset.x;
 		float screen_y = actor->transform_position.y * CELL_SIZE - camera_pixel_offset.y;
+
+		if (actor->movement_bounce)
+		{
+			bool is_moving = false;
+
+			if (actor->actor_name == "player") {
+				is_moving = (last_input_dir.x != 0.0f || last_input_dir.y != 0.0f);
+			}
+			else {
+				is_moving = (actor->velocity.x != 0.0f || actor->velocity.y != 0.0f);
+			}
+
+			if (is_moving) {
+				float bounce_y = -std::abs(std::sin(current_frame * 0.15f)) * 10.0f;
+				screen_y += bounce_y;
+			}
+		}
 
 		SDL_FRect dst;
 		dst.x = screen_x - scaled_pivot_x;

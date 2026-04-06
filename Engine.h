@@ -73,7 +73,8 @@ private:
 	bool game_over = false;
 	std::string game_over_image_path;
 	std::string game_over_audio_path;
-	glm::vec2 camera_position;
+	glm::vec2 camera_position = glm::vec2(0, 0);;
+	glm::vec2 last_input_dir = glm::vec2(0,0);
 
 
 
