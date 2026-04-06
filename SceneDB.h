@@ -35,6 +35,8 @@ struct Modded_Actor {
     std::string current_view_image = "";
     std::string view_image = "";
     std::string view_image_back = "";
+    std::string view_image_damage = "";
+    std::string view_image_attack = "";
     glm::vec2 transform_scale = glm::vec2(1.0f, 1.0f);
     float transform_rotation_degrees = 0.0f;
     glm::ivec2 view_pivot_offset = glm::ivec2(-1, -1);

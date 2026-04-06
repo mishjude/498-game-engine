@@ -83,12 +83,19 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
             if (actorData.HasMember("view") && actorData["view"].IsString()) {
                 actor.view = actorData["view"].GetString()[0];
             }
-            //position and velocity check 
-            if (actorData.HasMember("transform_position_x") && actorData["transform_position_x"].IsNumber() && 
-                actorData.HasMember("transform_position_y") && actorData["transform_position_y"].IsNumber()) {
-                actor.transform_position = glm::vec2(actorData["transform_position_x"].GetFloat(), actorData["transform_position_y"].GetFloat());
+            //position
+            if (actorData.HasMember("transform_position_x") && actorData["transform_position_x"].IsNumber()) {
+				actor.transform_position.x = actorData["transform_position_x"].GetFloat();
                 if (actor.actor_name == "player") {
-                    modded_player_position = actor.transform_position;
+                    modded_player_position.x = actor.transform_position.x;
+                    player_id = actor.id;
+                }
+            }
+
+            if (actorData.HasMember("transform_position_y") && actorData["transform_position_y"].IsNumber()) {
+                actor.transform_position.y = actorData["transform_position_y"].GetFloat();
+                if (actor.actor_name == "player") {
+                    modded_player_position.y = actor.transform_position.y;
                     player_id = actor.id;
                 }
             }
@@ -140,6 +147,14 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
             if (actorData.HasMember("view_image_back") && actorData["view_image_back"].IsString()) {
                 actor.view_image_back = actorData["view_image_back"].GetString();
             }
+
+            if (actorData.HasMember("view_image_damage") && actorData["view_image_damage"].IsString()) {
+                actor.view_image_damage = actorData["view_image_damage"].GetString();
+            }
+             
+            if (actorData.HasMember("view_image_attack") && actorData["view_image_attack"].IsString()) {
+                actor.view_image_attack = actorData["view_image_attack"].GetString();
+			}
 
             if (actorData.HasMember("transform_scale_x") && actorData["transform_scale_x"].IsNumber()) {
 				actor.transform_scale.x = actorData["transform_scale_x"].GetFloat();
