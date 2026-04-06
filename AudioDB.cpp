@@ -11,7 +11,6 @@ bool AudioDB::Init() {
         std::cout << "Mix_OpenAudio Error: " << Mix_GetError() << std::endl;
         return false;
     }
-
     AudioHelper::Mix_AllocateChannels(8); // safe default
     return true;
 }
