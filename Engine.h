@@ -45,6 +45,7 @@ private:
 	void RenderActors();
 	void RenderHUD();
 	void RenderDialogue();
+	void RenderScene();
 	void LoadScene(const std::string& scene_to_load);
 
 	//from hw4

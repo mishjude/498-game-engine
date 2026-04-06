@@ -174,6 +174,12 @@ void Engine::Run() {
 		Input::LateUpdate(); // finalize key states for intro
 	}
 
+	// BGM start
+	if (!bgm_started && engine_check.gameplay_audio != "") {
+		AudioDB::LoadAndPlayBGM(engine_check.gameplay_audio);
+		bgm_started = true;
+	}
+
 	// --- First frame update BEFORE rendering frame 0 ---
 	while (Helper::SDL_PollEvent(&e)) {
 		if (e.type == SDL_QUIT) running = false;
@@ -208,11 +214,6 @@ void Engine::Run() {
 
 	// --- Main game loop ---
 	while (running) {
-		// BGM start
-		if (!bgm_started && engine_check.gameplay_audio != "") {
-			AudioDB::LoadAndPlayBGM(engine_check.gameplay_audio);
-			bgm_started = true;
-		}
 
 		// Poll events
 		while (Helper::SDL_PollEvent(&e)) {
@@ -417,9 +418,9 @@ void Engine::Update()
 
 		if (dialogue.find("[score up]") != std::string::npos) {
 			if (std::find(alr_score_up.begin(), alr_score_up.end(), actor) == alr_score_up.end()) {
-				player_score++;
-				alr_score_up.push_back(actor);
-			}
+                player_score++;
+                alr_score_up.push_back(actor);
+            }
 		}
 
 		if (dialogue.find("[health down]") != std::string::npos) {
