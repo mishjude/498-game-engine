@@ -192,45 +192,45 @@ void Engine::Run() {
 			ShowIntroScreen();
 		}
 		else {*/
-			if (!bgm_started && engine_check.gameplay_audio != "") {
-				AudioDB::LoadAndPlayBGM(engine_check.gameplay_audio);
-				bgm_started = true;
+		if (!bgm_started && engine_check.gameplay_audio != "") {
+			AudioDB::LoadAndPlayBGM(engine_check.gameplay_audio);
+			bgm_started = true;
+		}
+		while (Helper::SDL_PollEvent(&e)) {
+			if (e.type == SDL_QUIT) {
+				running = false;
 			}
-			while (Helper::SDL_PollEvent(&e)) {
-				if (e.type == SDL_QUIT) {
-					running = false;
-				}
-				Input::ProcessEvent(e);
-			}
+			Input::ProcessEvent(e);
+		}
 			
 
-			SDL_SetRenderDrawColor(renderer,
-				engine_check.clear_r,
-				engine_check.clear_g,
-				engine_check.clear_b,
-				255);
-			SDL_RenderClear(renderer);
+		SDL_SetRenderDrawColor(renderer,
+			engine_check.clear_r,
+			engine_check.clear_g,
+			engine_check.clear_b,
+			255);
+		SDL_RenderClear(renderer);
 
-			Update();
+		Update();
 
-			if (!game_over) {
-				float cam_x = player_position.x + engine_check.cam_offset.x;
-				float cam_y = player_position.y + engine_check.cam_offset.y;
-				float zoom = engine_check.zoom_factor;
+		if (!game_over) {
+			float cam_x = player_position.x + engine_check.cam_offset.x;
+			float cam_y = player_position.y + engine_check.cam_offset.y;
+			float zoom = engine_check.zoom_factor;
 
-				camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
+			camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
 
-				camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
+			camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
 
-				SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
-				RenderActors();
-				SDL_RenderSetScale(renderer, 1.0f, 1.0f);
-				RenderHUD();
-				RenderDialogue();
-				TextDB::RenderAll();
+			SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
+			RenderActors();
+			SDL_RenderSetScale(renderer, 1.0f, 1.0f);
+			RenderHUD();
+			RenderDialogue();
+			TextDB::RenderAll();
 
-				Helper::SDL_RenderPresent(renderer);
-			}
+			Helper::SDL_RenderPresent(renderer);
+		}
 		/*}*/
 	}
 }
@@ -295,7 +295,6 @@ void Engine::Update()
 
 	active_dialogue.clear();
 	uint64_t actor_frame = Helper::GetFrameNumber();
-	//bool update_npcs = (actor_frame > 0) && (actor_frame % 60 == 0);
 
 	//continuous player movement
 	glm::vec2 dir(0.0f);
@@ -306,9 +305,7 @@ void Engine::Update()
 
 	if (dir.x != 0.0f || dir.y != 0.0f) {
 		dir = glm::normalize(dir);
-
 		float player_movement_speed = engine_check.player_movement_speed;
-
 		glm::vec2 new_pos = player_position + dir * player_movement_speed;
 
 		if (Is_Valid_Move(new_pos)) {
@@ -326,7 +323,6 @@ void Engine::Update()
 		if (actor.actor_name == "player") continue;
 		
 		glm::vec2 new_position = actor.transform_position + actor.velocity;
-
 		if (new_position != actor.transform_position) {
 			if (Is_Valid_Move(new_position)) {
 				actor.transform_position = new_position;
@@ -336,6 +332,12 @@ void Engine::Update()
 			}
 		}
 		
+	}
+
+	// --- Rebuild spatial lookup map AFTER movement ---
+	actors_by_position.clear();
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)].push_back(&actor);
 	}
 
 	struct ActorInteraction {
@@ -362,7 +364,7 @@ void Engine::Update()
 	};
 
 	for (const auto& offset : offsets) {
-		glm::ivec2 pos = player_position + offset;
+		glm::vec2 pos = player_position + offset;
 		uint64_t key = Pack(pos.x, pos.y);
 
 		auto it = actors_by_position.find(key);
@@ -380,7 +382,6 @@ void Engine::Update()
 
 	static int last_damage_frame = -1000;
 	int current_frame = Helper::GetFrameNumber();
-
 	bool next_scene = false;
 	std::string scene_to_load;
 
@@ -400,11 +401,7 @@ void Engine::Update()
 		}
 
 		if (dialogue.find("[score up]") != std::string::npos) {
-			bool found = false;
-			for (auto* a : alr_score_up) {
-				if (a == actor) found = true;
-			}
-			if (!found) {
+			if (std::find(alr_score_up.begin(), alr_score_up.end(), actor) == alr_score_up.end()) {
 				player_score++;
 				alr_score_up.push_back(actor);
 			}
