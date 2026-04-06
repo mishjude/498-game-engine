@@ -622,7 +622,7 @@ void Engine::RenderActors()
 			}
 
 			if (is_moving) {
-				float bounce_y = -std::abs(std::sin(current_frame * 0.15f)) * 10.0f;
+				float bounce_y = -glm::abs(glm::sin(current_frame * 0.15f)) * 10.0f;
 				screen_y += bounce_y;
 			}
 		}
