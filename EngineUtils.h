@@ -23,8 +23,8 @@ public:
 	std::string actual_game_start_message = "";
 	std::string actual_game_over_bad_message = "";
 	std::string actual_game_over_good_message = "";
-	int actual_cam_width = 0;
-	int actual_cam_height = 0;
+	float actual_cam_width = 0;
+	float actual_cam_height = 0;
 
 	//sdl stuff
 	std::string actual_game_title = "";
@@ -171,8 +171,8 @@ public:
 		rapidjson::Document renderDoc;
 		EngineUtils::ReadJsonFile("resources/rendering.config", renderDoc);
 
-		actual_cam_width = renderDoc.HasMember("x_resolution") ? renderDoc["x_resolution"].GetInt() : 640;
-		actual_cam_height = renderDoc.HasMember("y_resolution") ? renderDoc["y_resolution"].GetInt() : 360;
+		actual_cam_width = renderDoc.HasMember("x_resolution") ? renderDoc["x_resolution"].GetFloat() : 640;
+		actual_cam_height = renderDoc.HasMember("y_resolution") ? renderDoc["y_resolution"].GetFloat() : 360;
 
 		clear_r = renderDoc.HasMember("clear_color_r") ? renderDoc["clear_color_r"].GetInt() : 255;
 		clear_g = renderDoc.HasMember("clear_color_g") ? renderDoc["clear_color_g"].GetInt() : 255;
