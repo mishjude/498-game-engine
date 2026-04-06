@@ -55,7 +55,6 @@ bool Engine::Init() {
 		return false;
 	}
 	AudioDB::LoadAndPlayBGM(engine_check.title_music);
-
 	return true;
 }
 
