@@ -13,7 +13,7 @@ LIBRARY_DIRS = -L$(ProjectDir)/SDL2/lib \
 LIBRARIES = -lSDL2 -lSDL2_image -lSDL2_mixer -lSDL2_ttf -lSDL2main
 
 # Sources and object files
-SOURCES = main.cpp Engine.cpp TemplateDB.cpp SceneDB.cpp AudioDB.cpp ImageDB.cpp TextDB.cpp Renderer.cpp
+SOURCES = main.cpp Engine.cpp TemplateDB.cpp SceneDB.cpp AudioDB.cpp ImageDB.cpp TextDB.cpp Renderer.cpp Input.cpp
 OBJECTS = $(SOURCES:.cpp=.o)
 TARGET = game_engine_linux
 
