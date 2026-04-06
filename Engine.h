@@ -53,7 +53,7 @@ private:
 	bool invalid = false;
 	std::string user_input = "";
 	glm::vec2 player_position = glm::vec2(19, 15);
-	glm::ivec2 camera_pixel_offset = glm::ivec2(0, 0);
+	glm::vec2 camera_pixel_offset = glm::vec2(0, 0);
 	int player_health = 3;
 	int player_score = 0;
 	std::vector<std::vector<char>> actual_curr_map;
@@ -73,6 +73,7 @@ private:
 	bool game_over = false;
 	std::string game_over_image_path;
 	std::string game_over_audio_path;
+	glm::vec2 camera_position = player_position + engine_check.cam_offset;
 
 
 

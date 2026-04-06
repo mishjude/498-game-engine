@@ -44,6 +44,7 @@ public:
 	glm::vec2 cam_offset = glm::vec2(0,0);
 	float zoom_factor = 1.0f;
 	float player_movement_speed = 0.02f;
+	float cam_ease_factor = 1.0f;
 
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
@@ -187,6 +188,10 @@ public:
 
 		if (renderDoc.HasMember("zoom_factor") && renderDoc["zoom_factor"].IsNumber()) {
 			zoom_factor = renderDoc["zoom_factor"].GetFloat();
+		}
+
+		if (renderDoc.HasMember("cam_ease_factor") && renderDoc["cam_ease_factor"].IsNumber()) {
+			cam_ease_factor = renderDoc["cam_ease_factor"].GetFloat();
 		}
 	}
 

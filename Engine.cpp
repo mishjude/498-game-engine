@@ -197,12 +197,13 @@ void Engine::Run() {
 		255);
 	SDL_RenderClear(renderer);
 
-	float cam_x = player_position.x + engine_check.cam_offset.x;
-	float cam_y = player_position.y + engine_check.cam_offset.y;
-	float zoom = engine_check.zoom_factor;
+	// Initialize camera_position so easing starts correctly
+	camera_position = player_position + engine_check.cam_offset;
 
-	camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
-	camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
+	// Then convert to pixel offset for rendering
+	float zoom = engine_check.zoom_factor;
+	camera_pixel_offset.x = camera_position.x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
+	camera_pixel_offset.y = camera_position.y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
 
 	SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
 	RenderActors();
@@ -234,11 +235,6 @@ void Engine::Run() {
 		Input::LateUpdate();
 
 		if (!game_over) {
-			cam_x = player_position.x + engine_check.cam_offset.x;
-			cam_y = player_position.y + engine_check.cam_offset.y;
-
-			camera_pixel_offset.x = cam_x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / zoom;
-			camera_pixel_offset.y = cam_y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / zoom;
 
 			SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
 			RenderActors();
@@ -509,6 +505,11 @@ void Engine::Update()
 		LoadScene(scene_to_load);
 		return;
 	}
+
+	glm::vec2 target_cam = player_position + engine_check.cam_offset;
+	camera_position = glm::mix(camera_position, target_cam, engine_check.cam_ease_factor);
+	camera_pixel_offset.x = camera_position.x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / engine_check.zoom_factor;
+	camera_pixel_offset.y = camera_position.y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / engine_check.zoom_factor;
 }
 
 
