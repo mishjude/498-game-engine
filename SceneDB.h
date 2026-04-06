@@ -14,6 +14,7 @@
 #include "rapidjson/document.h"
 #include "EngineUtils.h"
 #include "glm.hpp"
+#include <unordered_set>
 
 namespace fs = std::filesystem;
 
@@ -41,6 +42,17 @@ struct Modded_Actor {
     bool has_view_pivot_offset_y = false;
     std::optional<int> render_order;
     bool movement_bounce = false;
+
+    //collisions 
+    bool has_box_collider = false;
+    float box_collider_width = 0.0f;
+    float box_collider_height = 0.0f;
+
+    bool has_box_trigger = false;
+    float box_trigger_width = 0.0f;
+    float box_trigger_height = 0.0f;
+
+    std::unordered_set<Modded_Actor*> colliding_actors_this_frame;
 };
 
 

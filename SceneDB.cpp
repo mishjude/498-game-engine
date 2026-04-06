@@ -101,9 +101,30 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 actor.velocity.y = actorData["vel_y"].GetFloat();
             }
 
-            if (actorData.HasMember("blocking") && actorData["blocking"].IsBool()) {
-                actor.blocking = actorData["blocking"].GetBool();
+            if (actorData.HasMember("box_collider_width") && actorData["box_collider_width"].IsNumber()) {
+                actor.box_collider_width = actorData["box_collider_width"].GetFloat();
             }
+
+            if (actorData.HasMember("box_collider_height") && actorData["box_collider_height"].IsNumber()) {
+                actor.box_collider_height =  actorData["box_collider_height"].GetFloat();
+			}
+
+            if (actor.box_collider_height > 0.0f && actor.box_collider_width > 0.0f) {
+                actor.has_box_collider = true;
+			}
+
+            if (actorData.HasMember("box_trigger_width") && actorData["box_trigger_width"].IsNumber()) {
+                actor.box_trigger_width = actorData["box_trigger_width"].GetFloat();
+            }
+
+            if (actorData.HasMember("box_trigger_height") && actorData["box_trigger_height"].IsNumber()) {
+                actor.box_trigger_height = actorData["box_trigger_height"].GetFloat();
+            }
+
+            if (actor.box_trigger_height > 0.0f && actor.box_trigger_width > 0.0f) {
+                actor.has_box_trigger = true;
+            }
+
             if (actorData.HasMember("nearby_dialogue") && actorData["nearby_dialogue"].IsString()) {
                 actor.nearby_dialogue = actorData["nearby_dialogue"].GetString();
             }

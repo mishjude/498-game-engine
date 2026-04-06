@@ -24,6 +24,31 @@ void TemplateDB::LoadTemplates() {
             if (doc.HasMember("name")) actor->actor_name = doc["name"].GetString();
             if (doc.HasMember("view")) actor->view = doc["view"].GetString()[0];
             if (doc.HasMember("blocking")) actor->blocking = doc["blocking"].GetBool();
+
+
+            if (doc.HasMember("box_collider_width") && doc["box_collider_width"].IsNumber()) {
+                actor->box_collider_width = doc["box_collider_width"].GetFloat();
+            }
+
+            if (doc.HasMember("box_collider_height") && doc["box_collider_height"].IsNumber()) {
+                actor->box_collider_height = doc["box_collider_height"].GetFloat();
+            }
+
+            if (actor->box_collider_height > 0.0f && actor->box_collider_width > 0.0f) {
+                actor->has_box_collider = true;
+            }
+
+            if (doc.HasMember("box_trigger_width") && doc["box_trigger_width"].IsNumber()) {
+                actor->box_trigger_width = doc["box_trigger_width"].GetFloat();
+            }
+
+            if (doc.HasMember("box_trigger_height") && doc["box_trigger_height"].IsNumber()) {
+                actor->box_trigger_height = doc["box_trigger_height"].GetFloat();
+            }
+
+            if (actor->box_trigger_height > 0.0f && actor->box_trigger_width > 0.0f) {
+                actor->has_box_trigger = true;
+            }
             if (doc.HasMember("nearby_dialogue")) actor->nearby_dialogue = doc["nearby_dialogue"].GetString();
             if (doc.HasMember("contact_dialogue")) actor->contact_dialogue = doc["contact_dialogue"].GetString();
             if (doc.HasMember("transform_position_x") && doc["transform_position_x"].IsNumber() && 

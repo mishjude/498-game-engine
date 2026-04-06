@@ -47,6 +47,12 @@ private:
 	void RenderDialogue();
 	void RenderScene();
 	void LoadScene(const std::string& scene_to_load);
+	bool CheckAABB(
+		glm::vec2 posA, float wA, float hA,
+		glm::vec2 posB, float wB, float hB,
+		glm::vec2 scaleA,
+		glm::vec2 scaleB);
+	float GetPivotYOffset(Modded_Actor* actor);
 
 	//from hw4
 	bool running = true;

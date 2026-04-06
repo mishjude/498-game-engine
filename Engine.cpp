@@ -303,258 +303,474 @@ void Engine::GameLoop()
 
 }
 
+//void Engine::Update()
+//{
+//	if (game_over) {
+//		return;
+//	}
+//
+//	active_dialogue.clear();
+//	uint64_t actor_frame = Helper::GetFrameNumber();
+//
+//	//continuous player movement
+//	glm::vec2 dir(0.0f);
+//	if (Input::GetKey(SDL_SCANCODE_W) || Input::GetKey(SDL_SCANCODE_UP))    dir.y -= 1.0f;
+//	if (Input::GetKey(SDL_SCANCODE_S) || Input::GetKey(SDL_SCANCODE_DOWN))  dir.y += 1.0f;
+//	if (Input::GetKey(SDL_SCANCODE_A) || Input::GetKey(SDL_SCANCODE_LEFT))  dir.x -= 1.0f;
+//	if (Input::GetKey(SDL_SCANCODE_D) || Input::GetKey(SDL_SCANCODE_RIGHT)) dir.x += 1.0f;
+//
+//	if (dir.x != 0.0f || dir.y != 0.0f) {
+//		dir = glm::normalize(dir);
+//		float player_movement_speed = engine_check.player_movement_speed;
+//		glm::vec2 new_pos = player_position + dir * player_movement_speed;
+//
+//		if (Is_Valid_Move(new_pos)) {
+//			player_position = new_pos;
+//			for (Modded_Actor& actor : scene_check.actual_actors) {
+//				if (actor.actor_name == "player") {
+//					actor.transform_position = new_pos;
+//					if (engine_check.x_scale_actor_flipping_on_movement) {
+//						if (dir.x > 0.0f) {
+//							actor.transform_scale.x = glm::abs(actor.transform_scale.x);
+//						}
+//						else if (dir.x < 0.0f) {
+//							actor.transform_scale.x = -glm::abs(actor.transform_scale.x);
+//						}
+//					}
+//					if (!actor.view_image_back.empty()) {
+//
+//						if (dir.y < 0.0f) {
+//							actor.current_view_image = actor.view_image_back;
+//						}
+//						else if (dir.y > 0.0f) {
+//							actor.current_view_image = actor.view_image;
+//						}
+//					}
+//					last_input_dir = dir;
+//					break;
+//				}
+//			}
+//		}
+//	}
+//	else {
+//		// If no movement keys are pressed, reset last_input_dir to zero
+//		last_input_dir = glm::vec2(0.0f);
+//	}
+//
+//	for (Modded_Actor& actor : scene_check.actual_actors) {
+//		if (actor.actor_name == "player") continue;
+//		
+//		glm::vec2 new_position = actor.transform_position + actor.velocity;
+//		if (new_position != actor.transform_position) {
+//			if (Is_Valid_Move(new_position)) {
+//				actor.transform_position = new_position;
+//			}
+//			else {
+//				actor.velocity = -actor.velocity;
+//			}
+//
+//			if (engine_check.x_scale_actor_flipping_on_movement) {
+//				if (actor.velocity.x > 0.0f) {
+//					actor.transform_scale.x = glm::abs(actor.transform_scale.x);
+//				}
+//				else if (actor.velocity.x < 0.0f) {
+//					actor.transform_scale.x = -glm::abs(actor.transform_scale.x);
+//				}
+//			}
+//			if (!actor.view_image_back.empty()) {
+//
+//				if (actor.velocity.y < 0.0f) {
+//					actor.current_view_image = actor.view_image_back;
+//				}
+//				else if (actor.velocity.y > 0.0f) {
+//					actor.current_view_image = actor.view_image;
+//				}
+//				// Do nothing if velocity.y == 0
+//			}
+//		}
+//		
+//	}
+//
+//	// --- Rebuild spatial lookup map AFTER movement ---
+//	actors_by_position.clear();
+//	for (Modded_Actor& actor : scene_check.actual_actors) {
+//		actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)].push_back(&actor);
+//	}
+//
+//	struct ActorInteraction {
+//		const Modded_Actor* actor;
+//		InteractionType type;
+//	};
+//
+//	std::vector<ActorInteraction> interactions;
+//
+//	uint64_t key = Pack(player_position.x, player_position.y);
+//	auto it = actors_by_position.find(key);
+//
+//	if (it != actors_by_position.end()) {
+//		for (const Modded_Actor* actor : it->second) {
+//			if (actor->actor_name != "player") {
+//				interactions.push_back({ actor, InteractionType::Contact });
+//			}
+//		}
+//	}
+//
+//	static const glm::vec2 offsets[] = {
+//		{-1,0},{1,0},{0,-1},{0,1},
+//		{-1,-1},{1,-1},{-1,1},{1,1}
+//	};
+//
+//	for (const auto& offset : offsets) {
+//		glm::vec2 pos = player_position + offset;
+//		uint64_t key = Pack(pos.x, pos.y);
+//
+//		auto it = actors_by_position.find(key);
+//		if (it != actors_by_position.end()) {
+//			for (const Modded_Actor* actor : it->second) {
+//				interactions.push_back({ actor, InteractionType::Nearby });
+//			}
+//		}
+//	}
+//
+//	std::sort(interactions.begin(), interactions.end(),
+//		[](const ActorInteraction& a, const ActorInteraction& b) {
+//			return a.actor->id < b.actor->id;
+//		});
+//
+//	static int last_damage_frame = -1000;
+//	int current_frame = Helper::GetFrameNumber();
+//	bool next_scene = false;
+//	std::string scene_to_load;
+//
+//	for (const ActorInteraction& interaction : interactions) {
+//		const Modded_Actor* actor = interaction.actor;
+//
+//		std::string dialogue = (interaction.type == InteractionType::Nearby)
+//			? actor->nearby_dialogue
+//			: actor->contact_dialogue;
+//
+//		if (dialogue.empty()) continue;
+//
+//		if (dialogue.find("proceed to ") != std::string::npos) {
+//			scene_to_load = EngineUtils::obtain_word_after_phrase(dialogue, "proceed to ");
+//			next_scene = true;
+//			break;
+//		}
+//
+//		if (dialogue.find("[score up]") != std::string::npos) {
+//			if (std::find(alr_score_up.begin(), alr_score_up.end(), actor) == alr_score_up.end()) {
+//                player_score++;
+//                alr_score_up.push_back(actor);
+//            }
+//		}
+//
+//		if (dialogue.find("[health down]") != std::string::npos) {
+//			if (current_frame >= last_damage_frame + 180) {
+//				player_health--;
+//				last_damage_frame = current_frame;
+//				if (player_health <= 0) {
+//					game_over = true;
+//					if (engine_check.game_lose_image != "") {
+//						game_over_image_path = engine_check.game_lose_image;
+//					}
+//
+//					if (engine_check.game_lose_audio != "") {
+//						game_over_audio_path = engine_check.game_lose_audio;
+//						AudioHelper::Mix_HaltChannel(0);
+//						AudioDB::LoadAndPlayClip(engine_check.game_lose_audio);
+//					}
+//					SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
+//					if (game_over_texture) {
+//						Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
+//					}
+//					else {
+//						exit(0);
+//					}
+//					TextDB::RenderAll();
+//					Helper::SDL_RenderPresent(renderer);
+//
+//					return;
+//				}
+//			}
+//		}
+//		if (current_frame >= last_damage_frame + 180) {
+//			if (dialogue.find("[you win]") != std::string::npos) {
+//				game_over = true;
+//
+//				if (engine_check.game_win_image != "") {
+//					game_over_image_path = engine_check.game_win_image;
+//				}
+//
+//				if (engine_check.game_win_audio != "") {
+//					game_over_audio_path = engine_check.game_win_audio;
+//					AudioHelper::Mix_HaltChannel(0);
+//					AudioDB::LoadAndPlayClip(engine_check.game_win_audio);
+//				}
+//
+//				
+//				SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
+//				if (game_over_texture) {
+//					Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
+//				}
+//				else {
+//					exit(0);
+//				}
+//				TextDB::RenderAll();
+//				Helper::SDL_RenderPresent(renderer);
+//				return;
+//			}
+//			if (dialogue.find("[game over]") != std::string::npos) {
+//				game_over = true;
+//
+//				if (engine_check.game_lose_image != "") {
+//					game_over_image_path = engine_check.game_lose_image;
+//				}
+//
+//				if (engine_check.game_lose_audio != "") {
+//					game_over_audio_path = engine_check.game_lose_audio;
+//					AudioHelper::Mix_HaltChannel(0);
+//					AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio);
+//				}
+//				SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
+//				if (game_over_texture) {
+//					Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
+//				}
+//				else {
+//					exit(0);
+//				}
+//				TextDB::RenderAll();
+//				Helper::SDL_RenderPresent(renderer);
+//				return;
+//			}
+//		}
+//		active_dialogue.push_back(dialogue);
+//	}
+//
+//	if (next_scene) {
+//		LoadScene(scene_to_load);
+//		return;
+//	}
+//
+//	glm::vec2 target_cam = player_position + engine_check.cam_offset;
+//	camera_position = glm::mix(camera_position, target_cam, engine_check.cam_ease_factor);
+//	camera_pixel_offset.x = camera_position.x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / engine_check.zoom_factor;
+//	camera_pixel_offset.y = camera_position.y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / engine_check.zoom_factor;
+//}
+
 void Engine::Update()
 {
-	if (game_over) {
-		return;
-	}
+	if (game_over) return;
 
 	active_dialogue.clear();
-	uint64_t actor_frame = Helper::GetFrameNumber();
 
-	//continuous player movement
+	// --- Get player input ---
 	glm::vec2 dir(0.0f);
 	if (Input::GetKey(SDL_SCANCODE_W) || Input::GetKey(SDL_SCANCODE_UP))    dir.y -= 1.0f;
 	if (Input::GetKey(SDL_SCANCODE_S) || Input::GetKey(SDL_SCANCODE_DOWN))  dir.y += 1.0f;
 	if (Input::GetKey(SDL_SCANCODE_A) || Input::GetKey(SDL_SCANCODE_LEFT))  dir.x -= 1.0f;
 	if (Input::GetKey(SDL_SCANCODE_D) || Input::GetKey(SDL_SCANCODE_RIGHT)) dir.x += 1.0f;
 
-	if (dir.x != 0.0f || dir.y != 0.0f) {
+	if (dir.x != 0.0f || dir.y != 0.0f)
 		dir = glm::normalize(dir);
-		float player_movement_speed = engine_check.player_movement_speed;
-		glm::vec2 new_pos = player_position + dir * player_movement_speed;
 
-		if (Is_Valid_Move(new_pos)) {
-			player_position = new_pos;
-			for (Modded_Actor& actor : scene_check.actual_actors) {
-				if (actor.actor_name == "player") {
-					actor.transform_position = new_pos;
-					if (engine_check.x_scale_actor_flipping_on_movement) {
-						if (dir.x > 0.0f) {
-							actor.transform_scale.x = glm::abs(actor.transform_scale.x);
-						}
-						else if (dir.x < 0.0f) {
-							actor.transform_scale.x = -glm::abs(actor.transform_scale.x);
-						}
-					}
-					if (!actor.view_image_back.empty()) {
+	last_input_dir = dir;
 
-						if (dir.y < 0.0f) {
-							actor.current_view_image = actor.view_image_back;
-						}
-						else if (dir.y > 0.0f) {
-							actor.current_view_image = actor.view_image;
-						}
-					}
-					last_input_dir = dir;
-					break;
-				}
+	// --- Clear collision sets ---
+	for (Modded_Actor& actor : scene_check.actual_actors) {
+		actor.colliding_actors_this_frame.clear();
+	}
+
+	// --- Update all actors ---
+	for (Modded_Actor& actor : scene_check.actual_actors)
+	{
+		glm::vec2 desired_pos = actor.transform_position;
+
+		// --- PLAYER ---
+		if (actor.actor_name == "player")
+		{
+			float speed = engine_check.player_movement_speed;
+			desired_pos = actor.transform_position + dir * speed;
+
+			// flip
+			if (engine_check.x_scale_actor_flipping_on_movement) {
+				if (dir.x > 0.0f) actor.transform_scale.x = glm::abs(actor.transform_scale.x);
+				else if (dir.x < 0.0f) actor.transform_scale.x = -glm::abs(actor.transform_scale.x);
+			}
+
+			// back image
+			if (!actor.view_image_back.empty()) {
+				if (dir.y < 0.0f) actor.current_view_image = actor.view_image_back;
+				else if (dir.y > 0.0f) actor.current_view_image = actor.view_image;
 			}
 		}
-	}
-	else {
-		// If no movement keys are pressed, reset last_input_dir to zero
-		last_input_dir = glm::vec2(0.0f);
-	}
-
-	for (Modded_Actor& actor : scene_check.actual_actors) {
-		if (actor.actor_name == "player") continue;
-		
-		glm::vec2 new_position = actor.transform_position + actor.velocity;
-		if (new_position != actor.transform_position) {
-			if (Is_Valid_Move(new_position)) {
-				actor.transform_position = new_position;
-			}
-			else {
-				actor.velocity = -actor.velocity;
-			}
+		// --- NPC ---
+		else
+		{
+			desired_pos = actor.transform_position + actor.velocity;
 
 			if (engine_check.x_scale_actor_flipping_on_movement) {
-				if (actor.velocity.x > 0.0f) {
-					actor.transform_scale.x = glm::abs(actor.transform_scale.x);
-				}
-				else if (actor.velocity.x < 0.0f) {
-					actor.transform_scale.x = -glm::abs(actor.transform_scale.x);
-				}
+				if (actor.velocity.x > 0.0f) actor.transform_scale.x = glm::abs(actor.transform_scale.x);
+				else if (actor.velocity.x < 0.0f) actor.transform_scale.x = -glm::abs(actor.transform_scale.x);
 			}
+
 			if (!actor.view_image_back.empty()) {
-
-				if (actor.velocity.y < 0.0f) {
-					actor.current_view_image = actor.view_image_back;
-				}
-				else if (actor.velocity.y > 0.0f) {
-					actor.current_view_image = actor.view_image;
-				}
-				// Do nothing if velocity.y == 0
+				if (actor.velocity.y < 0.0f) actor.current_view_image = actor.view_image_back;
+				else if (actor.velocity.y > 0.0f) actor.current_view_image = actor.view_image;
 			}
 		}
-		
+
+		// --- COLLISION CHECK ---
+		if (actor.has_box_collider)
+		{
+			for (Modded_Actor& other : scene_check.actual_actors)
+			{
+				if (&actor == &other) continue;
+				if (!other.has_box_collider) continue;
+
+				// AABB
+				float halfA_w = (actor.box_collider_width * glm::abs(actor.transform_scale.x)) * 0.5f;
+				float halfA_h = (actor.box_collider_height * glm::abs(actor.transform_scale.y)) * 0.5f;
+
+				float halfB_w = (other.box_collider_width * glm::abs(other.transform_scale.x)) * 0.5f;
+				float halfB_h = (other.box_collider_height * glm::abs(other.transform_scale.y)) * 0.5f;
+
+				float leftA = desired_pos.x - halfA_w;
+				float rightA = desired_pos.x + halfA_w;
+				float topA = desired_pos.y - halfA_h;
+				float bottomA = desired_pos.y + halfA_h;
+
+				float leftB = other.transform_position.x - halfB_w;
+				float rightB = other.transform_position.x + halfB_w;
+				float topB = other.transform_position.y - halfB_h;
+				float bottomB = other.transform_position.y + halfB_h;
+
+				bool overlap = (leftA < rightB &&
+					rightA > leftB &&
+					topA < bottomB &&
+					bottomA > topB);
+
+				if (overlap)
+				{
+					actor.colliding_actors_this_frame.insert(&other);
+					other.colliding_actors_this_frame.insert(&actor);
+				}
+			}
+		}
+
+		// --- RESOLVE MOVEMENT ---
+		if (!actor.colliding_actors_this_frame.empty())
+		{
+			if (actor.actor_name != "player") {
+				actor.velocity = -actor.velocity;
+			}
+		}
+		else
+		{
+			actor.transform_position = desired_pos;
+
+			if (actor.actor_name == "player") {
+				player_position = desired_pos;
+			}
+		}
 	}
 
-	// --- Rebuild spatial lookup map AFTER movement ---
-	actors_by_position.clear();
+	// --- FIND PLAYER ---
+	Modded_Actor* player_actor = nullptr;
 	for (Modded_Actor& actor : scene_check.actual_actors) {
-		actors_by_position[Pack(actor.transform_position.x, actor.transform_position.y)].push_back(&actor);
-	}
-
-	struct ActorInteraction {
-		const Modded_Actor* actor;
-		InteractionType type;
-	};
-
-	std::vector<ActorInteraction> interactions;
-
-	uint64_t key = Pack(player_position.x, player_position.y);
-	auto it = actors_by_position.find(key);
-
-	if (it != actors_by_position.end()) {
-		for (const Modded_Actor* actor : it->second) {
-			if (actor->actor_name != "player") {
-				interactions.push_back({ actor, InteractionType::Contact });
-			}
-		}
-	}
-
-	static const glm::vec2 offsets[] = {
-		{-1,0},{1,0},{0,-1},{0,1},
-		{-1,-1},{1,-1},{-1,1},{1,1}
-	};
-
-	for (const auto& offset : offsets) {
-		glm::vec2 pos = player_position + offset;
-		uint64_t key = Pack(pos.x, pos.y);
-
-		auto it = actors_by_position.find(key);
-		if (it != actors_by_position.end()) {
-			for (const Modded_Actor* actor : it->second) {
-				interactions.push_back({ actor, InteractionType::Nearby });
-			}
-		}
-	}
-
-	std::sort(interactions.begin(), interactions.end(),
-		[](const ActorInteraction& a, const ActorInteraction& b) {
-			return a.actor->id < b.actor->id;
-		});
-
-	static int last_damage_frame = -1000;
-	int current_frame = Helper::GetFrameNumber();
-	bool next_scene = false;
-	std::string scene_to_load;
-
-	for (const ActorInteraction& interaction : interactions) {
-		const Modded_Actor* actor = interaction.actor;
-
-		std::string dialogue = (interaction.type == InteractionType::Nearby)
-			? actor->nearby_dialogue
-			: actor->contact_dialogue;
-
-		if (dialogue.empty()) continue;
-
-		if (dialogue.find("proceed to ") != std::string::npos) {
-			scene_to_load = EngineUtils::obtain_word_after_phrase(dialogue, "proceed to ");
-			next_scene = true;
+		if (actor.actor_name == "player") {
+			player_actor = &actor;
 			break;
 		}
+	}
+
+	// --- CONTACT DIALOGUE (collisions) ---
+	static int last_damage_frame = -1000;
+	int current_frame = Helper::GetFrameNumber();
+
+	for (Modded_Actor* other : player_actor->colliding_actors_this_frame)
+	{
+		std::string dialogue = other->contact_dialogue;
+		if (dialogue.empty()) continue;
 
 		if (dialogue.find("[score up]") != std::string::npos) {
-			if (std::find(alr_score_up.begin(), alr_score_up.end(), actor) == alr_score_up.end()) {
-                player_score++;
-                alr_score_up.push_back(actor);
-            }
+			player_score++;
 		}
 
 		if (dialogue.find("[health down]") != std::string::npos) {
 			if (current_frame >= last_damage_frame + 180) {
 				player_health--;
 				last_damage_frame = current_frame;
-				if (player_health <= 0) {
-					game_over = true;
-					if (engine_check.game_lose_image != "") {
-						game_over_image_path = engine_check.game_lose_image;
-					}
-
-					if (engine_check.game_lose_audio != "") {
-						game_over_audio_path = engine_check.game_lose_audio;
-						AudioHelper::Mix_HaltChannel(0);
-						AudioDB::LoadAndPlayClip(engine_check.game_lose_audio);
-					}
-					SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
-					if (game_over_texture) {
-						Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
-					}
-					else {
-						exit(0);
-					}
-					TextDB::RenderAll();
-					Helper::SDL_RenderPresent(renderer);
-
-					return;
-				}
 			}
 		}
-		if (current_frame >= last_damage_frame + 180) {
-			if (dialogue.find("[you win]") != std::string::npos) {
-				game_over = true;
+	}
 
-				if (engine_check.game_win_image != "") {
-					game_over_image_path = engine_check.game_win_image;
-				}
+	// --- TRIGGER DIALOGUE (nearby) ---
+	for (Modded_Actor& actor : scene_check.actual_actors)
+	{
+		if (&actor == player_actor) continue;
+		if (!actor.has_box_trigger || !player_actor->has_box_trigger) continue;
 
-				if (engine_check.game_win_audio != "") {
-					game_over_audio_path = engine_check.game_win_audio;
-					AudioHelper::Mix_HaltChannel(0);
-					AudioDB::LoadAndPlayClip(engine_check.game_win_audio);
-				}
+		// AABB trigger
+		float halfA_w = (player_actor->box_trigger_width * glm::abs(player_actor->transform_scale.x)) * 0.5f;
+		float halfA_h = (player_actor->box_trigger_height * glm::abs(player_actor->transform_scale.y)) * 0.5f;
 
-				
-				SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
-				if (game_over_texture) {
-					Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
-				}
-				else {
-					exit(0);
-				}
-				TextDB::RenderAll();
-				Helper::SDL_RenderPresent(renderer);
-				return;
-			}
-			if (dialogue.find("[game over]") != std::string::npos) {
-				game_over = true;
+		float halfB_w = (actor.box_trigger_width * glm::abs(actor.transform_scale.x)) * 0.5f;
+		float halfB_h = (actor.box_trigger_height * glm::abs(actor.transform_scale.y)) * 0.5f;
 
-				if (engine_check.game_lose_image != "") {
-					game_over_image_path = engine_check.game_lose_image;
-				}
+		float leftA = player_actor->transform_position.x - halfA_w;
+		float rightA = player_actor->transform_position.x + halfA_w;
+		float topA = player_actor->transform_position.y - halfA_h;
+		float bottomA = player_actor->transform_position.y + halfA_h;
 
-				if (engine_check.game_lose_audio != "") {
-					game_over_audio_path = engine_check.game_lose_audio;
-					AudioHelper::Mix_HaltChannel(0);
-					AudioDB::LoadAndPlayBGM(engine_check.game_lose_audio);
-				}
-				SDL_Texture* game_over_texture = image_check.LoadTexture(renderer, game_over_image_path);
-				if (game_over_texture) {
-					Helper::SDL_RenderCopy(renderer, game_over_texture, nullptr, nullptr);
-				}
-				else {
-					exit(0);
-				}
-				TextDB::RenderAll();
-				Helper::SDL_RenderPresent(renderer);
-				return;
-			}
+		float leftB = actor.transform_position.x - halfB_w;
+		float rightB = actor.transform_position.x + halfB_w;
+		float topB = actor.transform_position.y - halfB_h;
+		float bottomB = actor.transform_position.y + halfB_h;
+
+		bool overlap = (leftA < rightB &&
+			rightA > leftB &&
+			topA < bottomB &&
+			bottomA > topB);
+
+		if (overlap && !actor.nearby_dialogue.empty()) {
+			active_dialogue.push_back(actor.nearby_dialogue);
 		}
-		active_dialogue.push_back(dialogue);
 	}
 
-	if (next_scene) {
-		LoadScene(scene_to_load);
-		return;
-	}
-
+	// --- CAMERA ---
 	glm::vec2 target_cam = player_position + engine_check.cam_offset;
 	camera_position = glm::mix(camera_position, target_cam, engine_check.cam_ease_factor);
+
 	camera_pixel_offset.x = camera_position.x * CELL_SIZE - (engine_check.actual_cam_width * 0.5f) / engine_check.zoom_factor;
 	camera_pixel_offset.y = camera_position.y * CELL_SIZE - (engine_check.actual_cam_height * 0.5f) / engine_check.zoom_factor;
+}
+
+bool Engine::CheckAABB(
+	glm::vec2 posA, float wA, float hA,
+	glm::vec2 posB, float wB, float hB,
+	glm::vec2 scaleA,
+	glm::vec2 scaleB)
+{
+	float halfA_w = (wA * glm::abs(scaleA.x)) * 0.5f;
+	float halfA_h = (hA * glm::abs(scaleA.y)) * 0.5f;
+
+	float halfB_w = (wB * glm::abs(scaleB.x)) * 0.5f;
+	float halfB_h = (hB * glm::abs(scaleB.y)) * 0.5f;
+
+	float leftA = posA.x - halfA_w;
+	float rightA = posA.x + halfA_w;
+	float topA = posA.y - halfA_h;
+	float bottomA = posA.y + halfA_h;
+
+	float leftB = posB.x - halfB_w;
+	float rightB = posB.x + halfB_w;
+	float topB = posB.y - halfB_h;
+	float bottomB = posB.y + halfB_h;
+
+	return (leftA < rightB &&
+		rightA > leftB &&
+		topA < bottomB &&
+		bottomA > topB);
 }
 
 
@@ -576,18 +792,44 @@ bool Engine::InCameraBounds(int y, int x) const {
 		x >= 0 && x < actual_curr_map[y].size();
 }
 
+float Engine::GetPivotYOffset(Modded_Actor* actor)
+{
+	SDL_Texture* tex = image_check.GetTexture(actor->current_view_image);
+	if (!tex) return 0.0f;
+
+	float tex_w, tex_h;
+	Helper::SDL_QueryTexture(tex, &tex_w, &tex_h);
+
+	float pivot_y = actor->view_pivot_offset.y >= 0
+		? actor->view_pivot_offset.y
+		: tex_h * 0.5f;
+
+	return pivot_y / CELL_SIZE; // convert pixels ? world units
+}
+
 
 void Engine::RenderActors()
 {
 	std::sort(scene_check.sorted_actors_by_id.begin(),
 		scene_check.sorted_actors_by_id.end(),
-		[](Modded_Actor* a, Modded_Actor* b)
+		[&](Modded_Actor* a, Modded_Actor* b)
 		{
-			float a_val = a->render_order.has_value() ? static_cast<float>(a->render_order.value()) : a->transform_position.y;
-			float b_val = b->render_order.has_value() ? static_cast<float>(b->render_order.value()) : b->transform_position.y;
+			// 1. render_order priority
+			if (a->render_order.has_value() && b->render_order.has_value()) {
+				if (a->render_order.value() != b->render_order.value())
+					return a->render_order.value() < b->render_order.value();
+			}
+			else if (a->render_order.has_value()) return true;
+			else if (b->render_order.has_value()) return false;
 
-			if (a_val != b_val)
-				return a_val < b_val;
+			// 2. DEPTH = "feet position"
+			float a_depth = a->transform_position.y + GetPivotYOffset(a);
+			float b_depth = b->transform_position.y + GetPivotYOffset(b);
+
+			if (a_depth != b_depth)
+				return a_depth < b_depth;
+
+			// 3. tie-break
 			return a->id < b->id;
 		});
 
