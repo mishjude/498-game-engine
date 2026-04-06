@@ -703,6 +703,9 @@ void Engine::LoadScene(const std::string& scene_to_load)
 		if (actor.view_image != "") {
 			image_check.LoadTexture(renderer, actor.view_image);
 		}
+		if (actor.view_image_back != "") {
+			image_check.LoadTexture(renderer, actor.view_image_back);
+		}
 		if (actor.actor_name == "player") {
 			if (engine_check.hp_image == "") {
 				std::cout << "error: player actor requires an hp_image be defined";

@@ -116,6 +116,10 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 actor.view_image = actorData["view_image"].GetString();
 			}   
 
+            if (actorData.HasMember("view_image_back") && actorData["view_image_back"].IsString()) {
+                actor.view_image_back = actorData["view_image_back"].GetString();
+            }
+
             if (actorData.HasMember("transform_scale_x") && actorData["transform_scale_x"].IsNumber()) {
 				actor.transform_scale.x = actorData["transform_scale_x"].GetFloat();
             }
@@ -140,6 +144,10 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
 
             if (actorData.HasMember("render_order") && actorData["render_order"].IsInt()) {
                 actor.render_order = actorData["render_order"].GetInt();
+			}
+
+            if (actorData.HasMember("movement_bounce_enabled") && actorData["movement_bounce_enabled"].IsBool()) {
+                actor.movement_bounce = actorData["movement_bounce_enabled"].GetBool();
 			}
 
             actors.emplace_back(actor);

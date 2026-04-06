@@ -40,6 +40,7 @@ struct Modded_Actor {
     bool has_view_pivot_offset_x = false;
     bool has_view_pivot_offset_y = false;
     std::optional<int> render_order;
+    bool movement_bounce = false;
 };
 
 
