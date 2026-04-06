@@ -331,10 +331,10 @@ void Engine::Update()
 					actor.transform_position = new_pos;
 					if (engine_check.x_scale_actor_flipping_on_movement) {
 						if (dir.x > 0.0f) {
-							actor.transform_scale.x = std::abs(actor.transform_scale.x);
+							actor.transform_scale.x = glm::abs(actor.transform_scale.x);
 						}
 						else if (dir.x < 0.0f) {
-							actor.transform_scale.x = -std::abs(actor.transform_scale.x);
+							actor.transform_scale.x = -glm::abs(actor.transform_scale.x);
 						}
 					}
 					if (!actor.view_image_back.empty()) {
@@ -366,10 +366,10 @@ void Engine::Update()
 
 			if (engine_check.x_scale_actor_flipping_on_movement) {
 				if (actor.velocity.x > 0.0f) {
-					actor.transform_scale.x = std::abs(actor.transform_scale.x);
+					actor.transform_scale.x = glm::abs(actor.transform_scale.x);
 				}
 				else if (actor.velocity.x < 0.0f) {
-					actor.transform_scale.x = -std::abs(actor.transform_scale.x);
+					actor.transform_scale.x = -glm::abs(actor.transform_scale.x);
 				}
 			}
 			if (!actor.view_image_back.empty()) {
