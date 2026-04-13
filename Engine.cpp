@@ -61,28 +61,32 @@ bool Engine::Init() {
 
 void Engine::RunOnStart()
 {
-	std::sort(start_queue.begin(), start_queue.end(),
-		[](const PendingStart& a, const PendingStart& b)
-		{
-			return a.key < b.key;
-		});
-
-	for (auto& p : start_queue)
+	for (Modded_Actor& actor : scene_check.actual_actors)
 	{
-		auto it = p.actor->components.find(p.key);
-		if (it == p.actor->components.end())
-			continue; // or error if you want strict behavior
+		// build sorted keys per actor
+		std::vector<std::string> keys;
+		keys.reserve(actor.components.size());
 
-		luabridge::LuaRef& comp = *it->second;
+		for (auto& [key, comp] : actor.components)
+			keys.push_back(key);
 
-		luabridge::LuaRef func = comp["OnStart"];
-		if (func.isFunction())
+		std::sort(keys.begin(), keys.end());
+
+		for (const auto& key : keys)
 		{
-			func(comp, comp);  // or func(comp, comp) depending on spec
+			auto it = actor.components.find(key);
+			if (it == actor.components.end())
+				continue;
+
+			luabridge::LuaRef& comp = *it->second;
+
+			luabridge::LuaRef func = comp["OnStart"];
+			if (func.isFunction())
+			{
+				func(comp, comp);
+			}
 		}
 	}
-
-	start_queue.clear();
 }
 
 void Engine::Run() {

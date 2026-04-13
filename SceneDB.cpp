@@ -112,13 +112,13 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                     std::ifstream check(lua_path);
                     if (!check.good())
                     {
-                        std::cout << "error: failed to locate component " << type << std::endl;
+                        std::cout << "error: failed to locate component " << type;
                         exit(0);
                     }
 
                     if (luaL_dofile(L, lua_path.c_str()) != 0)
                     {
-                        std::cout << "problem with lua file " << type << std::endl;
+                        std::cout << "problem with lua file " << type;
                         exit(0);
                     }
 
