@@ -7,8 +7,6 @@
 
 int main(int argc, char* argv[]) {
 	
-	//hw4 old main stuff
-	
 	//hw5 new main stuff
 	Engine engine;
 	if (!engine.Init()) return 1;

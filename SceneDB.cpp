@@ -2,7 +2,27 @@
 #include "TemplateDB.h"
 #include <sys/stat.h>
 
-SceneDB::SceneDB(TemplateDB* tdb) : templateDB(tdb) {}
+SceneDB::SceneDB(TemplateDB* tdb)
+    : templateDB(tdb)
+{
+}
+void SceneDB::SetLuaState(lua_State* state)
+{
+    L = state;
+}
+
+void SceneDB::LoadComponentType(lua_State* L, const std::string& type)
+{
+    std::string path = "resources/component_types/" + type + ".lua";
+
+    if (!std::filesystem::exists(path))
+    {
+        std::cout << "error: failed to locate component " << type << "\n";
+        exit(0);
+    }
+
+    luaL_dofile(L, path.c_str());
+}
 
 bool SceneDB::fileExists(const std::string& filename) {
     struct stat buffer;
@@ -34,7 +54,6 @@ void SceneDB::loadInitialScene() {
         std::cout << "error: scene " << initial_scene << " is missing";
         exit(0);
     }
-
 }
 
 void SceneDB::loadScene(const std::string& scene_name) {
@@ -59,8 +78,6 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
     if (sceneDoc.HasMember("actors") && sceneDoc["actors"].IsArray()) {
         const rapidjson::Value& actorArray = sceneDoc["actors"];
 
-        next_id = 0;
-
         for (rapidjson::SizeType i = 0; i < actorArray.Size(); ++i) {
             const rapidjson::Value& actorData = actorArray[i];
 
@@ -80,122 +97,44 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
             if (actorData.HasMember("name") && actorData["name"].IsString()) {
                 actor.actor_name = actorData["name"].GetString();
             }
-            if (actorData.HasMember("view") && actorData["view"].IsString()) {
-                actor.view = actorData["view"].GetString()[0];
-            }
-            //position
-            if (actorData.HasMember("transform_position_x") && actorData["transform_position_x"].IsNumber()) {
-				actor.transform_position.x = actorData["transform_position_x"].GetFloat();
-                if (actor.actor_name == "player") {
-                    modded_player_position.x = actor.transform_position.x;
-                    player_id = actor.id;
+
+            if (actorData.HasMember("components") && actorData["components"].IsObject())
+            {
+                const auto& comps = actorData["components"];
+
+                for (auto it = comps.MemberBegin(); it != comps.MemberEnd(); ++it)
+                {
+                    std::string key = it->name.GetString();
+
+                    if (!it->value.HasMember("type") || !it->value["type"].IsString())
+                    {
+                        std::cout << "error: component missing type\n";
+                        exit(0);
+                    }
+
+                    std::string type = it->value["type"].GetString();
+                    std::string lua_path = "resources/component_types/" + type + ".lua";
+
+                    if (luaL_dofile(L, lua_path.c_str()) != 0)
+                    {
+                        std::cout << "problem with lua file " << type << std::endl;
+                        exit(0);
+                    }
+
+                    luabridge::LuaRef base = luabridge::getGlobal(L, type.c_str());
+                    luabridge::LuaRef instance = luabridge::newTable(L);
+
+                    // REQUIRED by spec
+                    instance["key"] = key;
+
+                    // set inheritance
+                    instance.push(L);
+                    base.push(L);
+                    lua_setmetatable(L, -2);
+                    lua_pop(L, 1);
+
+                    actor.components.emplace(key, instance);
                 }
-            }
-
-            if (actorData.HasMember("transform_position_y") && actorData["transform_position_y"].IsNumber()) {
-                actor.transform_position.y = actorData["transform_position_y"].GetFloat();
-                if (actor.actor_name == "player") {
-                    modded_player_position.y = actor.transform_position.y;
-                    player_id = actor.id;
-                }
-            }
-
-            if (actorData.HasMember("vel_x") && actorData["vel_x"].IsNumber()) {
-                actor.velocity.x = actorData["vel_x"].GetFloat();
-            }
-
-            if (actorData.HasMember("vel_y") && actorData["vel_y"].IsNumber()) {
-                actor.velocity.y = actorData["vel_y"].GetFloat();
-            }
-
-            if (actorData.HasMember("box_collider_width") && actorData["box_collider_width"].IsNumber()) {
-                actor.box_collider_width = actorData["box_collider_width"].GetFloat();
-            }
-
-            if (actorData.HasMember("box_collider_height") && actorData["box_collider_height"].IsNumber()) {
-                actor.box_collider_height =  actorData["box_collider_height"].GetFloat();
-			}
-
-            if (actor.box_collider_height > 0.0f && actor.box_collider_width > 0.0f) {
-                actor.has_box_collider = true;
-			}
-
-            if (actorData.HasMember("box_trigger_width") && actorData["box_trigger_width"].IsNumber()) {
-                actor.box_trigger_width = actorData["box_trigger_width"].GetFloat();
-            }
-
-            if (actorData.HasMember("box_trigger_height") && actorData["box_trigger_height"].IsNumber()) {
-                actor.box_trigger_height = actorData["box_trigger_height"].GetFloat();
-            }
-
-            if (actor.box_trigger_height > 0.0f && actor.box_trigger_width > 0.0f) {
-                actor.has_box_trigger = true;
-            }
-
-            if (actorData.HasMember("nearby_dialogue") && actorData["nearby_dialogue"].IsString()) {
-                actor.nearby_dialogue = actorData["nearby_dialogue"].GetString();
-            }
-            if (actorData.HasMember("contact_dialogue") && actorData["contact_dialogue"].IsString()) {
-                actor.contact_dialogue = actorData["contact_dialogue"].GetString();
-            }
-
-			//new sdl stuff for rendering
-            if (actorData.HasMember("view_image") && actorData["view_image"].IsString()) {
-                actor.view_image = actorData["view_image"].GetString();
-			}   
-
-            if (actorData.HasMember("view_image_back") && actorData["view_image_back"].IsString()) {
-                actor.view_image_back = actorData["view_image_back"].GetString();
-            }
-
-            if (actorData.HasMember("view_image_damage") && actorData["view_image_damage"].IsString()) {
-                actor.view_image_damage = actorData["view_image_damage"].GetString();
-            }
-             
-            if (actorData.HasMember("view_image_attack") && actorData["view_image_attack"].IsString()) {
-                actor.view_image_attack = actorData["view_image_attack"].GetString();
-			}
-
-            if (actorData.HasMember("transform_scale_x") && actorData["transform_scale_x"].IsNumber()) {
-				actor.transform_scale.x = actorData["transform_scale_x"].GetFloat();
-            }
-
-            if(actorData.HasMember("transform_scale_y") && actorData["transform_scale_y"].IsNumber()) {
-				actor.transform_scale.y = actorData["transform_scale_y"].GetFloat();
-			}
-
-            if (actorData.HasMember("transform_rotation_degrees") && actorData["transform_rotation_degrees"].IsNumber()) {
-                actor.transform_rotation_degrees = actorData["transform_rotation_degrees"].GetFloat();
-			}
-
-            if (actorData.HasMember("view_pivot_offset_x") && actorData["view_pivot_offset_x"].IsNumber()) {
-				actor.has_view_pivot_offset_x = true;
-				actor.view_pivot_offset.x = actorData["view_pivot_offset_x"].GetFloat();
-            }
-
-			if (actorData.HasMember("view_pivot_offset_y") && actorData["view_pivot_offset_y"].IsNumber()) {
-				actor.has_view_pivot_offset_y = true;
-                actor.view_pivot_offset.y = actorData["view_pivot_offset_y"].GetFloat();
-			}
-
-            if (actorData.HasMember("render_order") && actorData["render_order"].IsInt()) {
-                actor.render_order = actorData["render_order"].GetInt();
-			}
-
-            if (actorData.HasMember("movement_bounce_enabled") && actorData["movement_bounce_enabled"].IsBool()) {
-                actor.movement_bounce = actorData["movement_bounce_enabled"].GetBool();
-			}
-
-            if (actorData.HasMember("nearby_dialogue_sfx") && actorData["nearby_dialogue_sfx"].IsString()) {
-                actor.nearby_sfx = actorData["nearby_dialogue_sfx"].GetString();
-            }
-
-            if (actorData.HasMember("step_sfx") && actorData["step_sfx"].IsString()) {
-                actor.step_sfx = actorData["step_sfx"].GetString();
-			}
-
-            if (actorData.HasMember("damage_sfx") && actorData["damage_sfx"].IsString()) {
-                actor.damage_sfx = actorData["damage_sfx"].GetString();
             }
             actors.emplace_back(actor);
         }
