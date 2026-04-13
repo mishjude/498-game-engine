@@ -11,7 +11,6 @@ public:
 
         luabridge::LuaRef new_metatable = luabridge::newTable(instance_table.state());
         new_metatable["__index"] = parent_table;
-
         instance_table.push(instance_table.state());
         new_metatable.push(instance_table.state());
         lua_setmetatable(instance_table.state(), -2);
