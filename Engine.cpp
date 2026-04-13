@@ -81,15 +81,17 @@ bool Engine::Init() {
 
 }
 
-luabridge::LuaRef Engine::FindActor(lua_State* L, const std::string& name)
+Modded_Actor* Engine::FindActor(const std::string& name)
 {
-	for (auto& actorPtr : instance->scene_check.actual_actors)
+	for (const auto& actorPtr : g_scene->actual_actors)
 	{
 		if (actorPtr->actor_name == name)
-			return luabridge::LuaRef(L, actorPtr.get());
+		{
+			return actorPtr.get();
+		}
 	}
 
-	return luabridge::LuaRef(L);
+	return nullptr;
 }
 
 luabridge::LuaRef Engine::FindAllActors(lua_State* L, const std::string& name)
@@ -109,32 +111,25 @@ luabridge::LuaRef Engine::FindAllActors(lua_State* L, const std::string& name)
 
 void Engine::RunOnStart()
 {
-	for (const std::unique_ptr<Modded_Actor>& actorPtr : scene_check.actual_actors)
-	{
-		Modded_Actor* actor = actorPtr.get();
-		// build sorted keys per actor
-		std::vector<std::string> keys;
-		keys.reserve(actor->components.size());
-
-		for (auto& [key, comp] : actor->components)
-			keys.push_back(key);
-
-		std::sort(keys.begin(), keys.end());
-
-		for (const auto& key : keys)
+	std::sort(start_queue.begin(), start_queue.end(),
+		[](const PendingStart& a, const PendingStart& b)
 		{
-			auto it = actor->components.find(key);
-			if (it == actor->components.end())
-				continue;
+			return a.key < b.key; // ensures MessageOrganizer before OutputMessage
+		});
+	for (auto& entry : start_queue)
+	{
+		Modded_Actor* actor = entry.actor;
+		const std::string& key = entry.key;
 
-			luabridge::LuaRef& comp = *it->second;
+		auto it = actor->components.find(key);
+		if (it == actor->components.end())
+			continue;
 
-			luabridge::LuaRef func = comp["OnStart"];
-			if (func.isFunction())
-			{
-				func(comp, comp);
-			}
-		}
+		luabridge::LuaRef& comp = *it->second;
+
+		luabridge::LuaRef func = comp["OnStart"];
+		if (func.isFunction())
+			func(comp, comp);
 	}
 }
 

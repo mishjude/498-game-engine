@@ -36,7 +36,7 @@ public:
 
 	//lua
 	void RunOnStart();
-	static luabridge::LuaRef FindActor(lua_State* L, const std::string& name);
+	static Modded_Actor* FindActor(const std::string&);
 	static luabridge::LuaRef FindAllActors(lua_State* L, const std::string& name);
 
 private:
