@@ -191,6 +191,7 @@
   <ItemGroup>
     <ClInclude Include="AudioDB.h" />
     <ClInclude Include="AudioHelper.h" />
+    <ClInclude Include="ComponentDB.h" />
     <ClInclude Include="Engine.h" />
     <ClInclude Include="EngineUtils.h" />
     <ClInclude Include="Helper.h" />

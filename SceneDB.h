@@ -27,7 +27,7 @@ struct Modded_Actor {
     int id = 0;
     std::string actor_name = "";
     std::string template_name = "";
-    std::unordered_map<std::string, luabridge::LuaRef> components;
+    std::unordered_map<std::string, std::shared_ptr<luabridge::LuaRef>> components;
 };
 
 struct PendingStart {

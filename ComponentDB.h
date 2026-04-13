@@ -17,4 +17,14 @@ public:
         lua_setmetatable(instance_table.state(), -2);
         lua_pop(instance_table.state(), 1);
     }
+
+    static void CppLog(const std::string& msg)
+    {
+        std::cout << msg << std::endl;
+    }
+
+    static void CppLogError(const std::string& msg)
+    {
+        std::cerr << msg << std::endl;
+    }
 };

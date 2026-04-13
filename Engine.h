@@ -14,6 +14,7 @@
 #include "Helper.h"
 #include "lua/lua.hpp"
 #include "LuaBridge/LuaBridge.h"
+#include "ComponentDB.h"
 
 
 

@@ -91,7 +91,8 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                     std::cout << "error: template " << template_name << " is missing";
                     exit(0);
                 }
-                actor = *tmpl;
+                actor.actor_name = tmpl->actor_name;
+                actor.template_name = tmpl->template_name;
             }
 
             if (actorData.HasMember("name") && actorData["name"].IsString()) {
@@ -129,7 +130,10 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
 
                     ComponentDB::EstablishInheritance(instance, base);
 
-                    actor.components.emplace(key, instance);
+                    actor.components.emplace(
+                        key,
+                        std::make_shared<luabridge::LuaRef>(instance)
+                    );
                 }
             }
             actors.emplace_back(actor);

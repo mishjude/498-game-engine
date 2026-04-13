@@ -260,6 +260,9 @@
     <ClInclude Include="lua\lzio.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ComponentDB.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Makefile" />

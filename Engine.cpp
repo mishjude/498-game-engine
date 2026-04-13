@@ -10,17 +10,6 @@
 #include "AudioHelper.h"
 #include "Input.h"
 
-static int LuaLog(lua_State* L)
-{
-	luabridge::LuaRef msg = luabridge::LuaRef::fromStack(L, 1);
-
-	if (msg.isString())
-	{
-		std::cout << msg.tostring() << std::endl;
-	}
-
-	return 0;
-}
 
 bool Engine::Init() {
 	L = luaL_newstate();
@@ -28,7 +17,8 @@ bool Engine::Init() {
 
 	luabridge::getGlobalNamespace(L)
 		.beginNamespace("Debug")
-		.addFunction("Log", LuaLog)
+		.addFunction("Log", &ComponentDB::CppLog)
+		.addFunction("LogError", &ComponentDB::CppLogError)
 		.endNamespace();
 
 	scene_check.SetLuaState(L);
@@ -92,7 +82,7 @@ void Engine::RunOnStart()
 		if (it == p.actor->components.end())
 			continue; // or error if you want strict behavior
 
-		luabridge::LuaRef& comp = it->second;
+		luabridge::LuaRef& comp = *it->second;
 
 		luabridge::LuaRef func = comp["OnStart"];
 		if (func.isFunction())
@@ -199,8 +189,9 @@ void Engine::InitializeScene()
 	{
 		scene_check.sorted_actors_by_id.push_back(&actor);
 
-		// collect OnStart calls
 		std::vector<std::string> keys;
+		keys.reserve(actor.components.size());
+
 		for (auto& [key, comp] : actor.components)
 			keys.push_back(key);
 
@@ -208,7 +199,11 @@ void Engine::InitializeScene()
 
 		for (auto& key : keys)
 		{
-			auto& comp = actor.components[key];
+			auto it = actor.components.find(key);
+			if (it == actor.components.end())
+				continue;
+
+			luabridge::LuaRef& comp = *it->second;
 
 			luabridge::LuaRef func = comp["OnStart"];
 			if (func.isFunction())
