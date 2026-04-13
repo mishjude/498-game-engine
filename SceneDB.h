@@ -56,6 +56,7 @@ class SceneDB {
         void SetLuaState(lua_State* state);
 		void LoadComponentType(lua_State* L, const std::string& type);
         std::vector<PendingStart> pending_starts;
+		luabridge::LuaRef CreateComponent(const std::string& key, const rapidjson::Value& compData);
 };
 
 #endif

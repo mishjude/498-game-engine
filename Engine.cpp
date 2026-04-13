@@ -22,6 +22,7 @@ bool Engine::Init() {
 		.endNamespace();
 
 	scene_check.SetLuaState(L);
+	template_check.SetLuaState(L);
 
 	engine_check.checkResourcesDir();
 	engine_check.checkGameConfigFile();

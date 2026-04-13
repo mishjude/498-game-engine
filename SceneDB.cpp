@@ -91,8 +91,15 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                     std::cout << "error: template " << template_name << " is missing";
                     exit(0);
                 }
-                actor.actor_name = tmpl->actor_name;
-                actor.template_name = tmpl->template_name;
+                for (auto& [key, comp] : tmpl->components)
+                {
+                    luabridge::LuaRef instance = luabridge::newTable(L);
+
+                    ComponentDB::EstablishInheritance(instance, *comp);
+
+                    actor.components[key] =
+                        std::make_shared<luabridge::LuaRef>(instance);
+                }
             }
 
             if (actorData.HasMember("name") && actorData["name"].IsString()) {
@@ -106,34 +113,77 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 for (auto it = comps.MemberBegin(); it != comps.MemberEnd(); ++it)
                 {
                     std::string key = it->name.GetString();
-                    std::string type = it->value["type"].GetString();
-                    std::string lua_path = "resources/component_types/" + type + ".lua";
+                    const auto& compData = it->value;
 
-                    std::ifstream check(lua_path);
-                    if (!check.good())
+                    if (compData.HasMember("type"))
                     {
-                        std::cout << "error: failed to locate component " << type;
-                        exit(0);
-                    }
+                        std::string type = compData["type"].GetString();
+                        std::string lua_path = "resources/component_types/" + type + ".lua";
 
-                    if (luaL_dofile(L, lua_path.c_str()) != 0)
+                        std::ifstream check(lua_path);
+                        if (!check.good())
+                        {
+                            std::cout << "error: failed to locate component " << type;
+                            exit(0);
+                        }
+
+                        if (luaL_dofile(L, lua_path.c_str()) != 0)
+                        {
+                            std::cout << "problem with lua file " << type;
+                            exit(0);
+                        }
+
+                        luabridge::LuaRef base = luabridge::getGlobal(L, type.c_str());
+                        luabridge::LuaRef instance = luabridge::newTable(L);
+
+                        instance["key"] = key;
+
+                        for (auto prop = compData.MemberBegin(); prop != compData.MemberEnd(); ++prop)
+                        {
+                            std::string propName = prop->name.GetString();
+                            if (propName == "type") continue;
+
+                            if (prop->value.IsString())
+                                instance[propName] = prop->value.GetString();
+                            else if (prop->value.IsBool())
+                                instance[propName] = prop->value.GetBool();
+                            else if (prop->value.IsInt())
+                                instance[propName] = prop->value.GetInt();
+                            else if (prop->value.IsDouble())
+                                instance[propName] = prop->value.GetDouble();
+                        }
+
+                        ComponentDB::EstablishInheritance(instance, base);
+
+                        actor.components[key] =
+                            std::make_shared<luabridge::LuaRef>(instance);
+                    }
+                    else
                     {
-                        std::cout << "problem with lua file " << type;
-                        exit(0);
+                        auto itExisting = actor.components.find(key);
+
+                        if (itExisting == actor.components.end())
+                        {
+                            std::cout << "error: overriding non-existent component " << key;
+                            exit(0);
+                        }
+
+                        luabridge::LuaRef& instance = *itExisting->second;
+                       
+                        for (auto prop = compData.MemberBegin(); prop != compData.MemberEnd(); ++prop)
+                        {
+                            std::string propName = prop->name.GetString();
+
+                            if (prop->value.IsString())
+                                instance[propName] = prop->value.GetString();
+                            else if (prop->value.IsBool())
+                                instance[propName] = prop->value.GetBool();
+                            else if (prop->value.IsInt())
+                                instance[propName] = prop->value.GetInt();
+                            else if (prop->value.IsDouble())
+                                instance[propName] = prop->value.GetDouble();
+                        }
                     }
-
-                    luabridge::LuaRef base = luabridge::getGlobal(L, type.c_str());
-                    luabridge::LuaRef instance = luabridge::newTable(L);
-
-                    // REQUIRED by spec
-                    instance["key"] = key;
-
-                    ComponentDB::EstablishInheritance(instance, base);
-
-                    actor.components.emplace(
-                        key,
-                        std::make_shared<luabridge::LuaRef>(instance)
-                    );
                 }
             }
             actors.emplace_back(actor);
