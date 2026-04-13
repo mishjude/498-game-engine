@@ -74,7 +74,7 @@
     <LibraryPath>$(ProjectDir)SDL2\lib;$(ProjectDir)SDL_image\lib;$(ProjectDir)SDL_mixer\lib;$(ProjectDir)SDL_ttf\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(ProjectDir);$(ProjectDir)LuaBridge;$(IncludePath)</IncludePath>
+    <IncludePath>$(ProjectDir)LuaBridge;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
