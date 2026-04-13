@@ -50,15 +50,6 @@ bool Engine::Init() {
 		std::cout << "SDL_CreateRenderer Error: " << SDL_GetError() << std::endl;
 		return false;
 	}
-
-	if (!TextDB::Init(renderer, engine_check.font_name)) {
-		return false;
-	}
-
-	if (engine_check.font_name.empty()) {
-		std::cout << "error: text render failed. No font configured";
-		exit(0);
-	}
 	
 	InitializeScene();
 
@@ -126,10 +117,8 @@ void Engine::Run() {
 		255);
 	SDL_RenderClear(renderer);
 
-	// Then convert to pixel offset for rendering
-	float zoom = engine_check.zoom_factor;
 
-	SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
+	SDL_RenderSetScale(renderer, 1, 1);
 	RenderActors();
 	SDL_RenderSetScale(renderer, 1.0f, 1.0f);
 	TextDB::RenderAll();
@@ -158,7 +147,7 @@ void Engine::Run() {
 
 		if (!game_over) {
 
-			SDL_RenderSetScale(renderer, engine_check.zoom_factor, engine_check.zoom_factor);
+			SDL_RenderSetScale(renderer, 1, 1);
 			RenderActors();
 			SDL_RenderSetScale(renderer, 1.0f, 1.0f);
 			TextDB::RenderAll();

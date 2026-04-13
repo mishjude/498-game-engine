@@ -106,15 +106,15 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                 for (auto it = comps.MemberBegin(); it != comps.MemberEnd(); ++it)
                 {
                     std::string key = it->name.GetString();
-
-                    if (!it->value.HasMember("type") || !it->value["type"].IsString())
-                    {
-                        std::cout << "error: component missing type\n";
-                        exit(0);
-                    }
-
                     std::string type = it->value["type"].GetString();
                     std::string lua_path = "resources/component_types/" + type + ".lua";
+
+                    std::ifstream check(lua_path);
+                    if (!check.good())
+                    {
+                        std::cout << "error: failed to locate component " << type << std::endl;
+                        exit(0);
+                    }
 
                     if (luaL_dofile(L, lua_path.c_str()) != 0)
                     {

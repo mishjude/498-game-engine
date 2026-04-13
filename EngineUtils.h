@@ -28,8 +28,6 @@ public:
 	Uint8 clear_r = 255;
 	Uint8 clear_g = 255;
 	Uint8 clear_b = 255;
-	std::string font_name = "";
-	float zoom_factor = 1.0f;
 
 
 	static void ReadJsonFile(const std::string& path, rapidjson::Document& out_document)
@@ -79,7 +77,6 @@ public:
 		EngineUtils::ReadJsonFile("resources/game.config", gameDoc);
 
 		actual_game_title = gameDoc.HasMember("game_title") ? gameDoc["game_title"].GetString() : "";
-		font_name = gameDoc.HasMember("font") ? gameDoc["font"].GetString() : "";
 
 	}
 
@@ -104,10 +101,6 @@ public:
 		clear_g = renderDoc.HasMember("clear_color_g") ? renderDoc["clear_color_g"].GetInt() : 255;
 		clear_b = renderDoc.HasMember("clear_color_b") ? renderDoc["clear_color_b"].GetInt() : 255;
 
-		
-		if (renderDoc.HasMember("zoom_factor") && renderDoc["zoom_factor"].IsNumber()) {
-			zoom_factor = renderDoc["zoom_factor"].GetFloat();
-		}
 	}
 };
 
