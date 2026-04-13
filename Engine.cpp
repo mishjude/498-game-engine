@@ -10,8 +10,11 @@
 #include "AudioHelper.h"
 #include "Input.h"
 
+static SceneDB* g_scene = nullptr;
+Engine* Engine::instance = nullptr;
 
 bool Engine::Init() {
+	instance = this;
 	L = luaL_newstate();
 	luaL_openlibs(L);
 
@@ -21,6 +24,21 @@ bool Engine::Init() {
 		.addFunction("LogError", &ComponentDB::CppLogError)
 		.endNamespace();
 
+	luabridge::getGlobalNamespace(L)
+		.beginClass<Modded_Actor>("Actor")
+		.addFunction("GetName", &Modded_Actor::GetName)
+		.addFunction("GetID", &Modded_Actor::GetID)
+		.addFunction("GetComponentByKey", &Modded_Actor::GetComponentByKey)
+		.addFunction("GetComponent", &Modded_Actor::GetComponent)
+		.addFunction("GetComponents", &Modded_Actor::GetComponents)
+		.endClass();
+
+	luabridge::getGlobalNamespace(L)
+		.beginNamespace("Actor")
+		.addFunction("Find", &Engine::FindActor)
+		.addFunction("FindAll", &Engine::FindAllActors)
+		.endNamespace();
+
 	scene_check.SetLuaState(L);
 	template_check.SetLuaState(L);
 
@@ -28,6 +46,8 @@ bool Engine::Init() {
 	engine_check.checkGameConfigFile();
 	template_check.LoadTemplates();
 	scene_check.loadInitialScene();
+
+	g_scene = &scene_check;
 
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
 		std::cout << "SDL_Init Error: " << SDL_GetError() << std::endl;
@@ -58,25 +78,53 @@ bool Engine::Init() {
 		return false;
 	}
 	return true;
+
+}
+
+luabridge::LuaRef Engine::FindActor(lua_State* L, const std::string& name)
+{
+	for (auto& actorPtr : instance->scene_check.actual_actors)
+	{
+		if (actorPtr->actor_name == name)
+			return luabridge::LuaRef(L, actorPtr.get());
+	}
+
+	return luabridge::LuaRef(L);
+}
+
+luabridge::LuaRef Engine::FindAllActors(lua_State* L, const std::string& name)
+{
+
+	luabridge::LuaRef table = luabridge::newTable(L);
+
+	int index = 1;
+	for (auto& actorPtr : instance->scene_check.actual_actors)
+	{
+		if (actorPtr->actor_name == name)
+			table[index++] = actorPtr.get();
+	}
+
+	return table;
 }
 
 void Engine::RunOnStart()
 {
-	for (Modded_Actor& actor : scene_check.actual_actors)
+	for (const std::unique_ptr<Modded_Actor>& actorPtr : scene_check.actual_actors)
 	{
+		Modded_Actor* actor = actorPtr.get();
 		// build sorted keys per actor
 		std::vector<std::string> keys;
-		keys.reserve(actor.components.size());
+		keys.reserve(actor->components.size());
 
-		for (auto& [key, comp] : actor.components)
+		for (auto& [key, comp] : actor->components)
 			keys.push_back(key);
 
 		std::sort(keys.begin(), keys.end());
 
 		for (const auto& key : keys)
 		{
-			auto it = actor.components.find(key);
-			if (it == actor.components.end())
+			auto it = actor->components.find(key);
+			if (it == actor->components.end())
 				continue;
 
 			luabridge::LuaRef& comp = *it->second;
@@ -179,22 +227,23 @@ void Engine::Shutdown() {
 void Engine::InitializeScene()
 {
 	scene_check.sorted_actors_by_id.clear();
-	for (Modded_Actor& actor : scene_check.actual_actors)
+	for (const std::unique_ptr<Modded_Actor>& actorPtr : scene_check.actual_actors)
 	{
-		scene_check.sorted_actors_by_id.push_back(&actor);
+		Modded_Actor* actor = actorPtr.get();
+		scene_check.sorted_actors_by_id.push_back(actor);
 
 		std::vector<std::string> keys;
-		keys.reserve(actor.components.size());
+		keys.reserve(actor->components.size());
 
-		for (auto& [key, comp] : actor.components)
+		for (auto& [key, comp] : actor->components)
 			keys.push_back(key);
 
 		std::sort(keys.begin(), keys.end());
 
 		for (auto& key : keys)
 		{
-			auto it = actor.components.find(key);
-			if (it == actor.components.end())
+			auto it = actor->components.find(key);
+			if (it == actor->components.end())
 				continue;
 
 			luabridge::LuaRef& comp = *it->second;
@@ -202,7 +251,7 @@ void Engine::InitializeScene()
 			luabridge::LuaRef func = comp["OnStart"];
 			if (func.isFunction())
 			{
-				start_queue.push_back({ &actor, key });
+				start_queue.push_back({ actor, key });
 			}
 		}
 	}
@@ -222,8 +271,9 @@ void Engine::Update()
 	
 
 	//update actors -- todo: handled via lua
-	for (Modded_Actor& actor : scene_check.actual_actors)
+	for (const std::unique_ptr<Modded_Actor>& actorPtr : scene_check.actual_actors)
 	{
+		Modded_Actor* actor = actorPtr.get();
 
 	}
 

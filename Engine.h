@@ -36,12 +36,15 @@ public:
 
 	//lua
 	void RunOnStart();
+	static luabridge::LuaRef FindActor(lua_State* L, const std::string& name);
+	static luabridge::LuaRef FindAllActors(lua_State* L, const std::string& name);
 
 private:
 	//lua 
 	lua_State* L = nullptr;
 	std::vector<PendingStart> start_queue;
 	bool first_frame = true;
+	static Engine* instance;
 
 	SDL_Window* window = nullptr;
 	SDL_Renderer* renderer = nullptr;

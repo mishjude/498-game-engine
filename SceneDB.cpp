@@ -48,7 +48,7 @@ void SceneDB::loadInitialScene() {
         actual_actors.clear();
         sorted_actors_by_id.clear();
         next_id = 0; // reset for new scene
-        actual_actors = loadActorsFromScene(file_path);
+        actual_actors = std::move(loadActorsFromScene(file_path));
     }
     else {
         std::cout << "error: scene " << initial_scene << " is missing";
@@ -62,7 +62,7 @@ void SceneDB::loadScene(const std::string& scene_name) {
         actual_actors.clear();
         sorted_actors_by_id.clear();
         next_id = 0; // reset for new scene
-        actual_actors = loadActorsFromScene(file_path);
+        actual_actors = std::move(loadActorsFromScene(file_path));
     }
     else {
         std::cout << "error: scene " << scene_name << " is missing";
@@ -70,8 +70,8 @@ void SceneDB::loadScene(const std::string& scene_name) {
     }
 }
 
-std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_path) {
-    std::vector<Modded_Actor> actors;
+std::vector<std::unique_ptr<Modded_Actor>> SceneDB::loadActorsFromScene(const std::string& scene_path) {
+    std::vector<std::unique_ptr<Modded_Actor>> actors;
     rapidjson::Document sceneDoc;
     EngineUtils::ReadJsonFile(scene_path, sceneDoc);
 
@@ -81,8 +81,8 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
         for (rapidjson::SizeType i = 0; i < actorArray.Size(); ++i) {
             const rapidjson::Value& actorData = actorArray[i];
 
-            Modded_Actor actor;
-            actor.id = next_id++;
+            auto actor = std::make_unique<Modded_Actor>();
+            actor->id = next_id++;
 
             if (actorData.HasMember("template")) {
                 std::string template_name = actorData["template"].GetString();
@@ -91,19 +91,21 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                     std::cout << "error: template " << template_name << " is missing";
                     exit(0);
                 }
-                for (auto& [key, comp] : tmpl->components)
+                for (auto& [key, compPtr] : tmpl->components)
                 {
                     luabridge::LuaRef instance = luabridge::newTable(L);
 
-                    ComponentDB::EstablishInheritance(instance, *comp);
+                    ComponentDB::EstablishInheritance(instance, *compPtr);
 
-                    actor.components[key] =
+                    actor->components[key] =
                         std::make_shared<luabridge::LuaRef>(instance);
+
+                    instance["actor"] = actor.get();
                 }
             }
 
             if (actorData.HasMember("name") && actorData["name"].IsString()) {
-                actor.actor_name = actorData["name"].GetString();
+                actor->actor_name = actorData["name"].GetString();
             }
 
             if (actorData.HasMember("components") && actorData["components"].IsObject())
@@ -136,6 +138,7 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                         luabridge::LuaRef base = luabridge::getGlobal(L, type.c_str());
                         luabridge::LuaRef instance = luabridge::newTable(L);
 
+                        instance["actor"] = actor.get();
                         instance["key"] = key;
 
                         for (auto prop = compData.MemberBegin(); prop != compData.MemberEnd(); ++prop)
@@ -155,21 +158,21 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
 
                         ComponentDB::EstablishInheritance(instance, base);
 
-                        actor.components[key] =
+                        actor->components[key] =
                             std::make_shared<luabridge::LuaRef>(instance);
                     }
                     else
                     {
-                        auto itExisting = actor.components.find(key);
+                        auto itExisting = actor->components.find(key);
 
-                        if (itExisting == actor.components.end())
+                        if (itExisting == actor->components.end())
                         {
                             std::cout << "error: overriding non-existent component " << key;
                             exit(0);
                         }
 
                         luabridge::LuaRef& instance = *itExisting->second;
-                       
+
                         for (auto prop = compData.MemberBegin(); prop != compData.MemberEnd(); ++prop)
                         {
                             std::string propName = prop->name.GetString();
@@ -186,10 +189,10 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                     }
                 }
             }
-            actors.emplace_back(actor);
+            actor->L = L;
+            actors.emplace_back(std::move(actor));  
         }
     }
 
-    return actors;
+    return std::move(actors);
 }
-
