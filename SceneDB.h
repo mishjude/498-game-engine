@@ -9,14 +9,15 @@
 #include <cstdlib>
 #include <vector>
 #include <optional>
+#include <unordered_set>
 
 #include "rapidjson/filereadstream.h"
 #include "rapidjson/document.h"
 #include "EngineUtils.h"
 #include "glm.hpp"
-#include <unordered_set>
 #include "lua/lua.hpp"
 #include "LuaBridge/LuaBridge.h"
+#include "ComponentDB.h"
 
 namespace fs = std::filesystem;
 

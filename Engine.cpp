@@ -12,9 +12,13 @@
 
 static int LuaLog(lua_State* L)
 {
-	const char* msg = lua_tostring(L, 1);
-	if (msg)
-		std::cout << msg << std::endl;
+	luabridge::LuaRef msg = luabridge::LuaRef::fromStack(L, 1);
+
+	if (msg.isString())
+	{
+		std::cout << msg.tostring() << std::endl;
+	}
+
 	return 0;
 }
 
@@ -217,18 +221,6 @@ void Engine::InitializeScene()
 	std::sort(scene_check.sorted_actors_by_id.begin(), scene_check.sorted_actors_by_id.end(), [](const Modded_Actor* a, const Modded_Actor* b) {
 		return a->id < b->id;
 		});
-
-	/*for (auto& p : scene_check.pending_starts)
-	{
-		start_queue.push_back(p);
-	}
-	scene_check.pending_starts.clear();
-
-	for (auto& p : scene_check.pending_starts)
-	{
-		start_queue.push_back(p);
-	}
-	scene_check.pending_starts.clear();*/
 
 }
 

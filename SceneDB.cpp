@@ -127,11 +127,7 @@ std::vector<Modded_Actor> SceneDB::loadActorsFromScene(const std::string& scene_
                     // REQUIRED by spec
                     instance["key"] = key;
 
-                    // set inheritance
-                    instance.push(L);
-                    base.push(L);
-                    lua_setmetatable(L, -2);
-                    lua_pop(L, 1);
+                    ComponentDB::EstablishInheritance(instance, base);
 
                     actor.components.emplace(key, instance);
                 }
