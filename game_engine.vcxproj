@@ -110,7 +110,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)\glm\glm;$(ProjectDir)\rapidjson-1.1.0\include;$(ProjectDir)\rapidjson-1.1.0;$(ProjectDir)\SDL2;$(ProjectDir)\SDL_mixer;$(ProjectDir)\SDL_image;$(ProjectDir)\SDL_ttf;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)\glm\glm;$(ProjectDir)\rapidjson-1.1.0\include;$(ProjectDir)\rapidjson-1.1.0;$(ProjectDir)\SDL2;$(ProjectDir)\SDL_mixer;$(ProjectDir)\SDL_image;$(ProjectDir)\SDL_ttf;$(ProjectDir)LuaBridge;$(ProjectDir)lua;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
