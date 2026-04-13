@@ -25,6 +25,6 @@ public:
 
     static void CppLogError(const std::string& msg)
     {
-        std::cerr << msg << std::endl;
+        std::cout << msg << std::endl;
     }
 };
