@@ -60,6 +60,7 @@ void TemplateDB::LoadTemplates() {
                     luabridge::LuaRef instance = luabridge::newTable(L);
 
                     instance["key"] = key;
+                    instance["type"] = type;
 
                     ComponentDB::EstablishInheritance(instance, base);
 

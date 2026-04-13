@@ -101,6 +101,8 @@ std::vector<std::unique_ptr<Modded_Actor>> SceneDB::loadActorsFromScene(const st
                         std::make_shared<luabridge::LuaRef>(instance);
 
                     instance["actor"] = actor.get();
+                    instance["key"] = key;
+
                 }
             }
 
@@ -140,6 +142,7 @@ std::vector<std::unique_ptr<Modded_Actor>> SceneDB::loadActorsFromScene(const st
 
                         instance["actor"] = actor.get();
                         instance["key"] = key;
+                        instance["type"] = type;
 
                         for (auto prop = compData.MemberBegin(); prop != compData.MemberEnd(); ++prop)
                         {
