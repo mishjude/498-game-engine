@@ -9,12 +9,6 @@ int main(int argc, char* argv[]) {
 	
 	//hw4 old main stuff
 	
-	//Engine engine;
-	////just call game loop
-	//engine.GameLoop();
-	//return 0;
-
-
 	//hw5 new main stuff
 	Engine engine;
 	if (!engine.Init()) return 1;
