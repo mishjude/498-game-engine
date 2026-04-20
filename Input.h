@@ -4,6 +4,7 @@
 #include "SDL2/SDL.h"
 #include <unordered_map>
 #include <vector>
+#include <string>
 
 enum INPUT_STATE { INPUT_STATE_UP, INPUT_STATE_JUST_BECAME_DOWN, INPUT_STATE_DOWN, INPUT_STATE_JUST_BECAME_UP };
 
@@ -17,6 +18,10 @@ public:
     static bool GetKey(SDL_Scancode keycode);
     static bool GetKeyDown(SDL_Scancode keycode);
     static bool GetKeyUp(SDL_Scancode keycode);
+
+    static bool IsKeyDownString(const std::string& key);
+    static bool IsKeyPressedString(const std::string& key);
+    static bool IsKeyReleasedString(const std::string& key);
 
 private:
     static inline std::unordered_map<SDL_Scancode, INPUT_STATE> keyboard_states;

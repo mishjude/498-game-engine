@@ -131,7 +131,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;_SILENCE_ALL_CXX17_DEPRECATION_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)\glm\glm;$(ProjectDir)\rapidjson-1.1.0\include;$(ProjectDir)\rapidjson-1.1.0;$(ProjectDir)\SDL2;$(ProjectDir)\SDL_image;$(ProjectDir)\SDL_mixer;$(ProjectDir)\SDL_ttf;$(ProjectDir)\LuaBridge;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)\glm\glm;$(ProjectDir)\rapidjson-1.1.0\include;$(ProjectDir)\rapidjson-1.1.0;$(ProjectDir)\SDL2;$(ProjectDir)\SDL_image;$(ProjectDir)\SDL_mixer;$(ProjectDir)\SDL_ttf;$(ProjectDir)\LuaBridge;$(ProjectDir);$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
@@ -187,6 +187,13 @@
     <ClCompile Include="SceneDB.cpp" />
     <ClCompile Include="TemplateDB.cpp" />
     <ClCompile Include="TextDB.cpp" />
+    <ClCompile Include="ThirdParty\imgui\backends\imgui_impl_sdl2.cpp" />
+    <ClCompile Include="ThirdParty\imgui\backends\imgui_impl_sdlrenderer2.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_demo.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_draw.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_tables.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_widgets.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AudioDB.h" />
@@ -233,6 +240,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Makefile" />
+    <None Include="PlayerMovement.lua" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -44,3 +44,39 @@ bool Input::GetKeyUp(SDL_Scancode keycode) {
     auto it = keyboard_states.find(keycode);
     return it != keyboard_states.end() && it->second == INPUT_STATE_JUST_BECAME_UP;
 }
+
+static SDL_Scancode StringToScancode(const std::string& key)
+{
+    if (key == "w") return SDL_SCANCODE_W;
+    if (key == "a") return SDL_SCANCODE_A;
+    if (key == "s") return SDL_SCANCODE_S;
+    if (key == "d") return SDL_SCANCODE_D;
+
+    if (key == "up") return SDL_SCANCODE_UP;
+    if (key == "down") return SDL_SCANCODE_DOWN;
+    if (key == "left") return SDL_SCANCODE_LEFT;
+    if (key == "right") return SDL_SCANCODE_RIGHT;
+
+    return SDL_SCANCODE_UNKNOWN;
+}
+
+bool Input::IsKeyDownString(const std::string& key)
+{
+    SDL_Scancode sc = StringToScancode(key);
+    if (sc == SDL_SCANCODE_UNKNOWN) return false;
+    return GetKey(sc);
+}
+
+bool Input::IsKeyPressedString(const std::string& key)
+{
+    SDL_Scancode sc = StringToScancode(key);
+    if (sc == SDL_SCANCODE_UNKNOWN) return false;
+    return GetKeyDown(sc);
+}
+
+bool Input::IsKeyReleasedString(const std::string& key)
+{
+    SDL_Scancode sc = StringToScancode(key);
+    if (sc == SDL_SCANCODE_UNKNOWN) return false;
+    return GetKeyUp(sc);
+}
